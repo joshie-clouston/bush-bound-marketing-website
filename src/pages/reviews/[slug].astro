@@ -12,12 +12,13 @@ export function getStaticPaths() {
 }
 
 const { review } = Astro.props;
-const firstName = review.name.split(' ')[0];
+// Search description from their review (the "what they asked for" brief is no longer shown).
+const metaQuote = review.testimonial.length > 150 ? `${review.testimonial.slice(0, 147).replace(/\s+\S*$/, '')}...` : review.testimonial;
 ---
 
 <BaseLayout
   title={`${review.vehicle} Fit-Out Review - ${review.name} | Bush Bound`}
-  description={`${review.vehicle} fit-out review by Bush Bound. ${review.brief}`}
+  description={`${review.vehicle} fit-out review by Bush Bound. "${metaQuote}"`}
   ogImage={review.image}
 >
   <section class="section-padding bg-background">
@@ -39,19 +40,6 @@ const firstName = review.name.split(' ')[0];
         <h1 class="text-3xl sm:text-4xl font-bold text-charcoal">
           {review.vehicle} Fit-Out Review - {review.name}
         </h1>
-      </div>
-
-      <!-- What they asked for -->
-      <div class="bg-white rounded-xl border border-stone-dark/10 p-8 mb-8">
-        <div class="flex items-center gap-2 mb-4">
-          <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
-          </svg>
-          <span class="text-sm font-semibold text-charcoal uppercase tracking-wider">What {firstName} asked for</span>
-        </div>
-        <blockquote class="text-lg text-charcoal leading-relaxed italic">
-          &ldquo;{review.brief}&rdquo;
-        </blockquote>
       </div>
 
       <!-- Google Review -->
