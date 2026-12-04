@@ -37,8 +37,6 @@ export interface KitAnswers {
   chestMount?: 'slide' | 'fixed';
   /** Cabinetry only: they already have the fridge or will buy it themselves */
   ownFridge?: boolean;
-  /** Foldable table storage only: they're supplying their own table */
-  ownTable?: boolean;
   /** Sliding bed only: they're supplying their own mattress */
   ownBedding?: boolean;
   storage?: StorageId[];
@@ -72,17 +70,18 @@ export function sanitiseAnswers(input: unknown): KitAnswers {
   if (raw.build === 'diy' || raw.build === 'assembled' || raw.build === 'installed') out.build = raw.build;
   if (raw.chestMount === 'slide' || raw.chestMount === 'fixed') out.chestMount = raw.chestMount;
   if (raw.ownFridge === true) out.ownFridge = true;
-  if (raw.ownTable === true) out.ownTable = true;
   if (raw.ownBedding === true) out.ownBedding = true;
   // (true is from before there was a colour choice: grey.)
   const carpet = raw.carpet === true ? 'grey' : raw.carpet;
   if ((carpet === 'grey' || carpet === 'blue') && out.build === 'installed') out.carpet = carpet;
   if (typeof raw.vehicleName === 'string' && raw.vehicleName.trim()) out.vehicleName = raw.vehicleName.trim().slice(0, 80);
+  // 12V for the fridge is asked on the details step (not a step 1 question), so it's checked here.
+  if (raw.power12 === 'yes' || raw.power12 === 'no') out.power12 = raw.power12;
+  if (raw.electricalBuild === 'diy' || raw.electricalBuild === 'assembled' || raw.electricalBuild === 'installed') out.electricalBuild = raw.electricalBuild;
   if (out.power12 !== 'yes' && out.power240 !== 'yes') delete out.electricalBuild;
   // No folding table storage with the drawer fridge cavity (see tableStorageAllowed).
   if (!tableStorageAllowed(out as KitAnswers)) {
     out.storage = ((out.storage as StorageId[] | undefined) ?? []).filter((s) => s !== 'cubby');
-    delete out.ownTable;
   }
   return out as KitAnswers;
 }
@@ -377,7 +376,7 @@ export function recommend(answers: KitAnswers): Recommendation {
   const p240 = wants240(answers);
   const eBuild = answers.electricalBuild ?? 'diy';
 
-  const fridgeName = fridge ? (fridge.type === 'chest' ? `${fridge.label}${chestOnSlide(answers) ? ' on slide' : ', fixed'}` : fridge.type === 'drawer' ? 'Drawer fridge cavity' : fridge.label) : 'No fridge';
+  const fridgeName = fridge ? (fridge.type === 'chest' ? `${fridge.label}${chestOnSlide(answers) ? ' on slide' : ', fixed'}` : fridge.label) : 'No fridge';
   const addOns: string[] = [fridgeName];
   for (const s of STORAGE) if (store.has(s.id)) addOns.push(s.label);
   if (p12) addOns.push('12V');
@@ -413,20 +412,22 @@ export function recommend(answers: KitAnswers): Recommendation {
   // What goes on the quote (labels only, priced on the server).
   const items: QuoteItem[] = [{ group: 'Cabinetry', label: `${BASE_KIT.name} for ${answers.vehicle === 'other' ? answers.vehicleName || 'your vehicle' : v.short}` }];
   if (fridge?.type === 'upright') items.push({ group: 'Cabinetry', label: 'Upright fridge cabinet' });
-  if (fridge?.type === 'drawer') items.push({ group: 'Cabinetry', label: `Drawer fridge cavity (to suit a ${fridge.litres}L drawer fridge)` });
+  if (fridge?.type === 'drawer') items.push({ group: 'Cabinetry', label: 'Drawer fridge cabinet' });
   if (fridge?.type === 'chest') items.push({ group: 'Cabinetry', label: chestOnSlide(answers) ? 'Chest fridge slide-out rack' : 'Fixed chest fridge tie-down base' });
   for (const s of STORAGE) if (store.has(s.id)) items.push({ group: 'Cabinetry', label: s.label });
   items.push({ group: 'Cabinetry', label: finish.id === 'hex' ? 'Black honeycomb birch ply' : `Black honeycomb with ${finish.label.toLowerCase()}` });
   if (carpet) items.push({ group: 'Cabinetry', label: `${CARPET_LABELS[answers.carpet!]} marine carpet on the tops` });
   if (build) items.push({ group: 'Cabinetry', label: BUILD_LABELS[build] });
   // Gear: what we supply versus what they're bringing themselves.
-  if (fridge) items.push({ group: 'Gear', label: answers.ownFridge ? `Fridge not included: you're supplying your own ${fridge.label.toLowerCase()}` : `Fridge included: ${fridge.label}` });
+  if (fridge) items.push({ group: 'Gear', label: answers.ownFridge ? `Fridge not included: you're supplying your own Bushman ${fridge.label.toLowerCase()}` : `Fridge included: Bushman ${fridge.label.toLowerCase()}` });
   if (store.has('bed')) items.push({ group: 'Gear', label: answers.ownBedding ? 'Mattress not included: you\'re supplying your own' : 'Mattress included: folding mattress made to fit' });
-  if (store.has('cubby')) items.push({ group: 'Gear', label: answers.ownTable ? 'Table not included: you\'re supplying your own' : 'Table included: Bush Bound folding table' });
+  if (store.has('cubby')) items.push({ group: 'Gear', label: 'Table included: Bush Bound folding table' });
   if (p12 || p240) items.push({ group: 'Power', label: 'House battery with DC-DC charging' });
   if (p12) items.push({ group: 'Power', label: '12V and USB sockets, battery monitor and switch' });
   if (p240) items.push({ group: 'Power', label: 'Inverter and 240V outlet' });
   if (wantsPower(answers)) items.push({ group: 'Power', label: ELECTRICAL_BUILD_LABELS[eBuild] });
+  // Make it plain when there's no 12V: the fridge needs power and it isn't in the kit price.
+  if (answers.power12 === 'no' && fridge) items.push({ group: 'Power', label: '12V not included: you\'re sorting your own power for the fridge' });
 
   const includes = [
     'Your layout drawn up by our team for your vehicle, approved by you before we cut',
@@ -434,7 +435,7 @@ export function recommend(answers: KitAnswers): Recommendation {
     'Pre-drilled joins and all hardware',
     'Floor install template, clear of fuel tanks, lines and wiring',
     'Heavy-duty ball-bearing slides and flush paddle latches',
-    build === 'installed' ? 'Workshop install on the Gold Coast' : build === 'assembled' ? 'Assembled and checked before it ships' : 'Flat packed and delivered to your door',
+    build === 'installed' ? 'Workshop install on the Gold Coast' : build === 'assembled' ? 'Assembled and checked before it ships' : 'Shipped to your door as a DIY kit',
   ];
 
   return { kitName: BASE_KIT.name, tagline: BASE_KIT.tagline, addOns, vehicle: v, layout, why, tips, includes, items };
@@ -458,8 +459,9 @@ export function summaryText(answers: KitAnswers, rec: Recommendation): string {
     `Included: ${[
       fridge ? (answers.ownFridge ? 'fridge NOT included (customer supplying)' : 'fridge included') : '',
       storage(answers).has('bed') ? (answers.ownBedding ? 'mattress NOT included (customer supplying)' : 'mattress included') : '',
-      storage(answers).has('cubby') ? (answers.ownTable ? 'table NOT included (customer supplying)' : 'folding table included') : '',
+      storage(answers).has('cubby') ? 'folding table included' : '',
     ].filter(Boolean).join(', ') || '-'}`,
     `How they want it: ${answers.build ? BUILD_LABELS[answers.build] : '-'}`,
+    `12V for the fridge: ${answers.power12 === 'yes' ? ELECTRICAL_BUILD_LABELS[answers.electricalBuild ?? 'diy'] : answers.power12 === 'no' ? 'NOT included (customer sorting their own)' : '-'}`,
   ].join('\n');
 }

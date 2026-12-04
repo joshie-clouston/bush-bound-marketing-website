@@ -132,7 +132,7 @@ export function kitCustomerHtml(fullName: string, kitName: string, vehicle: stri
   const body = `
     <h1 style="margin: 0 0 8px 0; font-size: 20px; color: ${BRAND.charcoal};">We've got your ${kitName} request</h1>
     <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Hey ${name},</p>
-    <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Thanks for building your ${vehicle} kit with us. Luke will check your picks and send you an official quote within 48 hours. Nothing gets cut until you're happy with your design.</p>
+    <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Thanks for designing your DIY drawer system for your ${vehicle}. Luke will check your picks and send you an official quote within 48 hours. Nothing gets cut until you're happy with your design.</p>
     <p style="color: ${BRAND.muted}; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin: 24px 0 8px 0;">What you picked</p>
     <ul style="padding-left: 18px; margin: 0;">${list}</ul>
     <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Estimated range: <strong>${total}</strong>. Your official quote will have the exact price.</p>

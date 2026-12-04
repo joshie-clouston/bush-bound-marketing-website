@@ -159,7 +159,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
               ['Phone', escapeHtml(phone || 'Not provided')],
               ['Email', escapeHtml(email)],
               ['Delivery address', escapeHtml(deliveryAddress || 'Not provided')],
-              ['How they want it', escapeHtml(answers.build ? ({ diy: 'Flat pack, delivered (DIY)', assembled: 'Built and shipped (they install it)', installed: 'Built and installed by us' } as Record<string, string>)[answers.build] : 'Not specified')],
+              ['How they want it', escapeHtml(answers.build ? ({ diy: 'DIY kit shipped (they build and install)', assembled: 'Built by us and shipped (they install it)', installed: 'Built and installed by us' } as Record<string, string>)[answers.build] : 'Not specified')],
               ['Timeline', escapeHtml(timeline || 'Not specified')],
               ['Budget', escapeHtml(budget || 'Not specified')],
               ['Heard about us via', escapeHtml(referral || 'Not specified')],
@@ -171,7 +171,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
               ['Notes', escapeHtml(notes || 'None')],
               ['UTM', escapeHtml([utm_source, utm_medium, utm_campaign].filter(Boolean).join(' / ') || 'Direct')],
             ],
-            'New Flat Pack Kit Request',
+            'New DIY Kit Request',
           ),
         });
 

@@ -1,4 +1,4 @@
-// Flat pack kit builder data: vehicles, questions, devices, products and pricing.
+// DIY drawer system builder data: vehicles, questions, devices, products and names.
 //
 // Everything a non-developer might want to tweak lives in this file.
 // Vehicle measurements are rough, rounded cargo sizes used ONLY to proportion the
@@ -153,7 +153,7 @@ export type StorageId = 'bed' | 'pullout' | 'cubby';
 export const STORAGE: { id: StorageId; label: string; sub: string }[] = [
   { id: 'bed', label: 'Sliding bed', sub: 'Slides out over the folded rear seats' },
   { id: 'pullout', label: 'Pull-out table', sub: 'Built into the bottom of a drawer' },
-  { id: 'cubby', label: 'Foldable table storage', sub: 'A hinged cubby that holds a folding table' },
+  { id: 'cubby', label: 'Foldable table storage', sub: 'A hinged cubby with our folding table included' },
 ];
 
 /** Nothing is ticked until the customer picks it. */
@@ -198,13 +198,11 @@ export const QUESTIONS: Question[] = [
   {
     id: 'fridge',
     title: 'Pick your fridge',
-    help: 'The cabinetry is built around it.',
+    help: 'Every cabinet is built to fit Bushman fridges, and only Bushman.',
     options: FRIDGES.map((f) => ({
       value: f.id,
-      label: f.type === 'drawer' ? 'Drawer fridge cavity*' : f.label,
-      sub: f.type === 'upright'
-        ? 'Front-opening, in its own cabinet'
-        : `On the left, in place of a drawer. *Built to suit a ${f.litres}L drawer fridge; we'll confirm it fits yours.`,
+      label: f.label,
+      sub: f.type === 'upright' ? 'Front-opening, in its own cabinet' : 'On the left, in place of a drawer',
     })),
   },
   {
@@ -223,8 +221,7 @@ export const QUESTIONS: Question[] = [
 ];
 
 /**
- * Not asked in the builder for now (kept so they're easy to bring back): 12V and 240V power.
- * The quote request covers these with the customer.
+ * Not asked as step 1 options: 12V is asked on the details step (POWER_OPTIONS), 240V not at all yet.
  */
 export const HIDDEN_QUESTIONS = ['power12', 'power240', 'electricalBuild'] as const;
 
@@ -233,33 +230,47 @@ export const HIDDEN_QUESTIONS = ['power12', 'power240', 'electricalBuild'] as co
 // ---------------------------------------------------------------------------
 
 export const BASE_KIT = {
-  name: 'Wagon Base Kit',
+  name: 'Wagon Drawer System',
   tagline: 'Evenly split drawers and an upright fridge cabinet in black honeycomb birch ply.',
 };
 
-/** How they want it, asked on the details page (customer's voice). */
-/** Flat pack form: flat packed, or built and shipped. (Workshop installs go through Get a Quote.) */
+/**
+ * How they want it, asked on the details page (customer's voice). Both are shipped to them;
+ * workshop installs go through Get a Quote.
+ */
 export const BUILD_OPTIONS: { value: 'diy' | 'assembled'; label: string; sub: string }[] = [
-  { value: 'diy', label: 'Flat pack, delivered to me', sub: 'I\'ll build and install it myself' },
-  { value: 'assembled', label: 'Build it, then ship it to me', sub: 'Arrives built, ready for me to install' },
+  { value: 'diy', label: 'I\'ll build and install it', sub: 'We ship you the kit: CNC cut, numbered panels and all the hardware' },
+  { value: 'assembled', label: 'You build it, I\'ll install it', sub: 'We assemble it and ship it, ready for you to install' },
+];
+
+/**
+ * 12V for the fridge. Not in the kit price: they sort it themselves, or add our parts (shipped loose)
+ * or have it built into the kit, at extra cost. Maps to power12 + electricalBuild in the engine.
+ */
+export type PowerChoice = 'none' | 'parts' | 'built';
+export const POWER_OPTIONS: { value: PowerChoice; label: string; sub: string }[] = [
+  { value: 'none', label: 'I\'ll sort the 12V myself', sub: 'Not included. Your fridge needs a 12V supply to run.' },
+  { value: 'parts', label: 'Send me the 12V parts', sub: 'Battery, DC-DC charger, wiring and sockets, shipped with your kit for you to install. Extra cost.' },
+  { value: 'built', label: 'Build the 12V into my kit', sub: 'We wire it into the cabinetry before it ships, ready for you to install. Extra cost.' },
 ];
 
 /** Rough ordering timeframes shown to customers (confirmed per order). */
 export const ORDERING = {
   payment: 'Full payment up front, once we\'ve confirmed your design and exact price',
-  make: '2 to 4 weeks',
-  delivery: '3 to 5 days',
+  build: '2 to 4 weeks',
+  buildNote: 'We CNC cut your kit in our workshop (and assemble it, if you\'ve asked us to) before it ships.',
+  delivery: '3 to 5 days, Australia-wide',
   note: 'These are rough estimates. We\'ll confirm timing for your vehicle and location.',
 };
 
 export const BUILD_LABELS: Record<string, string> = {
-  diy: 'DIY flat pack: I\'ll build and install it',
-  assembled: 'Built and shipped to me, I\'ll install it',
+  diy: 'DIY kit: I\'ll build and install it',
+  assembled: 'Built by Bush Bound and shipped, I\'ll install it',
   installed: 'Built and installed for me',
 };
 
 export const ELECTRICAL_BUILD_LABELS: Record<string, string> = {
-  diy: 'Electrical parts, I\'ll install them',
-  assembled: 'Pre-wired electrical panel, I\'ll install it',
+  diy: '12V parts shipped with the kit, I\'ll install them',
+  assembled: '12V built into the kit, I\'ll install it',
   installed: 'Electrical built and installed for me, with sign-off',
 };

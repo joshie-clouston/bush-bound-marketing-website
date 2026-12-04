@@ -13,4 +13,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://bushbound.au',
+  // The DIY kit builder used to live at /build-your-kit.
+  redirects: {
+    '/build-your-kit': '/diy-drawer-systems',
+  },
 });

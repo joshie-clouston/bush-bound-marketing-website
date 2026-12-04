@@ -61,7 +61,7 @@ export function priceKit(answers: KitAnswers): { lines: PricedLine[]; total: num
   const names: Record<StorageId, string> = { bed: 'Sliding bed', pullout: 'Pull-out table', cubby: 'Foldable table storage' };
   for (const id of store) lines.push({ label: names[id], amount: PRICES.storage[id] });
   if (store.has('bed') && !answers.ownBedding) lines.push({ label: 'Folding mattress', amount: PRICES.mattress });
-  if (store.has('cubby') && !answers.ownTable) lines.push({ label: 'Bush Bound folding table', amount: PRICES.campTable });
+  if (store.has('cubby')) lines.push({ label: 'Bush Bound folding table', amount: PRICES.campTable });
   const finish = answers.finish ?? 'hex';
   if (PRICES.finish[finish]) lines.push({ label: `Finish: ${finish}`, amount: PRICES.finish[finish] });
   if (carpetOn(answers)) lines.push({ label: `Marine carpet tops (${answers.carpet})`, amount: PRICES.carpet });

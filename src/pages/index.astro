@@ -65,7 +65,7 @@ const heroImages = heroPhotos.map((img) => {
 const STACK = 5;
 ---
 
-<BaseLayout title="Custom 4WD & Van Fit-Outs Gold Coast | Expedition Vehicle Builds | Bush Bound" description="Custom 4WD and van fit-outs on the Gold Coast, QLD. Designed in 3D, CNC-cut from premium plywood to millimetre precision, and professionally installed. Cabinetry, water systems and off-grid power. Get a free quote.">
+<BaseLayout title="4WD Drawer Systems & Fit-Outs Gold Coast | DIY Drawer Kits | Bush Bound" description="Custom 4WD drawer systems on the Gold Coast, QLD, with Bushman fridges and 12V and 240V power built in. Designed in 3D, CNC-cut from premium birch ply and installed, or shipped Australia-wide as a DIY kit. Get a free quote.">
 
   <link slot="head" rel="preload" as="image" type="image/webp" href="/images/hero/toyota-landcruiser-troopcarrier-jack-1.webp" />
 
@@ -169,14 +169,14 @@ const STACK = 5;
         <!-- Left: Text -->
         <div class="lg:w-1/2 text-center lg:text-left">
           <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4">
-            Bush Bound Fitouts
+            Bush Bound Drawer Systems
           </p>
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6" style="text-shadow: 0 2px 20px rgba(0,0,0,0.4);">
-            Premium Gold Coast vehicle fit-outs,<br />
+            Premium 4WD drawer systems,<br />
             <span class="text-sand">built for adventure.</span>
           </h1>
           <p class="text-lg sm:text-xl text-stone/90 max-w-xl mb-10">
-            We fit out 4WDs, Troop Carriers and vans with storage, power and water. From weekend camping to full-time touring, everything you need to go bush.
+            Custom drawer systems for 4WDs, Troop Carriers and vans, with fridges, 12V and 240V power built in. Installed on the Gold Coast, or shipped Australia-wide as a DIY kit.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto">
             <a
@@ -186,10 +186,10 @@ const STACK = 5;
               Get a Free Quote
             </a>
             <a
-              href="#how-it-works"
+              href="/diy-drawer-systems"
               class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 border-2 border-stone-light/40 text-stone-light font-semibold text-base rounded-md bg-white/5 hover:border-sand hover:text-sand hover:bg-sand/10 transition-colors"
             >
-              See How It Works
+              DIY Kits
             </a>
           </div>
         </div>
@@ -766,77 +766,35 @@ const STACK = 5;
     </div>
   </section>
 
-  <!-- FLAT PACK WAITLIST -->
-  <section class="section-padding-sm bg-charcoal text-stone-light" id="flatpacks">
+  <!-- DIY KITS -->
+  <section class="section-padding-sm bg-charcoal text-stone-light" id="diy-kits">
     <div class="container-narrow">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
         <div class="max-w-lg">
-          <p class="text-sand font-medium text-sm uppercase tracking-widest mb-2">Coming Soon</p>
+          <p class="text-sand font-medium text-sm uppercase tracking-widest mb-2">DIY Kits</p>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3" data-animate="fade-up">
-            DIY Flat Pack Fit-Out Kits
+            DIY drawer systems, delivered Australia-wide
           </h2>
           <p class="text-stone-dark" data-animate="fade-up">
-            Prefer to build it yourself? We're launching pre-designed flat pack vehicle fit-out kits, CNC cut from premium plywood, labelled and ready to assemble. Same quality materials, your hands. Enter your details to be first in line.
+            Prefer to build it yourself? Design your drawer system in 3D, pick your Bushman fridge, sliding bed and tables, and see a price range straight away. We CNC cut it from premium birch ply and ship it ready to assemble, or build it for you to install.
           </p>
-          <a href="/build-your-kit" class="inline-flex items-center gap-1.5 mt-4 text-sand font-semibold hover:text-sand-light transition-colors" data-animate="fade-up">
-            Design your kit in 3D now <span aria-hidden="true">&rarr;</span>
+          <a href="/diy-drawer-systems" class="inline-flex items-center justify-center mt-6 px-6 py-3 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors" data-animate="fade-up">
+            Design your DIY kit
           </a>
         </div>
-        <form id="flatpack-form" class="flex flex-col gap-3 w-full md:max-w-sm shrink-0" data-animate="fade-up">
-          <input
-            type="email"
-            name="email"
-            required
-            placeholder="Your email"
-            class="w-full px-4 py-3 rounded-md bg-charcoal-light border border-stone-dark/20 text-stone-light placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sand/40 focus:border-sand transition-colors"
-          />
-          <input
-            type="text"
-            name="rego"
-            placeholder="Rego plate (optional)"
-            autocomplete="off"
-            maxlength="10"
-            class="w-full px-4 py-3 rounded-md bg-charcoal-light border border-stone-dark/20 text-stone-light placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-sand/40 focus:border-sand transition-colors"
-          />
-          <button
-            type="submit"
-            class="w-full px-6 py-3 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors"
-          >
-            Notify Me
-          </button>
-          <p id="flatpack-success" class="hidden text-sand text-sm font-medium">You're on the list. We'll be in touch.</p>
-        </form>
+        <ul class="grid gap-3 w-full md:max-w-sm shrink-0 text-sm" data-animate="fade-up">
+          {[
+            'CNC cut, numbered panels and all the hardware',
+            'Built to fit Bushman fridges',
+            '12V power available as an add-on',
+            'Delivered Australia-wide in 3 to 5 days',
+          ].map((t) => (
+            <li class="flex gap-3 items-start rounded-lg bg-white/5 border border-white/10 px-4 py-3"><span class="text-sand">&#10003;</span><span class="text-stone-light/90">{t}</span></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
-
-  <script>
-    const flatpackForm = document.getElementById('flatpack-form') as HTMLFormElement;
-    flatpackForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(flatpackForm));
-
-      // Capture UTM params
-      const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-      const utmParams = new URLSearchParams(window.location.search);
-      const utm: Record<string, string> = {};
-      for (const key of utmKeys) {
-        const val = utmParams.get(key);
-        if (val) utm[key] = val;
-      }
-
-      try {
-        await fetch('/api/flatpack-waitlist', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...data, ...utm }),
-        });
-      } catch { /* silent fail — we show success anyway for UX */ }
-      flatpackForm.innerHTML = '';
-      document.getElementById('flatpack-success')?.classList.remove('hidden');
-      flatpackForm.appendChild(document.getElementById('flatpack-success')!);
-    });
-  </script>
 
   <!-- Hero animation styles -->
   <style>

@@ -22,8 +22,8 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
 ---
 
 <BaseLayout
-  title="Build Your Flat Pack Fit-Out Kit | DIY 4WD Wagon Kits | Bush Bound"
-  description="Design your own flat pack 4WD fit-out kit for your LandCruiser, Patrol, Prado and more. Pick your fridge and options, watch it build in 3D, and get an official quote."
+  title="DIY 4WD Drawer Systems | DIY Drawer Kits Delivered Australia-Wide | Bush Bound"
+  description="Design your own DIY 4WD drawer system for your LandCruiser, Patrol, Prado and more. Pick your Bushman fridge, sliding bed and tables, watch it build in 3D, and get an official quote."
 >
   <style is:global>
     #viewer-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
@@ -43,10 +43,10 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
   <!-- INTRO -->
   <section class="bg-charcoal text-stone-light">
     <div class="container-wide pt-6 pb-5 sm:pt-14 sm:pb-10">
-      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-3">Flat Pack Fit-Out Kits</p>
-      <h1 class="text-2xl sm:text-5xl font-extrabold max-w-3xl">Build your wagon fit-out. Watch it come together.</h1>
+      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-3">DIY Drawer Systems</p>
+      <h1 class="text-2xl sm:text-5xl font-extrabold max-w-3xl">Build your DIY drawer system. Watch it come together.</h1>
       <p class="hidden sm:block text-stone-dark mt-4 max-w-2xl text-base sm:text-lg">
-        Pick your fridge and options, watch it build in 3D and see a price range. Flat packed and delivered to your door, or built and shipped to you ready to install.
+        Pick your Bushman fridge and options, watch it build in 3D and see a price range. Shipped as a DIY kit to build yourself, or built by us and shipped ready to install.
       </p>
     </div>
   </section>
@@ -63,7 +63,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
 
             <div class="absolute top-2.5 left-3 right-3 z-10 flex items-start justify-between gap-3 pointer-events-none">
               <div class="min-w-0">
-                <p id="viewer-vehicle" class="text-stone-light font-bold text-sm sm:text-base truncate">Wagon base kit</p>
+                <p id="viewer-vehicle" class="text-stone-light font-bold text-sm sm:text-base truncate">Wagon drawer system</p>
                 <p id="viewer-changes" class="text-stone-light/80 text-xs mt-0.5 line-clamp-1 sm:line-clamp-2"></p>
               </div>
               <div class="text-right shrink-0">
@@ -163,8 +163,29 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
   </section>
 
 
+  <!-- Why only Bushman? -->
+  <dialog id="bushman-modal" class="m-auto w-[min(92vw,32rem)] rounded-2xl p-0 backdrop:bg-black/60" aria-labelledby="bushman-title">
+    <div class="p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="bushman-title" class="text-xl font-bold text-charcoal">Why only Bushman fridges?</h2>
+        <button type="button" data-close-bushman class="min-h-[40px] min-w-[40px] -mr-2 -mt-1 inline-flex items-center justify-center rounded-full hover:bg-stone" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <p class="mt-2 text-sm text-muted-foreground">We build every DIY kit around one fridge range, so we can get it right every time.</p>
+      <ul class="mt-4 space-y-3 text-sm text-charcoal">
+        <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span><strong>A perfect fit.</strong> Every cabinet is designed around the exact size, door swing and ventilation of Bushman fridges, so it sits snug, opens fully and breathes properly.</span></li>
+        <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span><strong>Front-opening uprights.</strong> Grab what you need from the front, like the fridge at home, without unpacking the top of the car.</span></li>
+        <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span><strong>7-year warranty.</strong> Bushman back their fridges for 7 years, so you're covered for the long haul.</span></li>
+        <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span><strong>Tried and tested.</strong> We fit them in our own builds and trust them on corrugations, heat and long trips.</span></li>
+      </ul>
+      <p class="mt-4 text-sm text-muted-foreground">Already got a Bushman? Choose <strong>Cabinetry only</strong> and we'll build around it.</p>
+      <button type="button" data-close-bushman class="mt-5 w-full min-h-[48px] bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary-light transition-colors">Got it</button>
+    </div>
+  </dialog>
+
   <script>
-    import { BUILD_OPTIONS, DEFAULT_STORAGE, ORDERING, QUESTIONS, VEHICLES, getVehicle, type VehicleId } from '@/data/kit-builder';
+    import { BUILD_OPTIONS, POWER_OPTIONS, type PowerChoice, DEFAULT_STORAGE, ORDERING, QUESTIONS, VEHICLES, getVehicle, type VehicleId } from '@/data/kit-builder';
     import { carpetColour, tableStorageAllowed, recommend, sanitiseAnswers, type KitAnswers, type Recommendation } from '@/lib/kit-builder/engine';
     import { getUtmParams } from '@/lib/utm';
     import type { KitScene } from '@/lib/kit-builder/scene';
@@ -179,18 +200,6 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
     const GOOGLE_KEY = (import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY as string | undefined) || '';
     // Same rule as the main quote form.
     const MOBILE_RE = /^(\+?61|0)4\d{2}\s?\d{3}\s?\d{3}$/;
-    const TIMELINES = [
-      { value: 'asap', label: 'ASAP' },
-      { value: '3-months', label: 'Within 3 months' },
-      { value: '6-months', label: 'Within 6 months' },
-      { value: 'planning', label: 'Just planning' },
-    ];
-    const BUDGETS = [
-      { value: 'under-5k', label: 'Under $5K' },
-      { value: '5k-25k', label: '$5K to $25K' },
-      { value: '25k-50k', label: '$25K to $50K' },
-      { value: '50k-plus', label: '$50K+' },
-    ];
     const REFERRALS = [
       { value: 'instagram', label: 'Instagram' },
       { value: 'facebook', label: 'Facebook' },
@@ -222,7 +231,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
     function withDefaults(a: KitAnswers): KitAnswers {
       a.fridge ??= 'upright-65';
       a.storage ??= [...DEFAULT_STORAGE];
-      // This form is flat pack only: flat packed or built, and shipped either way (no workshop install, so no carpet).
+      // DIY kits only: built by them or by us, and shipped either way (no workshop install, so no carpet).
       if (a.build !== 'diy' && a.build !== 'assembled') a.build = 'diy';
       delete a.carpet;
       a.finish ??= 'hex';
@@ -480,11 +489,10 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
         </button>`;
     }
 
-    type SupplyKey = 'ownFridge' | 'ownBedding' | 'ownTable';
+    type SupplyKey = 'ownFridge' | 'ownBedding';
     const SUPPLY: Record<SupplyKey, { title: string; inc: [string, string]; own: [string, string] }> = {
-      ownFridge: { title: 'Fridge', inc: ['Fridge included', 'We supply the fridge'], own: ['Cabinetry only', 'I\'ve got one or I\'ll buy it'] },
-      ownBedding: { title: 'Mattress', inc: ['Mattress included', 'Folding mattress made to fit'], own: ['Bed only', 'I\'ll sort my own mattress'] },
-      ownTable: { title: 'Table', inc: ['Table included', 'Our folding Bush Bound table'], own: ['Storage only', 'I\'ve got a table or I\'ll buy one'] },
+      ownFridge: { title: 'Fridge', inc: ['Fridge included', 'We supply the Bushman fridge'], own: ['Cabinetry only', 'I\'ve already got a Bushman'] },
+      ownBedding: { title: 'Mattress', inc: ['Mattress included', 'Folding mattress made to fit'], own: ['Bed only', 'Just the platform'] },
     };
 
     /** Is the gear included, or are they just buying the cabinetry? */
@@ -506,23 +514,22 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       const sections = QUESTIONS.map((q) => {
         const v = (answers as Record<string, unknown>)[q.id];
         const selected = (x: string) => (Array.isArray(v) ? v.includes(x) : v === x);
-        // (Marine carpet isn't offered here: it's only done when we build and install, and this form is flat pack only.)
+        // (Marine carpet isn't offered here: it's only done when we build and install, and these are DIY kits.)
         const extra = q.id === 'fridge' ? `<div class="mt-2.5">${supplyToggle('ownFridge')}</div>` : '';
         const after = (value: string) => {
           if (q.id !== 'storage' || !selected(value)) return '';
           if (value === 'bed') return supplyToggle('ownBedding');
-          if (value === 'cubby') return supplyToggle('ownTable');
           return '';
         };
         return `
           <div class="mt-6 first:mt-0">
             <h3 class="text-lg font-bold text-charcoal">${escapeHtml(q.title)}</h3>
-            <p class="text-sm text-muted-foreground mt-0.5 mb-3">${escapeHtml(q.help)}</p>
+            <p class="text-sm text-muted-foreground mt-0.5 mb-3">${escapeHtml(q.help)}${q.id === 'fridge' ? ' <button type="button" data-bushman class="font-semibold text-primary underline whitespace-nowrap">Why only Bushman?</button>' : ''}</p>
             <div class="grid gap-2.5" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${escapeHtml(q.title)}">
               ${q.options.map((o) => {
-                // No folding table storage with the drawer fridge cavity (its taller cabinet leaves dead space).
+                // No folding table storage with the drawer fridge (its taller cabinet leaves dead space).
                 const blocked = q.id === 'storage' && o.value === 'cubby' && !tableStorageAllowed(answers);
-                const sub = blocked ? 'Not available with the drawer fridge cavity. The taller cabinet would leave dead space above the table.' : o.sub;
+                const sub = blocked ? 'Not available with the drawer fridge. The taller cabinet would leave dead space above the table.' : o.sub;
                 return optionCard(q.id, o.value, o.label, sub, selected(o.value) && !blocked, !!q.multi, blocked) + (blocked ? '' : after(o.value));
               }).join('')}
             </div>
@@ -531,9 +538,9 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       }).join('');
 
       $('question-body').innerHTML = `
-        <p class="text-sand-dark font-medium text-xs uppercase tracking-widest mb-2">Wagon fit-out builder</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Build your fit-out</h2>
-        <p class="text-sm text-muted-foreground mt-2">Our wagon base kit: evenly split drawers in black honeycomb birch ply, cut to suit your vehicle. Pick your options, then <button type="button" data-open-preview class="font-semibold text-primary underline">see it in 3D</button>.</p>
+        <p class="text-sand-dark font-medium text-xs uppercase tracking-widest mb-2">DIY drawer system builder</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Build your drawer system</h2>
+        <p class="text-sm text-muted-foreground mt-2">Our wagon drawer system: evenly split drawers in black honeycomb birch ply, cut to suit your vehicle. Pick your options, then <button type="button" data-open-preview class="font-semibold text-primary underline">see it in 3D</button>.</p>
         <div class="mt-6">${sections}</div>
         <button type="button" id="next-btn" class="mt-6 w-full min-h-[52px] bg-primary text-primary-foreground font-bold rounded-md hover:bg-primary-light transition-colors">Next: your details</button>
         <p class="mt-2 text-center text-xs text-muted-foreground">Free, no obligation. Takes about a minute.</p>
@@ -614,31 +621,39 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
     function orderingHtml() {
       const rows = [
         ['Payment', ORDERING.payment],
-        ['Made in', ORDERING.make],
-        ['Delivery', `${ORDERING.delivery}, Australia-wide`],
+        ['Build time', `${ORDERING.build}. ${ORDERING.buildNote}`],
+        ['Delivery', ORDERING.delivery],
       ];
       return `
         <p class="text-xs font-bold uppercase tracking-wider text-sand-dark mb-2">How ordering works</p>
         <dl class="space-y-1.5 text-sm">
-          ${rows.map(([k, v]) => `<div class="flex gap-3"><dt class="w-20 shrink-0 font-semibold text-charcoal">${k}</dt><dd class="text-charcoal">${escapeHtml(v)}</dd></div>`).join('')}
-          <div class="flex gap-3"><dt class="w-20 shrink-0 font-semibold text-charcoal">Estimate</dt><dd class="text-charcoal"><span data-bracket class="font-bold">${escapeHtml(bracket || '…')}</span></dd></div>
+          ${rows.map(([k, v]) => `<div class="flex gap-3"><dt class="w-24 shrink-0 font-semibold text-charcoal">${k}</dt><dd class="text-charcoal">${escapeHtml(v)}</dd></div>`).join('')}
+          <div class="flex gap-3"><dt class="w-24 shrink-0 font-semibold text-charcoal">Estimate</dt><dd class="text-charcoal"><span data-bracket class="font-bold">${escapeHtml(bracket || '…')}</span></dd></div>
         </dl>
         <p class="mt-2.5 text-xs text-muted-foreground">${escapeHtml(ORDERING.note)}</p>`;
     }
 
-    function chips(name: string, options: { value: string; label: string }[]) {
-      return `<div class="flex flex-wrap gap-2" role="radiogroup">${options.map((o) => {
-        const on = form[name] === o.value;
-        return `<button type="button" data-chip="${name}" data-value="${o.value}" role="radio" aria-checked="${on}"
-          class="min-h-[44px] px-3.5 rounded-full border-2 text-sm font-medium transition-colors ${on ? 'border-primary bg-primary text-primary-foreground' : 'border-stone-dark/30 text-charcoal hover:border-primary/60 bg-white'}">${o.label}</button>`;
-      }).join('')}</div>`;
+    /** Their 12V choice, from the engine's answers (power12 + electricalBuild). */
+    function powerChoice(): PowerChoice | null {
+      if (answers.power12 === 'no') return 'none';
+      if (answers.power12 === 'yes') return answers.electricalBuild === 'assembled' ? 'built' : 'parts';
+      return null;
+    }
+    function setPower(choice: PowerChoice) {
+      if (choice === 'none') {
+        answers.power12 = 'no';
+        delete answers.electricalBuild;
+      } else {
+        answers.power12 = 'yes';
+        answers.electricalBuild = choice === 'built' ? 'assembled' : 'diy';
+      }
     }
 
     function renderDetails() {
       const first = (form.name ?? '').trim().split(' ')[0];
       $('question-body').innerHTML = `
         <h2 class="text-2xl font-bold text-charcoal">Almost done${first ? `, ${escapeHtml(first)}` : ''}</h2>
-        <p class="text-sm text-muted-foreground mt-1.5 mb-5">A few quick ones so we can quote it properly.</p>
+        <p class="text-sm text-muted-foreground mt-1.5 mb-5">Two quick choices and where to send it.</p>
         <form id="details-form" class="space-y-6" novalidate>
           <fieldset>
             <legend class="text-sm font-semibold text-charcoal mb-2">How do you want it?</legend>
@@ -647,44 +662,41 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
             </div>
           </fieldset>
 
+          <fieldset>
+            <legend class="text-sm font-semibold text-charcoal">12V power for your fridge</legend>
+            <p class="text-xs text-muted-foreground mt-0.5 mb-2">12V isn't included in the kit price, and your fridge needs it to run. How do you want to power it?</p>
+            <div class="grid gap-2.5" role="radiogroup">
+              ${POWER_OPTIONS.map((o) => optionCard('power', o.value, o.label, o.sub, powerChoice() === o.value, false)).join('')}
+            </div>
+            <p id="power-error" class="hidden mt-2 text-sm text-destructive" role="alert"></p>
+          </fieldset>
+
           <div id="ordering-box" class="rounded-lg bg-stone-light border border-stone-dark/15 p-4">${orderingHtml()}</div>
 
           <fieldset class="space-y-3">
             <legend class="text-sm font-semibold text-charcoal mb-2">Delivery address</legend>
             <div class="relative">
-              <label for="f-street" class="block text-sm text-charcoal">Street address</label>
+              <label for="f-street" class="${GOOGLE_KEY ? 'sr-only' : 'block text-sm text-charcoal'}">Street address</label>
               <input id="f-street" name="street" type="text" maxlength="200" autocomplete="${GOOGLE_KEY ? 'off' : 'address-line1'}"
                 ${GOOGLE_KEY ? 'role="combobox" aria-expanded="false" aria-controls="street-results" aria-autocomplete="list"' : ''}
                 placeholder="${GOOGLE_KEY ? 'Start typing your address' : 'e.g. 12 Smith Street'}" value="${escapeHtml(form.street ?? '')}" class="${inputCls}" />
               <ul id="street-results" role="listbox" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-72 overflow-auto bg-white border border-stone-dark/30 rounded-md shadow-lg"></ul>
             </div>
+            ${GOOGLE_KEY ? (form.location ? `<p class="text-xs text-muted-foreground">${escapeHtml(form.location)}</p>` : '') : `
             <div class="relative">
               <label for="loc-input" class="block text-sm text-charcoal">Suburb or postcode</label>
               <input id="loc-input" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="loc-results" aria-autocomplete="list"
                 placeholder="Type a postcode or suburb" value="${escapeHtml(form.location ?? '')}" class="${inputCls}" />
               <ul id="loc-results" role="listbox" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-auto bg-white border border-stone-dark/30 rounded-md shadow-lg"></ul>
-            </div>
+            </div>`}
             <p id="loc-error" class="hidden text-sm text-destructive" role="alert"></p>
           </fieldset>
-
-          <div>
-            <p class="text-sm font-semibold text-charcoal mb-2">When do you need it?</p>
-            ${chips('timeline', TIMELINES)}
-          </div>
-
-          <div>
-            <p class="text-sm font-semibold text-charcoal mb-2">Rough budget for your whole setup <span class="font-normal text-muted-foreground">(optional)</span></p>
-            ${chips('budget', BUDGETS)}
-          </div>
 
           <label class="block text-sm"><span class="font-semibold text-charcoal">How did you hear about us? <span class="font-normal text-muted-foreground">(optional)</span></span>
             <select name="referral" class="${inputCls}">
               <option value="">Select one</option>
               ${REFERRALS.map((r) => `<option value="${r.value}" ${form.referral === r.value ? 'selected' : ''}>${r.label}</option>`).join('')}
             </select></label>
-
-          <label class="block text-sm"><span class="font-semibold text-charcoal">Anything else? <span class="font-normal text-muted-foreground">(model year, 12V or 240V power, anything we should know)</span></span>
-            <textarea name="notes" rows="3" maxlength="2000" class="${inputCls}">${escapeHtml(form.notes ?? '')}</textarea></label>
 
           <div>
             <p id="details-error" class="hidden mb-3 text-sm text-destructive" role="alert"></p>
@@ -806,7 +818,9 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       form.state = p.state;
       form.postcode = p.postcode;
       form.location = `${p.suburb}, ${p.state} ${p.postcode}`;
-      $<HTMLInputElement>('loc-input').value = form.location;
+      // (No suburb field when Google fills the address in.)
+      const locInput = document.getElementById('loc-input') as HTMLInputElement | null;
+      if (locInput) locInput.value = form.location;
       showMatches([]);
       $('loc-error').classList.add('hidden');
       save();
@@ -815,6 +829,12 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
     async function submitDetails(btn: HTMLButtonElement) {
       $('details-error').classList.add('hidden');
       $('loc-error').classList.add('hidden');
+      if (!powerChoice()) {
+        return showError('power-error', 'Pick how you\'ll power the fridge.');
+      }
+      if (GOOGLE_KEY && (!form.postcode || !form.suburb || !form.state)) {
+        return showError('loc-error', 'Start typing your delivery address, then pick it from the list.', 'f-street');
+      }
       if ((form.street ?? '').trim().length < 3) {
         return showError('loc-error', 'Pop in the street address we should deliver to.', 'f-street');
       }
@@ -826,7 +846,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       const contact = {
         name: form.name, email: form.email, phone: form.phone,
         address: (form.street ?? '').trim(), suburb: form.suburb, state: form.state, postcode: form.postcode,
-        timeline: form.timeline ?? '', budget: form.budget ?? '', referral: form.referral ?? '', notes: form.notes ?? '',
+        referral: form.referral ?? '',
       };
       try {
         const res = await fetch('/api/kit-builder', {
@@ -870,7 +890,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
         'We check your picks and send your official quote within 48 hours',
         'We confirm your design and exact price with you',
         'Full payment up front locks it in',
-        answers.build === 'assembled' ? `We build it: ${ORDERING.make}` : `We cut and pack it: ${ORDERING.make}`,
+        answers.build === 'assembled' ? `We cut and build it in our workshop: ${ORDERING.build}` : `We cut and pack it in our workshop: ${ORDERING.build}`,
         `Delivered to your door: ${ORDERING.delivery}`,
       ];
       $('question-body').innerHTML = `
@@ -924,6 +944,11 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       }
       if (target.closest('#another-btn')) return startOver();
 
+      if (target.closest('[data-bushman]')) {
+        $<HTMLDialogElement>('bushman-modal').showModal();
+        return;
+      }
+
       const supply = target.closest<HTMLButtonElement>('[data-supply]');
       if (supply) {
         const key = supply.dataset.supply as SupplyKey;
@@ -957,6 +982,15 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       if (!opt || opt.disabled) return;
       const q = opt.dataset.q!;
       const picked = opt.dataset.value!;
+      if (q === 'power') {
+        setPower(picked as PowerChoice);
+        save();
+        refresh();
+        const y = window.scrollY;
+        renderDetails();
+        window.scrollTo({ top: y });
+        return;
+      }
       if (q === 'build') {
         answers.build = picked as KitAnswers['build'];
         save();
@@ -975,10 +1009,9 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
         if (adding && !isMobile()) setOpen(true);
       } else {
         (answers as Record<string, unknown>)[q] = picked;
-        // Switching to the drawer fridge cavity drops the folding table storage.
+        // Switching to the drawer fridge drops the folding table storage.
         if (q === 'fridge' && !tableStorageAllowed(answers) && answers.storage?.includes('cubby')) {
           answers.storage = answers.storage.filter((s) => s !== 'cubby');
-          delete answers.ownTable;
         }
       }
       save();
@@ -1106,6 +1139,13 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       if (!(e.target as HTMLElement).closest('#loc-input, #loc-results')) {
         if (document.getElementById('loc-results') && !document.getElementById('loc-results')!.classList.contains('hidden')) showMatches([]);
       }
+    });
+
+    // Why only Bushman? modal
+    const bushmanModal = $<HTMLDialogElement>('bushman-modal');
+    bushmanModal.addEventListener('click', (e) => {
+      // Close on the buttons, or a tap on the dark backdrop around the card.
+      if ((e.target as HTMLElement).closest('[data-close-bushman]') || e.target === bushmanModal) bushmanModal.close();
     });
 
     // -----------------------------------------------------------------------

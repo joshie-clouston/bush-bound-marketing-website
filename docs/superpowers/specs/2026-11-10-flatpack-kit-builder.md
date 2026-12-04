@@ -3,6 +3,9 @@
 **Date:** 2026-11-10
 **Page:** `/build-your-kit`
 
+
+> **Update (Dec 2026): renamed to DIY drawer systems.** Keyword research showed nobody searches for "flat pack" kits; they search for drawers and drawer systems (e.g. "4wd drawers" 1,300/mo, "4wd drawer system" 590/mo). The page is now **/diy-drawer-systems** (old /build-your-kit redirects), branded **DIY Kits / DIY Drawer Systems**, linked from the main menu and a **DIY Kits** button in the home hero. Builder changes: fridges are Bushman only (with a "Why only Bushman?" explainer), the drawer fridge is "Drawer fridge 30L", the folding table always comes with the table cubby, step 3 asks how they want it (they build it, or we build it, both shipped) and **how they'll power the fridge** (12V not included / 12V parts shipped / 12V built into the kit, at extra cost), shows build time and delivery, takes one Google-filled delivery address (street + suburb fallback until the key is set) and "How did you hear about us?"; timeline, budget and notes are gone.
+
 ## The opportunity
 
 Wagons (80, 100, 200, 300 Series, Prados, Patrols, Everest, MU-X) are most of our fit-out work. A flat pack DIY kit opens that up to people who can't get to the Gold Coast or don't want to pay for workshop labour. Our build and install service and our 12V work become add-ons.
