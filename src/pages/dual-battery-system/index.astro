@@ -4,11 +4,15 @@ export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { electricalPhotos } from '@/data/electrical-photos';
 import { faqs } from '@/data/faqs';
+import { hub, eduPages, eduGroups, eduHref } from '@/data/dual-battery';
 
 const gallerySlugs = ['bay-overview-1', 'monitor-outlet-timber-cabinet-1', 'bay-cerbo-gx-solar-1'];
 const galleryImages = gallerySlugs.map((slug) => electricalPhotos.find((p) => p.slug === slug)!);
 
 const signOffFaq = faqs.find((f) => f.slug === 'does-12v-240v-electrical-need-to-be-signed-off-by-an-electrician')!;
+const groupedPages = eduGroups
+  .map((g) => ({ group: g, pages: eduPages.filter((p) => p.group === g) }))
+  .filter((x) => x.pages.length);
 
 const pageTitle = 'Dual Battery Systems for 4WD & Touring | 12V & 240V | Bush Bound';
 const pageDescription = 'Dual battery systems for 4WDs, vans and touring vehicles, designed and installed by Bush Bound on the Gold Coast. Run your fridge, charge your devices and power 240V gear safely. 240V work signed off by a licensed electrician.';
@@ -19,7 +23,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Service',
-      name: '12V & 240V Vehicle Electrical Systems',
+      name: 'Dual battery systems for 4WD and touring',
       serviceType: '12V and 240V vehicle electrical installation',
       description: 'Custom 12V dual battery systems and 240V electrical installations for 4WDs, vans and expedition vehicles, designed and signed off by a dual-qualified electrical engineer and licensed electrician.',
       url: pageUrl,
@@ -52,13 +56,14 @@ const jsonLd = {
             text: signOffFaq.answer,
           },
         },
+        ...hub.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       ],
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bushbound.au/' },
-        { '@type': 'ListItem', position: 2, name: '12V & 240V Electrical Systems', item: pageUrl },
+        { '@type': 'ListItem', position: 2, name: 'Dual Battery Systems', item: pageUrl },
       ],
     },
   ],
@@ -106,6 +111,51 @@ const jsonLd = {
     </div>
   </section>
 
+  <!-- Education: what a dual battery system is and how it works -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow max-w-3xl">
+      <div class="space-y-4 text-lg text-charcoal/90 leading-relaxed">
+        {hub.intro.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="mt-10 space-y-10">
+        {hub.sections.map((sec) => (
+          <div>
+            <h2 class="text-2xl font-bold text-charcoal mb-4">{sec.heading}</h2>
+            <div class="space-y-4 text-charcoal/90 leading-relaxed">
+              {sec.paragraphs?.map((p) => <p>{p}</p>)}
+              {sec.bullets?.length ? (
+                <ul class="space-y-2">{sec.bullets.map((b) => <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span>{b}</span></li>)}</ul>
+              ) : null}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Every part of the system -->
+  <section class="section-padding bg-stone" id="parts">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-2 text-center">Every part of the system, explained</h2>
+      <p class="text-muted-foreground text-center max-w-2xl mx-auto mb-10">What each part does, why you need it, and the brands we choose for it.</p>
+      <div class="space-y-8">
+        {groupedPages.map(({ group, pages }) => (
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-sand-dark mb-3">{group}</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {pages.map((p) => (
+                <a href={eduHref(p.slug)} class="group bg-white rounded-xl border border-stone-dark/10 p-5 hover:border-primary/30 hover:shadow-sm transition-all">
+                  <p class="font-bold text-charcoal group-hover:text-primary transition-colors">{p.navLabel} &rarr;</p>
+                  <p class="text-sm text-muted-foreground mt-1">{p.summary}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Body -->
   <section class="section-padding bg-background">
     <div class="container-narrow max-w-3xl">
@@ -149,6 +199,21 @@ const jsonLd = {
           <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
         </svg>
       </a>
+    </div>
+  </section>
+
+  <!-- Hub FAQs -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow max-w-3xl">
+      <h2 class="text-2xl font-bold text-charcoal mb-4">Dual battery system questions</h2>
+      <div class="space-y-3">
+        {hub.faqs.map((f) => (
+          <details class="group bg-white rounded-xl border border-stone-dark/10 p-5">
+            <summary class="cursor-pointer font-semibold text-charcoal list-none flex justify-between gap-4">{f.q}<span class="text-primary group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+            <p class="mt-3 text-charcoal/90 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

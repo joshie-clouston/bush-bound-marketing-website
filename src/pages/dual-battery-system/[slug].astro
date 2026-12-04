@@ -1,0 +1,167 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { eduPages, eduHref, eduPageExists, findEduPage, type EduPage } from '@/data/dual-battery';
+import { trustedBrands } from '@/data/brands';
+
+export function getStaticPaths() {
+  return eduPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: EduPage };
+const url = `https://bushbound.au/dual-battery-system/${page.slug}`;
+const brand = page.pick ? trustedBrands.find((b) => b.slug === page.pick!.brand) : undefined;
+// The brand's own page on our site if it has one (and it isn't this page), otherwise its Trusted Brands entry.
+const brandHref = brand ? (brand.page && brand.page !== `/dual-battery-system/${page.slug}` && eduPageExists(brand.page) ? brand.page : `/trusted-brands#${brand.slug}`) : '';
+const related = page.related
+  .map((slug) => (slug === '/4wd-drawers' ? { href: '/4wd-drawers', label: '4WD drawer fit-outs', summary: 'Drawers, fridge, dual battery and water, designed and installed.' } : (() => {
+    const p = findEduPage(slug);
+    return p ? { href: eduHref(p.slug), label: p.navLabel, summary: p.summary } : null;
+  })()))
+  .filter((x): x is { href: string; label: string; summary: string } => !!x);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.description,
+      url,
+      publisher: { '@type': 'Organization', name: 'Bush Bound', url: 'https://bushbound.au' },
+    },
+    ...(page.faqs?.length ? [{
+      '@type': 'FAQPage',
+      mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }] : []),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bushbound.au/' },
+        { '@type': 'ListItem', position: 2, name: 'Dual Battery Systems', item: 'https://bushbound.au/dual-battery-system' },
+        { '@type': 'ListItem', position: 3, name: page.navLabel, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" is:inline />
+
+  <!-- Hero -->
+  <section class="section-padding bg-charcoal text-stone-light">
+    <div class="container-narrow max-w-3xl">
+      <nav class="text-sm text-stone-dark mb-5" aria-label="Breadcrumb">
+        <a href="/dual-battery-system" class="hover:text-sand transition-colors">Dual Battery Systems</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span class="text-stone-light/80">{page.group}</span>
+      </nav>
+      <h1 class="text-3xl sm:text-5xl font-extrabold mb-6">{page.h1}</h1>
+      {page.intro.map((p) => <p class="text-lg text-stone/90 mb-4 last:mb-0">{p}</p>)}
+    </div>
+  </section>
+
+  <!-- Body -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow max-w-3xl">
+      <div class="space-y-10">
+        {page.sections.map((s) => (
+          <div>
+            <h2 class="text-2xl font-bold text-charcoal mb-4">{s.heading}</h2>
+            <div class="space-y-4 text-charcoal/90 leading-relaxed">
+              {s.paragraphs?.map((p) => <p>{p}</p>)}
+              {s.bullets?.length ? (
+                <ul class="space-y-2">
+                  {s.bullets.map((b) => <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span>{b}</span></li>)}
+                </ul>
+              ) : null}
+              {s.table && (
+                <div class="overflow-x-auto rounded-xl border border-stone-dark/15 bg-white">
+                  <table class="w-full text-sm text-left">
+                    {s.table.caption && <caption class="text-left text-xs text-muted-foreground px-4 pt-3">{s.table.caption}</caption>}
+                    <thead class="bg-stone text-charcoal"><tr>{s.table.head.map((h) => <th class="px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
+                    <tbody>{s.table.rows.map((r) => <tr class="border-t border-stone-dark/10">{r.map((c) => <td class="px-4 py-3 align-top">{c}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {page.pick && brand && (
+        <aside class="mt-12 rounded-xl border-2 border-primary/30 bg-white p-6 sm:p-7">
+          <p class="text-xs font-bold uppercase tracking-wider text-sand-dark mb-1">Our pick</p>
+          <h2 class="text-xl font-bold text-charcoal">{page.pick.heading}</h2>
+          <p class="mt-2 text-charcoal/90">{page.pick.text}</p>
+          <a href={brandHref} class="mt-4 inline-flex items-center gap-1.5 text-primary font-semibold hover:text-primary-light">Why we choose {brand.name} &rarr;</a>
+        </aside>
+      )}
+
+      {page.whyWeChoose && (
+        <aside class="mt-8 rounded-xl bg-stone p-6 sm:p-7">
+          <h2 class="text-xl font-bold text-charcoal mb-2">Why we choose it</h2>
+          <p class="text-charcoal/90">{page.whyWeChoose}</p>
+        </aside>
+      )}
+
+      {page.external && (
+        <p class="mt-6 text-sm text-muted-foreground">
+          Current specs and models: <a href={page.external.href} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-2">{page.external.label} &nearr;</a>
+        </p>
+      )}
+
+      {page.faqs?.length ? (
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold text-charcoal mb-4">Common questions</h2>
+          <div class="space-y-3">
+            {page.faqs.map((f) => (
+              <details class="group bg-white rounded-xl border border-stone-dark/10 p-5">
+                <summary class="cursor-pointer font-semibold text-charcoal list-none flex justify-between gap-4">{f.q}<span class="text-primary group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+                <p class="mt-3 text-charcoal/90 leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {related.length ? (
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold text-charcoal mb-4">Keep building your system</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/dual-battery-system" class="group bg-white rounded-xl border border-stone-dark/10 p-5 hover:border-primary/30 hover:shadow-sm transition-all">
+              <p class="font-bold text-charcoal group-hover:text-primary transition-colors">Dual battery systems &rarr;</p>
+              <p class="text-sm text-muted-foreground mt-1">How it all fits together, and how we design and install yours.</p>
+            </a>
+            {related.map((r) => (
+              <a href={r.href} class="group bg-white rounded-xl border border-stone-dark/10 p-5 hover:border-primary/30 hover:shadow-sm transition-all">
+                <p class="font-bold text-charcoal group-hover:text-primary transition-colors">{r.label} &rarr;</p>
+                <p class="text-sm text-muted-foreground mt-1">{r.summary}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden">
+    <div class="bg-gradient-to-br from-primary-dark via-primary to-primary-light py-16 sm:py-20">
+      <div class="container-narrow text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">Get it designed and installed as one system</h2>
+        <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
+          Not a box of parts. Tell us what you want to run and we'll design, install and test your dual battery system on the Gold Coast.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/quote" class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Get a dual battery system quote</a>
+          <a href="/dual-battery-system" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">Back to dual battery systems</a>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
+</BaseLayout>

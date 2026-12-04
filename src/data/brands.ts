@@ -35,6 +35,7 @@ export const trustedBrands: Brand[] = [
       'Backed by a 5-year manufacturer warranty',
     ],
     picks: ['dc-dc-charger', 'solar-controller', 'battery-monitor', 'inverter', 'system-monitoring'],
+    page: '/dual-battery-system/victron',
   },
   {
     slug: 'bushman',
@@ -47,6 +48,7 @@ export const trustedBrands: Brand[] = [
       'Backed by a 7-year manufacturer warranty',
     ],
     picks: ['fridge'],
+    page: '/dual-battery-system/bushman-fridge',
   },
   {
     slug: 'arb',

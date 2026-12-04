@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { trustedBrands } from '@/data/brands';
+import { eduPageExists } from '@/data/dual-battery';
 ---
 
 <BaseLayout
@@ -45,7 +46,7 @@ import { trustedBrands } from '@/data/brands';
               ))}
             </ul>
           ) : null}
-          {brand.page && (
+          {brand.page && eduPageExists(brand.page) && (
             <a href={brand.page} class="mt-5 inline-flex items-center gap-1.5 text-primary font-semibold hover:text-primary-light">More on {brand.name} &rarr;</a>
           )}
         </article>
