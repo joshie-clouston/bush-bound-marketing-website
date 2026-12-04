@@ -1,0 +1,105 @@
+---
+/**
+ * Full-screen photo viewer. Any link with `data-lightbox="<group>"` whose href is an image opens
+ * here instead, uncropped, with next/previous through the rest of its group (arrow keys and swipe
+ * work too). Optional: `data-caption` (shown at the bottom) and `data-link` + `data-link-label`
+ * (a button, e.g. to the full build). Without JavaScript the link just opens the image.
+ */
+---
+
+<dialog id="lightbox" class="lightbox m-0 p-0 w-full h-full max-w-none max-h-none bg-transparent" aria-label="Photo viewer">
+  <div class="fixed inset-0 bg-black/95 flex flex-col text-stone-light select-none">
+    <div class="flex items-center justify-between gap-3 px-3 sm:px-5 pt-3" style="padding-top: max(0.75rem, env(safe-area-inset-top))">
+      <p id="lightbox-count" class="text-sm text-stone-light/70 tabular-nums" aria-live="polite"></p>
+      <button id="lightbox-close" type="button" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors" aria-label="Close">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 min-h-0 flex items-center justify-center px-2 sm:px-16 py-3">
+      <img id="lightbox-img" alt="" class="max-w-full max-h-full object-contain rounded-md shadow-2xl" />
+      <button id="lightbox-prev" type="button" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors" aria-label="Previous photo">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+      </button>
+      <button id="lightbox-next" type="button" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors" aria-label="Next photo">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+      </button>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-4 pb-4 text-center" style="padding-bottom: max(1rem, env(safe-area-inset-bottom))">
+      <p id="lightbox-caption" class="text-sm text-stone-light/85"></p>
+      <a id="lightbox-link" href="#" class="hidden min-h-[44px] inline-flex items-center gap-1.5 px-4 rounded-md bg-sand text-charcoal text-sm font-bold hover:bg-sand-light transition-colors"></a>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .lightbox::backdrop { background: transparent; }
+  .lightbox[open] { display: block; }
+</style>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  if (dialog) {
+    const img = document.getElementById('lightbox-img') as HTMLImageElement;
+    const count = document.getElementById('lightbox-count')!;
+    const caption = document.getElementById('lightbox-caption')!;
+    const link = document.getElementById('lightbox-link') as HTMLAnchorElement;
+    const prev = document.getElementById('lightbox-prev')!;
+    const next = document.getElementById('lightbox-next')!;
+    let items: HTMLAnchorElement[] = [];
+    let index = 0;
+
+    function show(i: number) {
+      index = (i + items.length) % items.length;
+      const a = items[index];
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt ?? '';
+      count.textContent = items.length > 1 ? `${index + 1} of ${items.length}` : '';
+      caption.textContent = a.dataset.caption ?? '';
+      if (a.dataset.link) {
+        link.href = a.dataset.link;
+        link.textContent = a.dataset.linkLabel ?? 'See the full build';
+        link.classList.remove('hidden');
+        link.classList.add('inline-flex');
+      } else {
+        link.classList.add('hidden');
+        link.classList.remove('inline-flex');
+      }
+      prev.classList.toggle('hidden', items.length < 2);
+      next.classList.toggle('hidden', items.length < 2);
+      // Warm up the neighbours so next/previous are instant.
+      for (const j of [index + 1, index - 1]) new Image().src = items[(j + items.length) % items.length].href;
+    }
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      items = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${CSS.escape(a.dataset.lightbox!)}"]`)];
+      show(items.indexOf(a));
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+
+    dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); });
+    document.getElementById('lightbox-close')!.addEventListener('click', () => dialog.close());
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    // Tapping the dark area around the photo closes it.
+    document.getElementById('lightbox-stage')!.addEventListener('click', (e) => { if (e.target === e.currentTarget) dialog.close(); });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    // Swipe left/right on phones.
+    let startX = 0;
+    let startY = 0;
+    dialog.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && items.length > 1) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+</script>

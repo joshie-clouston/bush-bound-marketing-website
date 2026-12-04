@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { reviews } from '@/data/reviews';
+import Lightbox from '@/components/ui/Lightbox.astro';
 
 const excludeFromGallery = ['luis-c-hiace', 'katrina-s-multivan'];
 const galleryReviews = reviews.filter(r => !excludeFromGallery.includes(r.slug));
@@ -45,7 +46,7 @@ const grouped = categories.map(cat => ({
           Fit-out photo gallery
         </h1>
         <p class="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Browse photos from our builds. Click any image to see the full review and all photos from that build.
+          Browse photos from our builds. Tap any photo to see it full size, then jump to that build's review and photos.
         </p>
       </div>
 
@@ -55,7 +56,14 @@ const grouped = categories.map(cat => ({
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {group.reviews.flatMap((review) =>
               review.images.slice(0, group.key === 'other' ? 5 : 4).map((img) => (
-                <a href={`/reviews/${review.slug}`} class="group rounded-xl overflow-hidden bg-stone aspect-square">
+                <a
+                  href={img}
+                  data-lightbox="gallery"
+                  data-caption={`${review.name}'s ${review.vehicle}`}
+                  data-link={`/reviews/${review.slug}`}
+                  data-link-label={`See ${review.name.split(' ')[0]}'s full build`}
+                  class="group rounded-xl overflow-hidden bg-stone aspect-[3/4] cursor-zoom-in"
+                >
                   <img
                     src={img}
                     alt={`${review.name}'s ${review.vehicle} fit-out`}
@@ -70,6 +78,7 @@ const grouped = categories.map(cat => ({
       ))}
     </div>
   </section>
+  <Lightbox />
 
   <!-- CTA -->
   <section class="relative overflow-hidden">

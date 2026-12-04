@@ -10,7 +10,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "scripts/migrate.sh local",
     "db:migrate:remote": "scripts/migrate.sh remote",
-    "db:build-postcodes": "npx tsx scripts/build-postcodes.ts"
+    "db:build-postcodes": "npx tsx scripts/build-postcodes.ts",
+    "photos:sizes": "node scripts/photo-sizes.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
