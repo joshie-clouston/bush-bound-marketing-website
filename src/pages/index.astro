@@ -65,7 +65,7 @@ const heroImages = heroPhotos.map((img) => {
 const STACK = 5;
 ---
 
-<BaseLayout title="4WD Drawer Systems & Fit-Outs Gold Coast | DIY Drawer Kits | Bush Bound" description="Custom 4WD drawer systems on the Gold Coast, QLD, with Bushman fridges and 12V and 240V power built in. Designed in 3D, CNC-cut from premium birch ply and installed, or shipped Australia-wide as a DIY kit. Get a free quote.">
+<BaseLayout title="4WD Drawers & Fit-Outs Gold Coast | Dual Battery Systems | DIY Drawer Kits | Bush Bound" description="Custom 4WD drawers on Teflon slides, with your fridge, dual battery system and water built in. Designed in 3D, CNC cut and installed on the Gold Coast, or shipped Australia-wide as a DIY drawer kit. Get a free quote.">
 
   <link slot="head" rel="preload" as="image" type="image/webp" href="/images/hero/toyota-landcruiser-troopcarrier-jack-1.webp" />
 
@@ -169,14 +169,14 @@ const STACK = 5;
         <!-- Left: Text -->
         <div class="lg:w-1/2 text-center lg:text-left">
           <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4">
-            Bush Bound Drawer Systems
+            Bush Bound 4WD Drawer Fit-Outs
           </p>
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6" style="text-shadow: 0 2px 20px rgba(0,0,0,0.4);">
-            Premium 4WD drawer systems,<br />
+            4WD drawers and fit-outs,<br />
             <span class="text-sand">built for adventure.</span>
           </h1>
           <p class="text-lg sm:text-xl text-stone/90 max-w-xl mb-10">
-            Custom drawer systems for 4WDs, Troop Carriers and vans, with fridges, 12V and 240V power built in. Installed on the Gold Coast, or shipped Australia-wide as a DIY kit.
+            Teflon-slide drawers, fridges, dual battery systems and water for 4WDs, Troop Carriers and vans. Installed on the Gold Coast, or shipped Australia-wide as a DIY drawer kit.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full sm:w-auto">
             <a
@@ -186,10 +186,10 @@ const STACK = 5;
               Get a Free Quote
             </a>
             <a
-              href="/diy-drawer-systems"
+              href="/diy-drawer-kits"
               class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 border-2 border-stone-light/40 text-stone-light font-semibold text-base rounded-md bg-white/5 hover:border-sand hover:text-sand hover:bg-sand/10 transition-colors"
             >
-              DIY Kits
+              DIY Drawer Kits
             </a>
           </div>
         </div>
@@ -237,10 +237,10 @@ const STACK = 5;
     <!-- Trusted brands banner -->
     <div class="absolute bottom-6 left-0 right-0 z-10 px-5">
       <div class="container-wide flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3">
-        <p class="text-[11px] uppercase tracking-[0.2em] text-sand/90 font-semibold whitespace-nowrap">Trusted brands we fit</p>
+        <a href="/trusted-brands" class="text-[11px] uppercase tracking-[0.2em] text-sand/90 hover:text-sand font-semibold whitespace-nowrap">Trusted brands we fit &rarr;</a>
         <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2" aria-label="Brands we fit">
           {trustedBrands.map((b) => (
-            <li title={b.what}>
+            <li title={b.what ?? b.name}>
               {b.logo
                 ? <img src={b.logo} alt={b.name} class="h-6 sm:h-7 w-auto opacity-75 hover:opacity-100 transition-opacity" loading="lazy" />
                 : <span class="text-stone-light/70 hover:text-stone-light transition-colors font-extrabold tracking-wide text-base sm:text-lg uppercase">{b.name}</span>}
@@ -378,7 +378,7 @@ const STACK = 5;
 
       <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto" data-animate="fade-up">
         <!-- 4WDs -->
-        <a href="/fit-outs" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
+        <a href="/4wd-drawers" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
           <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
             <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-5h15l1.5 5M4 17h16a1 1 0 001-1v-5H3v5a1 1 0 001 1z" />
@@ -392,7 +392,7 @@ const STACK = 5;
         </a>
 
         <!-- Troopies -->
-        <a href="/fit-outs" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
+        <a href="/4wd-drawers" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
           <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
             <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-5h15l1.5 5M4 17h16a1 1 0 001-1v-5H3v5a1 1 0 001 1z" />
@@ -407,7 +407,7 @@ const STACK = 5;
         </a>
 
         <!-- Vans -->
-        <a href="/fit-outs" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
+        <a href="/4wd-drawers" class="group bg-white rounded-xl p-8 border border-stone-dark/10 hover:border-sand/40 hover:shadow-md transition-all cursor-pointer">
           <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
             <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M2 11V8a2 2 0 012-2h11l3 4h2a2 2 0 012 2v3M4 17h16a1 1 0 001-1v-2H3v2a1 1 0 001 1z" />
@@ -621,7 +621,7 @@ const STACK = 5;
           <p class="text-lg text-charcoal/80 mb-8" data-animate="fade-up">
             240V is legally required to be signed off by a licensed electrician. We hold 12V to the same standard, because a fire doesn't care what voltage started it, and neither does your insurer.
           </p>
-          <a href="/electrical-systems" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground font-bold text-base rounded-md hover:bg-primary-light transition-colors" data-animate="fade-up">
+          <a href="/dual-battery-system" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground font-bold text-base rounded-md hover:bg-primary-light transition-colors" data-animate="fade-up">
             Learn More
           </a>
         </div>
@@ -773,21 +773,21 @@ const STACK = 5;
         <div class="max-w-lg">
           <p class="text-sand font-medium text-sm uppercase tracking-widest mb-2">DIY Kits</p>
           <h2 class="text-2xl sm:text-3xl font-bold mb-3" data-animate="fade-up">
-            DIY drawer systems, delivered Australia-wide
+            DIY drawer kits, delivered Australia-wide
           </h2>
           <p class="text-stone-dark" data-animate="fade-up">
-            Prefer to build it yourself? Design your drawer system in 3D, pick your Bushman fridge, sliding bed and tables, and see a price range straight away. We CNC cut it from premium birch ply and ship it ready to assemble, or build it for you to install.
+            Prefer to build it yourself? Design your Bush Bound Teflon drawer kit in 3D, pick your Bushman fridge, sliding bed and tables, and see a price range straight away. We CNC cut it from premium birch ply and ship it ready to assemble, or we build it and ship it ready for you to install.
           </p>
-          <a href="/diy-drawer-systems" class="inline-flex items-center justify-center mt-6 px-6 py-3 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors" data-animate="fade-up">
+          <a href="/diy-drawer-kits" class="inline-flex items-center justify-center mt-6 px-6 py-3 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors" data-animate="fade-up">
             Design your DIY kit
           </a>
         </div>
         <ul class="grid gap-3 w-full md:max-w-sm shrink-0 text-sm" data-animate="fade-up">
           {[
             'CNC cut, numbered panels and all the hardware',
-            'Built to fit Bushman fridges',
-            '12V power available as an add-on',
-            'Delivered Australia-wide in 3 to 5 days',
+            'Teflon drawer slides: more space, lighter, no rust',
+            'Built to fit Bushman fridges, with 12V as an add-on',
+            'Made in 2 to 4 weeks, then delivered in 3 to 5 days',
           ].map((t) => (
             <li class="flex gap-3 items-start rounded-lg bg-white/5 border border-white/10 px-4 py-3"><span class="text-sand">&#10003;</span><span class="text-stone-light/90">{t}</span></li>
           ))}

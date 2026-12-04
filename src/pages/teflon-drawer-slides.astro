@@ -1,0 +1,82 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+// From Luke: why our drawers run on Teflon slides. Keep to these facts (no invented load ratings or test results).
+const benefits = [
+  { title: 'More usable space', text: 'No bulky metal runner down each side, so more of the drawer is storage. You fit more in the same footprint.' },
+  { title: 'Lighter', text: 'Less metal means less weight in the back of your 4WD, which matters when you\'re watching payload and GVM.' },
+  { title: 'Easy to clean', text: 'Spill water, coffee or sand in there? Wipe it out. There are no ball bearings to clog with grit or seize up.' },
+  { title: 'Won\'t rust or corrode', text: 'Teflon doesn\'t rust, so beach trips, wet gear and salty air don\'t slowly eat away at your slides.' },
+  { title: 'Built to be flogged', text: 'Corrugations, rough tracks and years of opening and closing. They handle being flogged far better than you\'d expect.' },
+];
+---
+
+<BaseLayout
+  title="Bush Bound Teflon Drawer Slides | Why Our 4WD Drawers Run on Teflon | Bush Bound"
+  description="Why Bush Bound 4WD drawers run on Teflon drawer slides: more usable space, lighter, easy to clean, no rust or corrosion, and built to be flogged on corrugations."
+>
+  <!-- Hero -->
+  <section class="section-padding bg-charcoal text-stone-light">
+    <div class="container-narrow text-center">
+      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4" data-animate="fade-in">Bush Bound Teflon drawer slides</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold mb-6" data-animate="fade-up">Why our 4WD drawers run on Teflon slides</h1>
+      <p class="text-lg text-stone/90 max-w-2xl mx-auto" data-animate="fade-up">
+        Almost every Bush Bound drawer runs on Teflon (PTFE) slides instead of metal ball-bearing runners. Here's why we build them that way.
+      </p>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow">
+      <div class="grid sm:grid-cols-2 gap-5" data-animate="stagger">
+        {benefits.map((b) => (
+          <div class="bg-white rounded-xl border border-stone-dark/10 p-6">
+            <h2 class="text-lg font-bold text-charcoal mb-2">{b.title}</h2>
+            <p class="text-muted-foreground">{b.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 bg-stone rounded-xl p-6 sm:p-8" data-animate="fade-up">
+        <h2 class="text-xl font-bold text-charcoal mb-2">When we use stainless steel runners instead</h2>
+        <p class="text-charcoal">
+          Teflon slides suit almost every drawer we build. When a drawer has to carry a very heavy load, we switch it to stainless steel runners. We'll tell you if any drawer in your design needs them.
+        </p>
+      </div>
+
+      <div class="mt-10 grid sm:grid-cols-2 gap-5" data-animate="fade-up">
+        <a href="/4wd-drawers" class="group bg-white rounded-xl border border-stone-dark/10 p-6 hover:border-primary/30 hover:shadow-sm transition-all">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sand-dark mb-1">Installed on the Gold Coast</p>
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">4WD drawer fit-outs &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Teflon-slide drawers with your fridge, dual battery system and water, designed and installed.</p>
+        </a>
+        <a href="/diy-drawer-kits" class="group bg-white rounded-xl border border-stone-dark/10 p-6 hover:border-primary/30 hover:shadow-sm transition-all">
+          <p class="text-xs font-semibold uppercase tracking-wider text-sand-dark mb-1">Delivered Australia-wide</p>
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">Bush Bound Teflon drawer kits &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Design your DIY drawer kit in 3D. Build it yourself, or we build it and ship it ready to install.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden">
+    <div class="bg-gradient-to-br from-primary-dark via-primary to-primary-light py-16 sm:py-20">
+      <div class="container-narrow text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">Buy once, cry once</h2>
+        <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
+          Drawers that stay clean and smooth for years. Tell us what you drive and we'll design yours.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/quote" class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Get a Free Quote</a>
+          <a href="/diy-drawer-kits" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">DIY Drawer Kits</a>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
+</BaseLayout>

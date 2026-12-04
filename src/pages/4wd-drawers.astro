@@ -1,0 +1,112 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const vehicles = (await getCollection('services', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const types = [
+  { key: 'troopy', label: 'Troop Carrier (Troopy)' },
+  { key: '4wd', label: '4WD & Wagon' },
+  { key: 'van', label: 'Vans' },
+];
+---
+
+<BaseLayout title="4WD Drawers & Drawer Fit-Outs | Custom 4WD Drawer Systems Gold Coast | Bush Bound" description="Custom 4WD drawers on Teflon slides, with your fridge, dual battery system and water built in. 4WD drawer fit-outs for LandCruisers, Patrols, Prados, Troop Carriers and vans. Gold Coast, QLD.">
+
+  <!-- Hero -->
+  <section class="section-padding bg-charcoal text-stone-light">
+    <div class="container-narrow text-center">
+      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4" data-animate="fade-in">4WD Drawer Fit-Outs</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold mb-6" data-animate="fade-up">
+        4WD drawers and fit-outs
+      </h1>
+      <p class="text-lg text-stone/90 max-w-2xl mx-auto" data-animate="fade-up">
+        It starts with the drawers. Then we add your fridge, a dual battery system to run it and water, designed as one 4WD drawer system and installed on the Gold Coast.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center" data-animate="fade-up">
+        <a href="/quote" class="inline-flex items-center justify-center px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors">Get a Free Quote</a>
+        <a href="/diy-drawer-kits" class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-stone-light/40 text-stone-light font-semibold rounded-md hover:border-sand hover:text-sand transition-colors">Prefer DIY? Drawer kits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's in a drawer fit-out -->
+  <section class="section-padding bg-stone">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-2 text-center" data-animate="fade-up">More than drawers</h2>
+      <p class="text-muted-foreground text-center max-w-2xl mx-auto mb-10" data-animate="fade-up">A drawer system is the base. Here's what turns it into a fit-out you can live out of.</p>
+      <div class="grid sm:grid-cols-2 gap-5" data-animate="stagger">
+        <a href="/teflon-drawer-slides" class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">Drawers on Teflon slides &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">More usable space, lighter, easy to clean and no rust. CNC cut from premium birch ply to suit your vehicle.</p>
+        </a>
+        <a href="/trusted-brands#bushman" class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">A fridge, built in &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Upright or drawer fridge in its own cabinet, at the right height to grab a cold one.</p>
+        </a>
+        <a href="/dual-battery-system" class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">A dual battery system &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Runs the fridge, charges your phones and laptops, and powers 240V gear. Wired safely and done properly.</p>
+        </a>
+        <a href="/trusted-brands" class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">Gear from brands we trust &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Victron, Bushman, ARB and more. Buy once, cry once.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vehicle Grid -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-8 text-center" data-animate="fade-up">Pick your vehicle</h2>
+      {types.map((type) => {
+        const typeVehicles = vehicles.filter(v => v.data.category === type.key);
+        if (typeVehicles.length === 0) return null;
+        return (
+          <div class="mb-12 last:mb-0">
+            <h2 class="text-2xl font-bold text-charcoal mb-6" data-animate="fade-up">{type.label}</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="fade-up">
+              {typeVehicles.map((vehicle) => (
+                <a href={`/fit-outs/${vehicle.id}`} class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+                  <span class="inline-flex items-center px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold rounded-full mb-3">{type.label}</span>
+                  <h3 class="text-lg font-bold text-charcoal mb-1 group-hover:text-primary transition-colors">{vehicle.data.title}</h3>
+                  <p class="text-sm text-muted-foreground line-clamp-2 mb-3">{vehicle.data.description}</p>
+                  <span class="text-primary text-sm font-medium group-hover:underline">View details &rarr;</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden">
+    <div class="bg-gradient-to-br from-primary-dark via-primary to-primary-light py-16 sm:py-20">
+      <div class="container-narrow text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">
+          Don't see your vehicle?
+        </h2>
+        <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
+          We fit out most 4WDs, vans and utes. Tell us what you drive and we'll let you know what's possible.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/quote" class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">
+            Get a Free Quote
+          </a>
+          <a href="tel:+61424770875" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">
+            Call 0424 770 875
+          </a>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
+
+</BaseLayout>

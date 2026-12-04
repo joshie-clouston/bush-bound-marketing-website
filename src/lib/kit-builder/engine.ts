@@ -434,7 +434,7 @@ export function recommend(answers: KitAnswers): Recommendation {
     'CNC-cut black honeycomb birch ply, every panel numbered',
     'Pre-drilled joins and all hardware',
     'Floor install template, clear of fuel tanks, lines and wiring',
-    'Heavy-duty ball-bearing slides and flush paddle latches',
+    'Bush Bound Teflon drawer slides and flush paddle latches',
     build === 'installed' ? 'Workshop install on the Gold Coast' : build === 'assembled' ? 'Assembled and checked before it ships' : 'Shipped to your door as a DIY kit',
   ];
 

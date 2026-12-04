@@ -18,7 +18,7 @@ export const faqs: FAQ[] = [
     slug: 'what-area-do-you-service',
     question: 'What area do you service?',
     answer: 'All of Australia. Installation is done at our Gold Coast workshop, but we ship DIY drawer kits and fully built drawer systems Australia-wide. The only thing we can\'t ship is 12V batteries and electrical components due to shipping regulations, but the cabinetry and fit-out structure can go anywhere.',
-    authority: 'Our workshop is on the Gold Coast, QLD. We\'ve shipped builds to customers across Queensland, New South Wales and Victoria. For remote customers, we design the fit-out in 3D, CNC-cut everything, and ship it flat-packed with detailed install instructions. Local customers drop their vehicle off and we handle the full install.',
+    authority: 'Our workshop is on the Gold Coast, QLD. We\'ve shipped builds to customers across Queensland, New South Wales and Victoria. For remote customers, we design the fit-out in 3D, CNC-cut everything, and ship it as a DIY kit with detailed install instructions. Local customers drop their vehicle off and we handle the full install.',
     related: ['can-i-visit-the-workshop', 'how-long-does-a-vehicle-fit-out-take', 'do-you-provide-a-loaner-vehicle-during-the-build'],
   },
   {

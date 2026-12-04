@@ -6,8 +6,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 const usps = [
   { title: 'CNC cut to the millimetre', text: 'No panel saw, no wobbly jigsaw lines. Every panel is machine cut, numbered and pre-drilled.' },
   { title: 'Floor template included', text: 'Drill exactly where it\'s safe. Our template keeps you clear of fuel tanks, brake lines and wiring.' },
-  { title: 'Materials dialled in', text: 'The same premium birch ply, slides and hardware we use in our full workshop builds.' },
-  { title: 'Build it in a weekend', text: 'A drill, a few clamps and a mate. Or add our build and install service if you\'d rather not.' },
+  { title: 'Teflon drawer slides', text: 'The same premium birch ply, Teflon slides and hardware we use in our workshop builds. More space, lighter, no rust.' },
+  { title: 'Build it in a weekend', text: 'A drill, a few clamps and a mate. Or we build it for you and ship it ready to install.' },
 ];
 
 const comparison = [
@@ -22,8 +22,8 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
 ---
 
 <BaseLayout
-  title="DIY 4WD Drawer Systems | DIY Drawer Kits Delivered Australia-Wide | Bush Bound"
-  description="Design your own DIY 4WD drawer system for your LandCruiser, Patrol, Prado and more. Pick your Bushman fridge, sliding bed and tables, watch it build in 3D, and get an official quote."
+  title="DIY Drawer Kits | Bush Bound Teflon 4WD Drawer Kits Delivered Australia-Wide"
+  description="Design your own DIY 4WD drawer kit on Teflon slides for your LandCruiser, Patrol, Prado and more. Pick your Bushman fridge, sliding bed and tables, watch it build in 3D, and get an official quote."
 >
   <style is:global>
     #viewer-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
@@ -43,10 +43,10 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
   <!-- INTRO -->
   <section class="bg-charcoal text-stone-light">
     <div class="container-wide pt-6 pb-5 sm:pt-14 sm:pb-10">
-      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-3">DIY Drawer Systems</p>
-      <h1 class="text-2xl sm:text-5xl font-extrabold max-w-3xl">Build your DIY drawer system. Watch it come together.</h1>
+      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-3">DIY Drawer Kits</p>
+      <h1 class="text-2xl sm:text-5xl font-extrabold max-w-3xl">Build your DIY drawer kit. Watch it come together.</h1>
       <p class="hidden sm:block text-stone-dark mt-4 max-w-2xl text-base sm:text-lg">
-        Pick your Bushman fridge and options, watch it build in 3D and see a price range. Shipped as a DIY kit to build yourself, or built by us and shipped ready to install.
+        A Bush Bound Teflon drawer kit for your 4WD. Pick your Bushman fridge and options, watch it build in 3D and see a price range. Build it yourself, or we build it and ship it ready to install.
       </p>
     </div>
   </section>
@@ -538,8 +538,8 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       }).join('');
 
       $('question-body').innerHTML = `
-        <p class="text-sand-dark font-medium text-xs uppercase tracking-widest mb-2">DIY drawer system builder</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Build your drawer system</h2>
+        <p class="text-sand-dark font-medium text-xs uppercase tracking-widest mb-2">DIY drawer kit builder</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Build your drawer kit</h2>
         <p class="text-sm text-muted-foreground mt-2">Our wagon drawer system: evenly split drawers in black honeycomb birch ply, cut to suit your vehicle. Pick your options, then <button type="button" data-open-preview class="font-semibold text-primary underline">see it in 3D</button>.</p>
         <div class="mt-6">${sections}</div>
         <button type="button" id="next-btn" class="mt-6 w-full min-h-[52px] bg-primary text-primary-foreground font-bold rounded-md hover:bg-primary-light transition-colors">Next: your details</button>
@@ -700,7 +700,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
 
           <div>
             <p id="details-error" class="hidden mb-3 text-sm text-destructive" role="alert"></p>
-            <button type="submit" class="w-full min-h-[52px] bg-primary text-primary-foreground font-bold rounded-md hover:bg-primary-light transition-colors disabled:opacity-60">${sentBefore ? 'Send my updated build' : 'Get my official quote'}</button>
+            <button type="submit" class="w-full min-h-[52px] bg-primary text-primary-foreground font-bold rounded-md hover:bg-primary-light transition-colors disabled:opacity-60">Submit</button>
             <p class="mt-2 text-center text-xs text-muted-foreground">Luke will check your build and send an exact price within 48 hours.</p>
           </div>
         </form>
@@ -860,7 +860,7 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
         lead = { email: (form.email ?? '').trim().toLowerCase(), leadId: typeof data.leadId === 'number' ? data.leadId : lead?.leadId ?? null };
       } catch {
         btn.disabled = false;
-        btn.textContent = sentBefore ? 'Send my updated build' : 'Get my official quote';
+        btn.textContent = 'Submit';
         return showError('details-error', 'Something went wrong sending that. Give it another go, or call us on <a class="underline" href="tel:+61424770875">0424 770 875</a>.');
       }
       sent = { name: form.name ?? '' };
