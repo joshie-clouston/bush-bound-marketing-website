@@ -31,7 +31,7 @@ export const trustedBrands: Brand[] = [
     what: 'DC-DC chargers, MPPT solar controllers, battery monitors, inverters and system monitoring',
     why: [
       'The charging, monitoring and inverter gear at the heart of our dual battery systems',
-      'Monitor and adjust everything from your phone over Bluetooth',
+      'Check your chargers, solar and battery from your phone over Bluetooth',
       'Backed by a 5-year manufacturer warranty',
     ],
     picks: ['dc-dc-charger', 'solar-controller', 'battery-monitor', 'inverter', 'system-monitoring'],
