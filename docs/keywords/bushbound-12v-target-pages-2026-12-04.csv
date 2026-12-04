@@ -1,0 +1,98 @@
+phrase,au_monthly,qld_monthly,goldcoast_monthly,competition,top_of_page_bid_aud,trend,intent,target_page,role,notes
+dual battery system,2900,880,70,HIGH,0.92-3.92,Up 32% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/,primary,"Best product-market-fit phrase for the off-grid power offer. Most people search this, not 'off grid power 4wd'."
+dual battery setup,880,210,20,HIGH,0.78-3.31,Up 47% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/,support,Same family as dual battery system.
+dual battery kit,1300,320,30,HIGH,0.89-3.94,Up 30% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/,support,"Kit language is more DIY. Use on the page, do not lead the install offer with it."
+dc dc charger,9900,2900,260,HIGH,0.67-3.1,Up 24% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/,support,Huge parts term. Mostly DIY buyers. Same pool as 'dc to dc battery charger'. Auto electricians and parts retailers compete here.
+pure sine wave inverter,1300,320,30,HIGH,0.4-2.51,Down 20% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/pure-sine-wave-inverter/,primary,"1,300 AU. Best quality-education phrase."
+inverter for car,1000,210,30,HIGH,0.39-2.65,Up 25% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/pure-sine-wave-inverter/,support,"1,000 AU."
+2000w inverter,2900,720,70,HIGH,0.71-3.16,Up 42% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/2000w-inverter/,primary,"2,900 AU. Size language people use."
+3000w inverter,2900,not pulled,not pulled,HIGH,0.74-3.61,Up 42% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/2000w-inverter/,support,"2,900 AU."
+1000w inverter,1000,320,30,HIGH,0.5-2.45,Up 35% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/2000w-inverter/,support,"1,000 AU."
+1500w inverter,720,210,20,HIGH,0.59-2.93,Up 28% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/2000w-inverter/,support,720 AU.
+victron inverter 2000w,480,140,10,HIGH,0.34-2.1,Flat,brand,/dual-battery-system/2000w-inverter/,support,480 AU / 140 QLD / 10 GC.
+victron inverter 3000w,880,260,20,HIGH,0.43-3.2,Up 19% (recent 3m vs prior 3m),brand,/dual-battery-system/2000w-inverter/,support,880 AU / 260 QLD / 20 GC.
+12 volt to 240 volt inverter,1300,320,30,HIGH,0.4-2.64,Up 45% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12-volt-to-240-volt-inverter/,primary,"1,300 AU. This is how people say 'powerpoint in the car'. Exception to the 12v heading rule: this primary is spelled out. 1300 AU vs inverter 12v to 240v at 320."
+inverter 12v to 240v,320,70,10,HIGH,0.32-2.22,Up 77% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12-volt-to-240-volt-inverter/,support,"320 AU. Smaller than the spelled-out '12 volt to 240 volt inverter' (1,300)."
+lifepo4 battery,6600,1300,140,HIGH,1.01-4.34,Flat,buyer-product,/dual-battery-system/lifepo4-battery/,primary,"6,600 AU, 1,300 QLD, 140 GC. Biggest chemistry term. Same family as 'lifepo4' (1,600) but this is the volume phrase."
+lifepo4,1600,390,40,HIGH,1.01-7.04,Up 33% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/lifepo4-battery/,support,"1,600 AU."
+lithium deep cycle,1600,480,40,HIGH,0.86-3.1,Down 28% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/lifepo4-battery/,support,"1,600 AU."
+lithium battery 12v,1300,390,40,HIGH,0.87-3.22,Up 25% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/lifepo4-battery/,support,"1,300 AU."
+victron lithium battery,480,140,20,HIGH,0.49-2.46,Flat,brand,/dual-battery-system/lifepo4-battery/,support,480 AU / 140 QLD / 20 GC. Cover on the LiFePO4 page and the Victron overview. 'victron smart lithium' is only 10.
+100ah lithium battery,2900,880,70,HIGH,0.76-3.27,Up 51% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/100ah-lithium-battery/,primary,"2,900 AU, 880 QLD, 70 GC. Size language people use. Far bigger than '100ah lithium' (140) or 'lithium battery 4wd' (70)."
+100 amp lithium battery,720,210,20,HIGH,0.7-2.87,Up 67% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/100ah-lithium-battery/,support,720 AU. Same size idea as 100ah.
+100ah lithium,140,40,10,HIGH,0.89-3.36,Up 46% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/100ah-lithium-battery/,support,140 AU. Always use the longer '100ah lithium battery' in headings. Do not use this shorter form in the H1.
+12v fridge,5400,1300,170,HIGH,0.39-1.44,Up 66% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,primary,"Best education primary. 5,400 AU, 1,300 QLD, 170 GC. Same Planner pool as '12v freezer' (same volume and bids)."
+12v freezer,5400,1300,170,HIGH,0.39-1.44,Up 66% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"Same 5,400 pool as 12v fridge. Same pool as 12v fridge."
+car fridge,12100,2400,260,HIGH,0.3-1.21,Up 103% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"Largest fridge term at 12,100 AU. Broader than touring 12V fridges (car mini fridges too). Do not use as the only H1. Broad. Use in a section, not as the only H1."
+camping fridge,6600,1900,260,HIGH,0.37-1.42,Up 100% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"6,600 AU. Strong education phrase."
+4wd fridge,590,110,10,HIGH,0.43-1.64,Up 55% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"590 AU. Most specific 4WD phrase, much smaller than 12v fridge."
+fridge freezer 12v,1600,590,50,HIGH,0.39-1.44,Up 51% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"1,600 AU. Same pool as '12v fridge freezer'."
+drawer fridge 12v,1600,480,40,HIGH,0.56-2.04,Up 13% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"1,600 AU. Ties drawers and 12V together. Use on both the fridge and drawers pages. Also link to /4wd-drawers/ and the Bushman drawer page."
+12v upright fridge,1300,390,30,HIGH,0.48-1.67,Up 50% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/12v-fridge/,support,"1,300 AU."
+best 12v fridge,210,50,10,HIGH,0.55-1.85,Up 64% (recent 3m vs prior 3m),informational,/dual-battery-system/12v-fridge/,support,210 AU. Education headline in their words.
+portable solar panel,2900,720,70,HIGH,0.57-2.26,Up 22% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,primary,"2,900 AU, 720 QLD, 70 GC. Best generic portable term."
+camping solar panels,2900,720,70,HIGH,0.39-2.16,Up 32% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"2,900 AU. Same bids as 'solar power for camping' (0.39-2.16), likely one pool. Same pool as solar power for camping."
+solar power for camping,2900,720,70,HIGH,0.39-2.16,Up 32% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"Same 2,900 pool as camping solar panels."
+folding solar panel,1900,590,50,HIGH,0.54-2.19,Up 33% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"1,900 AU. Same pool as foldable solar panel and folding solar panels."
+solar regulator,2900,880,70,HIGH,0.52-3.21,Up 35% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"2,900 AU. Component education term."
+mppt,1300,320,30,HIGH,0.49-4.2,Up 36% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"1,300 AU. Regulator type people search."
+4wd solar panel,390,110,10,HIGH,0.57-2.59,Up 52% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/portable-solar-panel/,support,"390 AU. Best 4WD-specific solar phrase, much smaller than portable or folding."
+folding solar blanket,320,110,10,HIGH,0.46-1.37,Up 23% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,primary,320 AU / 110 QLD / 10 GC. Cleanest portable phrase. Cleanest portable phrase. The head term solar blanket is mixed with pool covers.
+solar blanket camping,260,70,10,HIGH,0.56-2.01,Up 52% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,260 AU / 70 QLD / 10 GC. Same AU pool as 'camping solar blanket'.
+portable solar blanket,210,50,10,HIGH,0.63-2.26,Up 38% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,210 AU / 50 QLD / 10 GC.
+solar blanket,6600,1900,170,HIGH,0.52-2.15,Up 65% (recent 3m vs prior 3m),mixed,/dual-battery-system/solar-blanket/,support,"6,600 AU / 1,900 QLD / 170 GC. Head term is mixed with pool-cover searches. Ideas also returned pool blanket, solar pool cover and pool cover roller. Do not use a bare 'Solar blanket' H1. Disambiguate as portable camping and 4WD. Mixed with pool covers. Disambiguate in the H1 and first paragraph."
+300w solar blanket,720,210,20,HIGH,0.58-1.85,Up 22% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,"720 AU / 210 QLD / 20 GC. Wattage language is more likely a portable camping blanket, but check the SERP before treating it as clean."
+solar blanket 200w,590,170,10,HIGH,0.53-1.76,Up 54% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,590 AU / 170 QLD / 10 GC.
+solar blanket 12v,110,30,10,HIGH,0.48-1.5,Up 36% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,110 AU / 30 QLD / 10 GC.
+4wd solar blanket,20,10,10,HIGH,0.43-1.06,Down 20% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/solar-blanket/,support,20 AU / 10 QLD / 10 GC. 4WD-specific demand is tiny. Only 20 AU.
+solar blanket 4wd,no data,no data,no data,,,n/a,buyer-product,/dual-battery-system/solar-blanket/,support,No data. No data.
+anderson plug,14800,3600,390,HIGH,0.57-5.94,Up 31% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,primary,"14,800 AU / 3,600 QLD / 390 GC from Run 6. Education page on when and why, and on choosing the right SB size."
+50 amp anderson plug,1000,260,20,HIGH,0.52-3.65,Flat,buyer-product,/dual-battery-system/anderson-plug/,support,"1,000 AU / 260 QLD / 20 GC. Same pool as 'anderson 50 amp connector' and 'anderson plug 50 amp'. Biggest rating term."
+anderson plug sizes,590,170,10,HIGH,0.79-7.05,Flat,informational,/dual-battery-system/anderson-plug/,support,590 AU / 170 QLD / 10 GC. Good FAQ heading.
+175 amp anderson plug,480,140,10,HIGH,0.47-3.54,Up 21% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,support,480 AU / 140 QLD / 10 GC. Same pool as 'anderson 175 amp connector'. Official SB series size (SB175).
+50a anderson plug,480,110,10,HIGH,1.13-6.54,Up 31% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,support,480 AU / 110 QLD / 10 GC. Separate pool from '50 amp anderson plug' (different bids).
+120 amp anderson plug,390,110,10,HIGH,0.49-5.06,Up 25% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,support,390 AU / 110 QLD / 10 GC. Official SB series size (SB120).
+350 amp anderson plug,140,40,10,HIGH,0.8-3.53,Down 14% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,support,140 AU / 40 QLD / 10 GC. Official SB series size (SB350).
+150 amp anderson plug,40,10,10,HIGH,,Down 25% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/anderson-plug/,support,"40 AU / 10 QLD / 10 GC. Josh used '150 amp' in the brief. This is not a standard Anderson SB model. Confirm sizes with Josh before copy goes live. Official SB models are SB50, SB120, SB175 and SB350. Only 40 AU. Not a standard SB model. Josh must confirm sizes."
+battery isolator switch,2900,720,70,HIGH,0.28-3.14,Up 15% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/battery-isolator-switch/,primary,"2,900 AU / 720 QLD / 70 GC. Same AU pool as 'battery isolation switch' (same volume and bids 0.28-3.14). Use both spellings in copy."
+battery isolation switch,2900,not pulled,not pulled,HIGH,0.28-3.14,Up 15% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/battery-isolator-switch/,support,"Same 2,900 AU pool as battery isolator switch. QLD and GC not pulled for this spelling. Josh used this wording. Same pool as the primary. Include this spelling."
+battery isolator,1900,480,40,HIGH,0.64-3.69,Up 33% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/battery-isolator-switch/,support,"1,900 AU / 480 QLD / 40 GC."
+dual battery isolator,720,170,10,HIGH,0.95-4.86,Up 24% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/battery-isolator-switch/,support,720 AU / 170 QLD / 10 GC.
+battery isolator switch 12v,480,140,10,HIGH,0.36-2.72,Up 24% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/battery-isolator-switch/,support,480 AU / 140 QLD / 10 GC.
+victron,6600,1600,170,HIGH,0.66-4.88,Down 13% (recent 3m vs prior 3m),brand,/dual-battery-system/victron/,primary,"6,600 AU / 1,600 QLD / 170 GC. Brand overview primary."
+victron energy,1000,320,40,HIGH,0.81-8.26,Down 17% (recent 3m vs prior 3m),brand,/dual-battery-system/victron/,support,"1,000 AU. Company name support."
+victron lynx distributor,480,140,20,HIGH,0.47-2.04,Down 18% (recent 3m vs prior 3m),brand,/dual-battery-system/victron/,support,"480 AU / 140 QLD / 20 GC. Strong enough for a section on the Victron overview, not a first-wave page. Section on the overview."
+victron quattro,140,40,10,HIGH,0.4-2.36,Down 13% (recent 3m vs prior 3m),brand,/dual-battery-system/victron/,support,140 AU. Larger inverter charger. Section on the overview unless Josh wants a page. Section on the overview.
+victron smart shunt,2900,880,90,HIGH,0.42-2.04,Up 17% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-smart-shunt/,primary,"2,900 AU / 880 QLD / 90 GC. Strongest single Victron product term. Same family as earlier Run 6 pull."
+victron shunt,1300,390,40,HIGH,0.45-2.05,Up 45% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-smart-shunt/,support,"1,300 AU / 390 QLD / 40 GC."
+victron battery monitor,1000,320,30,HIGH,0.39-2.8,Flat,brand,/dual-battery-system/victron-smart-shunt/,support,"1,000 AU / 320 QLD / 30 GC."
+smart shunt,590,170,10,HIGH,0.78-4.43,Up 14% (recent 3m vs prior 3m),buyer-product,/dual-battery-system/victron-smart-shunt/,support,590 AU / 170 QLD / 10 GC. Generic support.
+victron bmv 712,320,90,10,HIGH,0.46-1.59,Flat,brand,/dual-battery-system/victron-smart-shunt/,support,"320 AU / 90 QLD / 10 GC. Older monitor. Cover as a section on the SmartShunt page, not a separate URL. Section, not a separate page."
+victron dc dc charger,2400,880,70,HIGH,0.38-1.78,Flat,brand,/dual-battery-system/victron-dc-dc-charger/,primary,"2,400 AU / 880 QLD / 70 GC. Same pool as 'victron dc to dc charger'. Orion range."
+victron dc to dc charger,2400,880,70,HIGH,0.38-1.78,Flat,brand,/dual-battery-system/victron-dc-dc-charger/,support,"Same 2,400 pool as victron dc dc charger."
+victron orion xs,210,50,10,HIGH,0.55-3.84,Down 18% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-dc-dc-charger/,support,210 AU / 50 QLD / 10 GC.
+victron orion,170,50,10,HIGH,0.55-1.51,Down 18% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-dc-dc-charger/,support,"170 AU / 50 QLD / 10 GC. People search the charger job, not the Orion name as often."
+victron solar controller,2400,720,70,HIGH,0.43-2.95,Flat,brand,/dual-battery-system/victron-mppt/,support,"2,400 AU / 720 QLD / 70 GC. Bigger than 'victron mppt' (1,600). Use both. 2,400 AU, bigger than victron mppt. Use in copy and an H2."
+victron mppt,1600,590,50,HIGH,0.43-2.86,Flat,brand,/dual-battery-system/victron-mppt/,primary,"1,600 AU / 590 QLD / 50 GC."
+victron mppt 100 50,880,320,30,HIGH,0.49-3.03,Up 16% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-mppt/,support,"880 AU / 320 QLD / 30 GC. Model support, not a separate page."
+victron smartsolar,170,50,10,HIGH,0.4-3.65,Flat,brand,/dual-battery-system/victron-mppt/,support,170 AU / 50 QLD / 10 GC. Brand range name is smaller than mppt or solar controller.
+cerbo gx,880,260,30,HIGH,0.46-2.05,Flat,brand,/dual-battery-system/victron-cerbo/,support,"880 AU / 260 QLD / 30 GC. Bigger than 'victron cerbo' (210). Use 'Victron Cerbo GX' in the H1. 880 AU, bigger than victron cerbo. Use Victron Cerbo GX in the H1."
+victron cerbo gx,720,210,30,HIGH,0.47-1.56,Down 14% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-cerbo/,primary,720 AU / 210 QLD / 30 GC.
+victron cerbo,210,70,10,HIGH,0.39-1.5,Up 16% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-cerbo/,support,210 AU / 70 QLD / 10 GC.
+victron multiplus,720,210,20,HIGH,0.55-3.52,Flat,brand,/dual-battery-system/victron-multiplus/,primary,720 AU / 210 QLD / 20 GC.
+victron inverter,1600,480,50,HIGH,0.42-2.41,Down 14% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-multiplus/,support,"1,600 AU / 480 QLD / 50 GC. Split intent across MultiPlus and Phoenix. Lead MultiPlus, mention Phoenix."
+victron inverter charger,480,not pulled,not pulled,HIGH,0.27-2.05,Down 24% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-multiplus/,support,480 AU.
+victron multiplus 2,390,140,10,HIGH,0.47-2.55,Down 18% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-multiplus/,support,390 AU / 140 QLD / 10 GC.
+victron multiplus ii,320,70,10,HIGH,0.42-3.06,Flat,brand,/dual-battery-system/victron-multiplus/,support,320 AU / 70 QLD / 10 GC.
+victron phoenix inverter,170,40,10,HIGH,0.48-3.72,Down 13% (recent 3m vs prior 3m),brand,/dual-battery-system/victron-multiplus/,support,"170 AU. Inverter-only unit. Section, not a separate page. Section."
+bushman fridge,5400,1300,110,HIGH,0.83-25.69,Up 32% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-fridge/,primary,"5,400 AU / 1,300 QLD / 110 GC. Same pool as 'bushman fridges' and 'bushmans fridge' (same volume and bids)."
+bushmans fridge,5400,not pulled,not pulled,HIGH,0.83-25.69,Up 32% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-fridge/,support,"Same 5,400 AU pool as bushman fridge. QLD and GC not pulled for this spelling. Close variant 'bushmans fridges'. Same pool. Include the s spelling."
+bushman fridge freezer,320,110,10,HIGH,0.76-21.14,Flat,brand,/dual-battery-system/bushman-fridge/,support,320 AU / 110 QLD / 10 GC. Wide bids (0.76-21.14).
+bushman roadie,110,40,10,HIGH,0.54-3.1,Flat,brand,/dual-battery-system/bushman-fridge/,support,"110 AU / 40 QLD / 10 GC. Section on the main Bushman page, not a first-wave URL. Section on the main page."
+bushman 12v fridge,110,30,10,HIGH,0.66-10.24,Flat,brand,/dual-battery-system/bushman-fridge/,support,"110 AU / 30 QLD / 10 GC. They search 'bushman fridge', not the 12v label."
+bushman upright fridge,1300,390,30,HIGH,0.54-2.09,Flat,brand,/dual-battery-system/bushman-upright-fridge/,primary,"1,300 AU / 390 QLD / 30 GC. Same AU pool as 'bushmans upright fridge'."
+bushman 85l upright fridge,590,140,10,HIGH,0.61-2.65,Up 21% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-upright-fridge/,support,590 AU / 140 QLD / 10 GC.
+bushman 85l fridge,390,90,10,HIGH,0.79-2.93,Flat,brand,/dual-battery-system/bushman-upright-fridge/,support,390 AU / 90 QLD / 10 GC.
+bushman 130l fridge,320,110,10,HIGH,0.64-3.18,Down 13% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-upright-fridge/,support,320 AU / 110 QLD / 10 GC.
+bushman drawer fridge,480,110,10,HIGH,0.47-1.76,Up 17% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-drawer-fridge/,primary,480 AU / 110 QLD / 10 GC. Same AU pool as 'bushmans drawer fridge'. Link to /4wd-drawers/.
+bushmans drawer fridge,480,not pulled,not pulled,HIGH,0.47-1.76,Up 17% (recent 3m vs prior 3m),brand,/dual-battery-system/bushman-drawer-fridge/,support,Same 480 AU pool. QLD and GC not pulled for this spelling.
