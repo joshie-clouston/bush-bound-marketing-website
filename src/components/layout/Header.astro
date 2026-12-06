@@ -55,9 +55,9 @@ const chevron = '<svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 tran
                     {m.footer.map((f) => <li><a href={f.href} class="text-sm font-semibold text-primary hover:text-primary-light">{f.label}</a></li>)}
                   </ul>
                 </div>
-                <div class="col-span-3 grid grid-cols-3 gap-x-6 gap-y-4">
+                <div class="col-span-3 columns-4 gap-x-6">
                   {m.groups.map((g) => (
-                    <div>
+                    <div class="break-inside-avoid mb-4">
                       <p class="text-xs font-bold uppercase tracking-wider text-sand-dark mb-2">{g.group}</p>
                       <ul class="space-y-0.5">
                         {g.items.map((i) => <li><a href={i.href} class="block py-0.5 text-sm text-charcoal hover:text-primary transition-colors">{i.label}</a></li>)}

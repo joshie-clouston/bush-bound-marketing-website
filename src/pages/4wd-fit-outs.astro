@@ -7,7 +7,7 @@ import { getFitOutPages } from '@/lib/fit-outs';
 
 const pages = (await getFitOutPages()).sort((a, b) => a.data.order - b.data.order);
 // Sections by make; anchors so the menu and chips can jump to 4WD, canopy and van fit outs.
-const anchor: Record<string, string> = { 'Toyota LandCruiser': '4wd', 'Utes & canopies': 'canopies', Vans: 'vans' };
+const anchor: Record<string, string> = { 'Toyota LandCruiser': '4wd' };
 const groups = menuGroups
   .map((g) => {
     const ids = modelsInGroup(pages.flatMap((p) => p.models), g).map((m) => m.fitOut);
@@ -31,7 +31,6 @@ const groups = menuGroups
       <nav class="mt-6 flex flex-wrap justify-center gap-2 text-sm" aria-label="Fit out types" data-animate="fade-up">
         <a href="#4wd" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">4WD fit outs</a>
         <a href="/fit-outs/78-series-troopy-fitout" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Troopy fit outs</a>
-        <a href="#canopies" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Canopy fit outs</a>
         <a href="/van-fit-outs" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Van fit outs</a>
       </nav>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center" data-animate="fade-up">
@@ -74,8 +73,7 @@ const groups = menuGroups
       {groups.map((g) => (
         <div id={g.id} class="mb-12 last:mb-0 scroll-mt-32">
           <div class="flex items-baseline justify-between gap-4 mb-6">
-            <h2 class="text-2xl font-bold text-charcoal" data-animate="fade-up">{g.group === 'Utes & canopies' ? 'Canopy fit outs' : g.group === 'Vans' ? 'Van fit outs' : `${g.group} fit outs`}</h2>
-            {g.group === 'Vans' && <a href="/van-fit-outs" class="text-sm font-semibold text-primary hover:text-primary-light">More on van fit outs &rarr;</a>}
+            <h2 class="text-2xl font-bold text-charcoal" data-animate="fade-up">{g.group} fit outs</h2>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="fade-up">
             {g.pages.map((p) => (

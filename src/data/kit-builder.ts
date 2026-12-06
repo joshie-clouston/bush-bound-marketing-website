@@ -26,6 +26,9 @@ export type VehicleId =
   | '40-series'
   | '60-series'
   | 'prado-90'
+  | 'pathfinder'
+  | 'discovery'
+  | 'defender-classic'
   | 'pajero-sport'
   | 'pajero'
   | 'fortuner'
@@ -75,6 +78,9 @@ export const VEHICLES: Vehicle[] = [
   { id: '40-series', label: 'LandCruiser 40 Series', short: '40 Series', make: 'Toyota', cargoLength: 800, floorWidth: 1250, archWidth: 1000, archHeight: 250, archLength: 650, windowHeight: 450, roofHeight: 1000, sleepLength: 1700 },
   { id: '60-series', label: 'LandCruiser 60 Series', short: '60 Series', make: 'Toyota', cargoLength: 1100, floorWidth: 1350, archWidth: 1050, archHeight: 270, archLength: 760, windowHeight: 470, roofHeight: 1040, sleepLength: 1850 },
   { id: 'prado-90', label: 'Prado 90 Series', short: 'Prado 90', make: 'Toyota', cargoLength: 950, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 730, windowHeight: 450, roofHeight: 960, sleepLength: 1800 },
+  { id: 'pathfinder', label: 'Nissan Pathfinder R51', short: 'Pathfinder', make: 'Nissan', cargoLength: 950, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 730, windowHeight: 440, roofHeight: 950, sleepLength: 1800 },
+  { id: 'discovery', label: 'Land Rover Discovery 3, 4 and 5', short: 'Discovery', make: 'Land Rover', cargoLength: 1050, floorWidth: 1300, archWidth: 1100, archHeight: 260, archLength: 760, windowHeight: 470, roofHeight: 1020, sleepLength: 1880 },
+  { id: 'defender-classic', label: 'Land Rover Defender 110 (classic)', short: 'Classic Defender', make: 'Land Rover', cargoLength: 1100, floorWidth: 1300, archWidth: 1000, archHeight: 280, archLength: 760, windowHeight: 480, roofHeight: 1050, sleepLength: 1850 },
   { id: 'fortuner', label: 'Toyota Fortuner', short: 'Fortuner', make: 'Toyota', cargoLength: 950, floorWidth: 1220, archWidth: 1040, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 940, sleepLength: 1800 },
   { id: 'fj-cruiser', label: 'Toyota FJ Cruiser', short: 'FJ Cruiser', make: 'Toyota', cargoLength: 900, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 720, windowHeight: 430, roofHeight: 960, sleepLength: 1750 },
   { id: 'pajero-sport', label: 'Mitsubishi Pajero Sport', short: 'Pajero Sport', make: 'Mitsubishi', cargoLength: 950, floorWidth: 1220, archWidth: 1030, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 930, sleepLength: 1800 },
