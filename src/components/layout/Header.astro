@@ -1,26 +1,25 @@
 ---
-import { models, menuGroups, drawerModels, drawersHref, fitOutHref } from '@/data/models';
+import { models, menuGroups, drawerModels, drawersHref, fitOutHref, modelsInGroup, type VehicleModel } from '@/data/models';
 
 // Mega menus: every model we have a page for. Fit out pages can cover more than one model (one Patrol page).
 const fitOutLabel: Record<string, string> = { 'patrol-fitout': 'GU & Y62 Patrol' };
 const seen = new Set<string>();
-const fitOutItems = models
-  .filter((m) => m.fitOut && !seen.has(m.fitOut) && seen.add(m.fitOut))
-  .map((m) => ({ group: m.group, href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} ${m.body === 'ute' ? 'canopy fit outs' : 'fit outs'}` }));
-const drawerItems = drawerModels.map((m) => ({ group: m.group, href: drawersHref(m), label: `${m.short} ${m.body === 'ute' ? 'canopy drawers' : 'drawers'}` }));
+const fitOutModels = models.filter((m) => m.fitOut && !seen.has(m.fitOut) && seen.add(m.fitOut));
+const fitOutItem = (m: VehicleModel) => ({ href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} ${m.body === 'ute' ? 'canopy fit outs' : 'fit outs'}` });
+const drawerItem = (m: VehicleModel) => ({ href: drawersHref(m), label: `${m.short} ${m.body === 'ute' ? 'canopy drawers' : 'drawers'}` });
 
 const mega = [
   {
-    label: '4WD Fit Outs', href: '/4wd-fit-outs', items: fitOutItems,
+    label: '4WD Fit Outs', href: '/4wd-fit-outs', list: fitOutModels, item: fitOutItem,
     footer: [{ href: '/4wd-fit-outs', label: 'All fit outs' }, { href: '/van-fit-outs', label: 'Van fit outs' }],
     blurb: 'Complete custom builds: drawers, fridge, dual battery, water and bed, installed on the Gold Coast.',
   },
   {
-    label: '4WD Drawers', href: '/4wd-drawers', items: drawerItems,
+    label: '4WD Drawers', href: '/4wd-drawers', list: drawerModels as VehicleModel[], item: drawerItem,
     footer: [{ href: '/4wd-drawers', label: 'All 4WD drawers' }, { href: '/teflon-drawer-slides', label: 'Teflon drawer slides' }, { href: '/diy-drawer-kits', label: 'DIY drawer kits' }],
     blurb: 'Custom drawers on Teflon slides, fitted by us or shipped as a DIY kit.',
   },
-].map((m) => ({ ...m, groups: menuGroups.map((g) => ({ group: g, items: m.items.filter((i) => i.group === g) })).filter((g) => g.items.length) }));
+].map((m) => ({ ...m, groups: menuGroups.map((g) => ({ group: g, items: modelsInGroup(m.list, g).map(m.item) })).filter((g) => g.items.length) }));
 
 const mainLinks = [
   { href: '/dual-battery-system', label: 'Dual Battery Systems' },

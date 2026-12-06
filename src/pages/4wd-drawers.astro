@@ -3,10 +3,10 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-import { drawerModels, drawersHref, menuGroups } from '@/data/models';
+import { drawerModels, drawersHref, menuGroups, modelsInGroup } from '@/data/models';
 
 // Model drawer pages, grouped by make.
-const groups = menuGroups.map((g) => ({ group: g, models: drawerModels.filter((m) => m.group === g) })).filter((g) => g.models.length);
+const groups = menuGroups.map((g) => ({ group: g, models: modelsInGroup(drawerModels, g) })).filter((g) => g.models.length);
 
 const reasons = [
   { title: 'Teflon drawer slides', text: 'More usable space, lighter, easy to clean and no rust. They handle being flogged on corrugations.', href: '/teflon-drawer-slides' },

@@ -11,7 +11,7 @@
  */
 import type { VehicleId } from '@/data/kit-builder';
 
-export type MenuGroup = 'Toyota LandCruiser' | 'Toyota Prado & more' | 'Nissan Patrol' | 'Other 4WDs' | 'Utes & canopies' | 'Vans';
+export type MenuGroup = 'Toyota LandCruiser' | 'LandCruiser Prado' | 'Nissan Patrol' | 'Other 4WDs' | 'Utes & canopies' | 'Vans';
 
 /** Body type: changes the template wording (a ute's drawers go in the canopy, a van gets a full van fit out). */
 export type Body = 'wagon' | 'troopy' | 'ute' | 'van';
@@ -40,6 +40,8 @@ export interface VehicleModel {
   /** Short name for the menu and headings, e.g. "GU Patrol" */
   short: string;
   group: MenuGroup;
+  /** Also list it under these menu groups (e.g. the 79 Series ute under LandCruiser too) */
+  alsoIn?: MenuGroup[];
   body: Body;
   /** /fit-outs/<id> page. Uses src/data/services/<id>.md when it exists, otherwise the template. */
   fitOut?: string;
@@ -57,18 +59,22 @@ const canopy = (slug: string, keyword: string): DrawerPage => ({ slug: `${slug}-
 
 export const models: VehicleModel[] = [
   // Toyota LandCruiser
+  { key: '40-series', name: 'Toyota LandCruiser 40 Series', short: '40 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '40-series-fitout', kit: '40-series', drawers: rear('40-series', '40 Series') },
+  { key: '60-series', name: 'Toyota LandCruiser 60 Series', short: '60 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '60-series-fitout', kit: '60-series', drawers: rear('60-series', '60 Series') },
+  { key: '75-series', name: 'Toyota LandCruiser 75 Series', short: '75 Series', group: 'Toyota LandCruiser', body: 'troopy', fitOut: '75-series-fitout', kit: 'other', drawers: { slug: '75-series-drawers', keyword: '75 Series drawers' } },
   { key: '76-series', name: 'Toyota LandCruiser 76 Series', short: '76 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '76-series-fitout', kit: '76-series-wagon', reviews: ['jacob-h-76-series'], drawers: rear('76-series', '76 Series') }, // "76 series rear draws" 70
   { key: '78-troopy', name: 'Toyota LandCruiser 78 Series Troop Carrier', short: 'Troopy', group: 'Toyota LandCruiser', body: 'troopy', fitOut: '78-series-troopy-fitout', kit: 'other', reviews: ['jack-f-troopy', 'mick-d-troopy', 'norman-h-troopy', 'joshua-c-troopy'], drawers: { slug: 'troopy-drawers', keyword: 'Troopy drawers' } }, // 40
   { key: '80-series', name: 'Toyota LandCruiser 80 Series', short: '80 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '80-series-fitout', kit: '80-series', reviews: ['luke-c-80-series'], drawers: rear('80-series', '80 Series') }, // 170
-  { key: '100-series', name: 'Toyota LandCruiser 100 Series', short: '100 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '100-series-fitout', kit: '100-series', reviews: ['jai-g-100-series', 'brock-c-100-series'], drawers: rear('100-series', '100 Series') }, // 70
+  { key: '100-series', name: 'Toyota LandCruiser 100 / 105 Series', short: '100 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '100-series-fitout', kit: '100-series', reviews: ['jai-g-100-series', 'brock-c-100-series'], drawers: rear('100-series', '100 Series') }, // 70
   { key: '200-series', name: 'Toyota LandCruiser 200 Series', short: '200 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '200-series-fitout', kit: '200-series', drawers: rear('200-series', '200 Series') }, // 170
   { key: '300-series', name: 'Toyota LandCruiser 300 Series', short: '300 Series', group: 'Toyota LandCruiser', body: 'wagon', fitOut: '300-series-fitout', kit: '300-series', drawers: rear('300-series', '300 Series') }, // "300 series drawers" 40
-  // Toyota Prado and other Toyotas
-  { key: 'prado-120', name: 'Toyota Prado 120 Series', short: 'Prado 120', group: 'Toyota Prado & more', body: 'wagon', fitOut: 'prado-120-fitout', kit: 'prado-120', drawers: rear('prado-120', 'Prado 120') },
-  { key: 'prado-150', name: 'Toyota Prado 150 Series', short: 'Prado 150', group: 'Toyota Prado & more', body: 'wagon', fitOut: 'prado-150-fitout', kit: 'prado-150', reviews: ['jack-r-prado'], drawers: rear('prado-150', 'Prado 150') }, // 140, up 89%
-  { key: 'prado-250', name: 'Toyota Prado 250 Series', short: 'Prado 250', group: 'Toyota Prado & more', body: 'wagon', fitOut: 'prado-250-fitout', kit: 'prado-250', drawers: rear('prado-250', 'Prado 250') },
-  { key: 'fortuner', name: 'Toyota Fortuner', short: 'Fortuner', group: 'Toyota Prado & more', body: 'wagon', fitOut: 'fortuner-fitout', kit: 'fortuner', drawers: rear('fortuner', 'Fortuner') },
-  { key: 'fj-cruiser', name: 'Toyota FJ Cruiser', short: 'FJ Cruiser', group: 'Toyota Prado & more', body: 'wagon', fitOut: 'fj-cruiser-fitout', kit: 'fj-cruiser', drawers: rear('fj-cruiser', 'FJ Cruiser') },
+  // LandCruiser Prado
+  { key: 'prado-90', name: 'Toyota LandCruiser Prado 90 Series', short: 'Prado 90', group: 'LandCruiser Prado', body: 'wagon', fitOut: 'prado-90-fitout', kit: 'prado-90', drawers: rear('prado-90', 'Prado 90') },
+  { key: 'prado-120', name: 'Toyota LandCruiser Prado 120 Series', short: 'Prado 120', group: 'LandCruiser Prado', body: 'wagon', fitOut: 'prado-120-fitout', kit: 'prado-120', drawers: rear('prado-120', 'Prado 120') },
+  { key: 'prado-150', name: 'Toyota LandCruiser Prado 150 Series', short: 'Prado 150', group: 'LandCruiser Prado', body: 'wagon', fitOut: 'prado-150-fitout', kit: 'prado-150', reviews: ['jack-r-prado'], drawers: rear('prado-150', 'Prado 150') }, // 140, up 89%
+  { key: 'prado-250', name: 'Toyota LandCruiser Prado 250 Series', short: 'Prado 250', group: 'LandCruiser Prado', body: 'wagon', fitOut: 'prado-250-fitout', kit: 'prado-250', drawers: rear('prado-250', 'Prado 250') },
+  { key: 'fortuner', name: 'Toyota Fortuner', short: 'Fortuner', group: 'Other 4WDs', body: 'wagon', fitOut: 'fortuner-fitout', kit: 'fortuner', drawers: rear('fortuner', 'Fortuner') },
+  { key: 'fj-cruiser', name: 'Toyota FJ Cruiser', short: 'FJ Cruiser', group: 'Other 4WDs', body: 'wagon', fitOut: 'fj-cruiser-fitout', kit: 'fj-cruiser', drawers: rear('fj-cruiser', 'FJ Cruiser') },
   // Nissan Patrol
   { key: 'patrol-gq', name: 'Nissan Patrol GQ (Y60)', short: 'GQ Patrol', group: 'Nissan Patrol', body: 'wagon', fitOut: 'gq-patrol-fitout', kit: 'patrol-gq', drawers: rear('gq-patrol', 'GQ Patrol') }, // 70
   { key: 'patrol-gu', name: 'Nissan Patrol GU (Y61)', short: 'GU Patrol', group: 'Nissan Patrol', body: 'wagon', fitOut: 'patrol-fitout', kit: 'patrol-gu', drawers: rear('gu-patrol', 'GU Patrol') }, // 210, priority 1
@@ -83,7 +89,7 @@ export const models: VehicleModel[] = [
   { key: 'wrangler', name: 'Jeep Wrangler', short: 'Wrangler', group: 'Other 4WDs', body: 'wagon', fitOut: 'wrangler-fitout', kit: 'wrangler', drawers: rear('wrangler', 'Jeep Wrangler') },
   { key: 'grand-cherokee', name: 'Jeep Grand Cherokee', short: 'Grand Cherokee', group: 'Other 4WDs', body: 'wagon', fitOut: 'grand-cherokee-fitout', kit: 'grand-cherokee', drawers: rear('grand-cherokee', 'Grand Cherokee') },
   // Utes with canopies ("canopy fit out" 480, the strongest fit out phrase)
-  { key: '79-series', name: 'Toyota LandCruiser 79 Series', short: '79 Series', group: 'Utes & canopies', body: 'ute', fitOut: '79-series-canopy-fitout', drawers: canopy('79-series', '79 Series') },
+  { key: '79-series', name: 'Toyota LandCruiser 79 Series', short: '79 Series', group: 'Utes & canopies', alsoIn: ['Toyota LandCruiser'], body: 'ute', fitOut: '79-series-canopy-fitout', drawers: canopy('79-series', '79 Series') },
   { key: 'hilux', name: 'Toyota HiLux', short: 'HiLux', group: 'Utes & canopies', body: 'ute', fitOut: 'hilux-fitout', drawers: canopy('hilux', 'HiLux') },
   { key: 'ranger', name: 'Ford Ranger', short: 'Ranger', group: 'Utes & canopies', body: 'ute', fitOut: 'ranger-canopy-fitout', drawers: canopy('ranger', 'Ford Ranger') },
   { key: 'd-max', name: 'Isuzu D-Max', short: 'D-Max', group: 'Utes & canopies', body: 'ute', fitOut: 'd-max-canopy-fitout', drawers: canopy('d-max', 'Isuzu D-Max') },
@@ -99,7 +105,18 @@ export const models: VehicleModel[] = [
   { key: 'trafic', name: 'Renault Trafic', short: 'Trafic', group: 'Vans', body: 'van', fitOut: 'trafic-fitout' },
 ];
 
-export const menuGroups: MenuGroup[] = ['Toyota LandCruiser', 'Toyota Prado & more', 'Nissan Patrol', 'Other 4WDs', 'Utes & canopies', 'Vans'];
+export const menuGroups: MenuGroup[] = ['Toyota LandCruiser', 'LandCruiser Prado', 'Nissan Patrol', 'Other 4WDs', 'Utes & canopies', 'Vans'];
+
+/** Is this model listed under a menu group (its own group, or one it's also listed in)? */
+export const inGroup = (m: VehicleModel, g: MenuGroup) => m.group === g || !!m.alsoIn?.includes(g);
+/** Order models within a group: LandCruiser by series number, the rest as listed. */
+export function modelsInGroup<T extends VehicleModel>(list: T[], g: MenuGroup): T[] {
+  const inG = list.filter((m) => inGroup(m, g));
+  if (g !== 'Toyota LandCruiser') return inG;
+  // Series number from the name (the Troopy is the 78 Series).
+  const num = (m: VehicleModel) => Number((m.name.match(/(\d+)\s*(?:\/\s*\d+\s*)?Series/) ?? [, '999'])[1]);
+  return [...inG].sort((a, b) => num(a) - num(b));
+}
 
 export const drawerModels = models.filter((m): m is VehicleModel & { drawers: DrawerPage } => !!m.drawers);
 export const fitOutModels = models.filter((m) => !!m.fitOut);

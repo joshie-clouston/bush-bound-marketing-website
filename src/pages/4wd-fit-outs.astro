@@ -2,14 +2,17 @@
 export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { menuGroups } from '@/data/models';
+import { menuGroups, modelsInGroup } from '@/data/models';
 import { getFitOutPages } from '@/lib/fit-outs';
 
 const pages = (await getFitOutPages()).sort((a, b) => a.data.order - b.data.order);
 // Sections by make; anchors so the menu and chips can jump to 4WD, canopy and van fit outs.
 const anchor: Record<string, string> = { 'Toyota LandCruiser': '4wd', 'Utes & canopies': 'canopies', Vans: 'vans' };
 const groups = menuGroups
-  .map((g) => ({ group: g, id: anchor[g] ?? g.toLowerCase().replace(/[^a-z]+/g, '-'), pages: pages.filter((p) => p.models[0]?.group === g) }))
+  .map((g) => {
+    const ids = modelsInGroup(pages.flatMap((p) => p.models), g).map((m) => m.fitOut);
+    return { group: g, id: anchor[g] ?? g.toLowerCase().replace(/[^a-z]+/g, '-'), pages: [...new Set(ids)].map((id) => pages.find((p) => p.id === id)!).filter(Boolean) };
+  })
   .filter((g) => g.pages.length);
 ---
 

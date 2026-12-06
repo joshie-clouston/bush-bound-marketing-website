@@ -23,6 +23,9 @@ export type VehicleId =
   | 'patrol-y62'
   | 'everest'
   | 'mu-x'
+  | '40-series'
+  | '60-series'
+  | 'prado-90'
   | 'pajero-sport'
   | 'pajero'
   | 'fortuner'
@@ -69,6 +72,9 @@ export const VEHICLES: Vehicle[] = [
   { id: 'everest', label: 'Ford Everest', short: 'Everest', make: 'Ford', cargoLength: 1000, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 740, windowHeight: 450, roofHeight: 960, sleepLength: 1850 },
   { id: 'mu-x', label: 'Isuzu MU-X', short: 'MU-X', make: 'Isuzu', cargoLength: 950, floorWidth: 1220, archWidth: 1040, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 940, sleepLength: 1800 },
   // Rough, rounded cargo sizes to proportion the 3D preview only (not design measurements).
+  { id: '40-series', label: 'LandCruiser 40 Series', short: '40 Series', make: 'Toyota', cargoLength: 800, floorWidth: 1250, archWidth: 1000, archHeight: 250, archLength: 650, windowHeight: 450, roofHeight: 1000, sleepLength: 1700 },
+  { id: '60-series', label: 'LandCruiser 60 Series', short: '60 Series', make: 'Toyota', cargoLength: 1100, floorWidth: 1350, archWidth: 1050, archHeight: 270, archLength: 760, windowHeight: 470, roofHeight: 1040, sleepLength: 1850 },
+  { id: 'prado-90', label: 'Prado 90 Series', short: 'Prado 90', make: 'Toyota', cargoLength: 950, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 730, windowHeight: 450, roofHeight: 960, sleepLength: 1800 },
   { id: 'fortuner', label: 'Toyota Fortuner', short: 'Fortuner', make: 'Toyota', cargoLength: 950, floorWidth: 1220, archWidth: 1040, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 940, sleepLength: 1800 },
   { id: 'fj-cruiser', label: 'Toyota FJ Cruiser', short: 'FJ Cruiser', make: 'Toyota', cargoLength: 900, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 720, windowHeight: 430, roofHeight: 960, sleepLength: 1750 },
   { id: 'pajero-sport', label: 'Mitsubishi Pajero Sport', short: 'Pajero Sport', make: 'Mitsubishi', cargoLength: 950, floorWidth: 1220, archWidth: 1030, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 930, sleepLength: 1800 },
