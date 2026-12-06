@@ -23,13 +23,21 @@ export type VehicleId =
   | 'patrol-y62'
   | 'everest'
   | 'mu-x'
+  | 'pajero-sport'
+  | 'pajero'
+  | 'fortuner'
+  | 'fj-cruiser'
+  | 'defender'
+  | 'jimny'
+  | 'wrangler'
+  | 'grand-cherokee'
   | 'other';
 
 export interface Vehicle {
   id: VehicleId;
   label: string;
   short: string;
-  make: 'Toyota' | 'Nissan' | 'Ford' | 'Isuzu' | 'Other';
+  make: 'Toyota' | 'Nissan' | 'Ford' | 'Isuzu' | 'Mitsubishi' | 'Land Rover' | 'Suzuki' | 'Jeep' | 'Other';
   /** Floor length from tailgate to the back of the 2nd row (3rd row out), mm */
   cargoLength: number;
   /** Wall to wall at floor/window height, mm */
@@ -60,6 +68,15 @@ export const VEHICLES: Vehicle[] = [
   { id: 'patrol-y62', label: 'Nissan Patrol Y62', short: 'Patrol Y62', make: 'Nissan', cargoLength: 1100, floorWidth: 1400, archWidth: 1200, archHeight: 270, archLength: 780, windowHeight: 480, roofHeight: 1020, sleepLength: 1950 },
   { id: 'everest', label: 'Ford Everest', short: 'Everest', make: 'Ford', cargoLength: 1000, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 740, windowHeight: 450, roofHeight: 960, sleepLength: 1850 },
   { id: 'mu-x', label: 'Isuzu MU-X', short: 'MU-X', make: 'Isuzu', cargoLength: 950, floorWidth: 1220, archWidth: 1040, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 940, sleepLength: 1800 },
+  // Rough, rounded cargo sizes to proportion the 3D preview only (not design measurements).
+  { id: 'fortuner', label: 'Toyota Fortuner', short: 'Fortuner', make: 'Toyota', cargoLength: 950, floorWidth: 1220, archWidth: 1040, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 940, sleepLength: 1800 },
+  { id: 'fj-cruiser', label: 'Toyota FJ Cruiser', short: 'FJ Cruiser', make: 'Toyota', cargoLength: 900, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 720, windowHeight: 430, roofHeight: 960, sleepLength: 1750 },
+  { id: 'pajero-sport', label: 'Mitsubishi Pajero Sport', short: 'Pajero Sport', make: 'Mitsubishi', cargoLength: 950, floorWidth: 1220, archWidth: 1030, archHeight: 250, archLength: 720, windowHeight: 440, roofHeight: 930, sleepLength: 1800 },
+  { id: 'pajero', label: 'Mitsubishi Pajero', short: 'Pajero', make: 'Mitsubishi', cargoLength: 1000, floorWidth: 1280, archWidth: 1060, archHeight: 250, archLength: 740, windowHeight: 450, roofHeight: 980, sleepLength: 1850 },
+  { id: 'defender', label: 'Land Rover Defender', short: 'Defender', make: 'Land Rover', cargoLength: 1000, floorWidth: 1300, archWidth: 1100, archHeight: 250, archLength: 740, windowHeight: 460, roofHeight: 1000, sleepLength: 1850 },
+  { id: 'jimny', label: 'Suzuki Jimny', short: 'Jimny', make: 'Suzuki', cargoLength: 700, floorWidth: 1150, archWidth: 950, archHeight: 230, archLength: 600, windowHeight: 420, roofHeight: 950, sleepLength: 1600 },
+  { id: 'wrangler', label: 'Jeep Wrangler', short: 'Wrangler', make: 'Jeep', cargoLength: 850, floorWidth: 1200, archWidth: 1000, archHeight: 250, archLength: 700, windowHeight: 450, roofHeight: 980, sleepLength: 1750 },
+  { id: 'grand-cherokee', label: 'Jeep Grand Cherokee', short: 'Grand Cherokee', make: 'Jeep', cargoLength: 1000, floorWidth: 1250, archWidth: 1050, archHeight: 250, archLength: 740, windowHeight: 440, roofHeight: 940, sleepLength: 1850 },
   { id: 'other', label: 'Something else', short: 'your wagon', make: 'Other', cargoLength: 1050, floorWidth: 1280, archWidth: 1050, archHeight: 260, archLength: 760, windowHeight: 460, roofHeight: 1000, sleepLength: 1880 },
 ];
 

@@ -1,23 +1,23 @@
 ---
 export const prerender = true;
 
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { models, quoteHref, diyHref, drawersHref } from '@/data/models';
+import { quoteHref, diyHref, drawersHref, hasDiyKit } from '@/data/models';
+import { getFitOutPages, type FitOutPage } from '@/lib/fit-outs';
 
 export async function getStaticPaths() {
-  const services = await getCollection('services', ({ data }) => !data.draft);
-  return services.map((entry) => ({
-    params: { id: entry.id },
-    props: { entry },
-  }));
+  const pages = await getFitOutPages();
+  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { page } = Astro.props as { page: FitOutPage };
+const entry = { id: page.id, data: page.data };
+// Hand-written pages render their markdown; new models use the template body below until they get one.
+const Content = page.entry ? (await render(page.entry)).Content : null;
 
 // Get other vehicles (excluding self)
-const allVehicles = (await getCollection('services', ({ data }) => !data.draft))
+const allVehicles = (await getFitOutPages())
   .sort((a, b) => a.data.order - b.data.order)
   .filter(s => s.id !== entry.id);
 
@@ -25,11 +25,12 @@ const allVehicles = (await getCollection('services', ({ data }) => !data.draft))
 const heroPhoto = entry.data.heroImage ?? entry.data.heroImages[0];
 // The vehicle this page is for (pre-fills the quote form and the DIY kit builder).
 // One page can cover several models (e.g. GU and Y62 Patrol): then pre-fill the general name and let them pick.
-const pageModels = models.filter((m) => m.fitOut === entry.id);
+const pageModels = page.models;
 const model = pageModels.length === 1 ? pageModels[0] : undefined;
-const shortName = entry.data.title.replace(/ Fit Out$/i, '');
+const shortName = model?.short ?? entry.data.title.replace(/( Canopy)? Fit Out$/i, '');
 const quoteLink = model ? quoteHref(model, 'fit-out') : `/quote?${new URLSearchParams({ vehicle: shortName, features: 'drawers,fridge,12v,bed', service: 'fit-out' })}`;
-const diyLink = model?.kit ? diyHref(model) : pageModels.some((m) => m.kit) ? '/diy-drawer-kits' : '';
+const diyLink = model && hasDiyKit(model) ? diyHref(model) : pageModels.some(hasDiyKit) ? '/diy-drawer-kits' : '';
+const body = pageModels[0]?.body ?? 'wagon';
 const drawerModelsHere = pageModels.filter((m) => m.drawers);
 
 const jsonLd = [
@@ -48,13 +49,13 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Vehicles', item: new URL('/fit-outs', Astro.site).href },
+      { '@type': 'ListItem', position: 1, name: 'Vehicles', item: new URL('/4wd-fit-outs', Astro.site).href },
       { '@type': 'ListItem', position: 2, name: entry.data.title },
     ],
   },
 ];
 
-const sameCategory = allVehicles.filter(s => s.data.category === entry.data.category);
+const sameCategory = allVehicles.filter(s => (s.models[0]?.body ?? s.data.category) === (pageModels[0]?.body ?? entry.data.category));
 const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVehicles.slice(0, 4);
 ---
 
@@ -159,7 +160,31 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
         [&_li]:text-muted-foreground
         [&_strong]:text-charcoal
       ">
-        <Content />
+        {Content ? <Content /> : (
+          <>
+            <h2>Your {shortName} {body === 'ute' ? 'canopy fit out' : 'fit out'}, designed around how you travel</h2>
+            <p>
+              Every Bush Bound {shortName} {body === 'ute' ? 'canopy fit out' : 'fit out'} starts with a chat about how you use it: weekends away, long trips or living on the road.
+              We design the {body === 'ute' ? 'canopy drawers' : 'drawers'}, fridge, dual battery system and water as one setup in 3D, you approve it, then we CNC cut it from premium birch ply and install it at our Gold Coast workshop.
+            </p>
+            {pageModels.flatMap((m) => m.fitOutSections ?? []).map((sec) => (
+              <>
+                <h2>{sec.heading}</h2>
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+              </>
+            ))}
+            <h2>How it works</h2>
+            <ul>
+              <li><strong>Talk it through.</strong> Tell us your {shortName}, how you travel and what you want to run.</li>
+              <li><strong>Design in 3D.</strong> We measure around your vehicle and anything already fitted, then draw it up for you to approve.</li>
+              <li><strong>Build and install.</strong> CNC cut, assembled and fitted at our Gold Coast workshop, with the 12V and 240V signed off.</li>
+            </ul>
+            <p>
+              New to our workshop? The first {shortName} build takes a little longer while we measure and design around the vehicle.
+              Once we know it, builds are quicker and we can offer DIY drawer kits for it too.
+            </p>
+          </>
+        )}
       </div>
     </div>
   </section>

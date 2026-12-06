@@ -1,18 +1,16 @@
 ---
 export const prerender = true;
 
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { menuGroups } from '@/data/models';
+import { getFitOutPages } from '@/lib/fit-outs';
 
-const vehicles = (await getCollection('services', ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order);
-
-// The three big-ticket fit out areas.
-const types = [
-  { key: '4wd', id: '4wd', label: '4WD fit outs', more: null },
-  { key: 'troopy', id: 'troopy', label: 'Troopy fit outs', more: null },
-  { key: 'van', id: 'vans', label: 'Van fit outs', more: { href: '/van-fit-outs', label: 'More on van fit outs' } },
-];
+const pages = (await getFitOutPages()).sort((a, b) => a.data.order - b.data.order);
+// Sections by make; anchors so the menu and chips can jump to 4WD, canopy and van fit outs.
+const anchor: Record<string, string> = { 'Toyota LandCruiser': '4wd', 'Utes & canopies': 'canopies', Vans: 'vans' };
+const groups = menuGroups
+  .map((g) => ({ group: g, id: anchor[g] ?? g.toLowerCase().replace(/[^a-z]+/g, '-'), pages: pages.filter((p) => p.models[0]?.group === g) }))
+  .filter((g) => g.pages.length);
 ---
 
 <BaseLayout title="4WD Fit Outs Gold Coast | Custom 4WD, Troopy & Van Fitouts | Bush Bound" description="Custom 4WD fit outs on the Gold Coast: drawers on Teflon slides, fridge, dual battery system, water and bed, designed and installed as one. 4WD, Troopy and van fitouts.">
@@ -30,6 +28,7 @@ const types = [
       <nav class="mt-6 flex flex-wrap justify-center gap-2 text-sm" aria-label="Fit out types" data-animate="fade-up">
         <a href="#4wd" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">4WD fit outs</a>
         <a href="/fit-outs/78-series-troopy-fitout" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Troopy fit outs</a>
+        <a href="#canopies" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Canopy fit outs</a>
         <a href="/van-fit-outs" class="px-3.5 py-1.5 rounded-full border border-stone-light/30 hover:border-sand hover:text-sand transition-colors">Van fit outs</a>
       </nav>
       <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center" data-animate="fade-up">
@@ -69,27 +68,23 @@ const types = [
   <section class="section-padding bg-background">
     <div class="container-narrow">
       <h2 class="text-3xl font-bold text-charcoal mb-8 text-center" data-animate="fade-up">Pick your fit out</h2>
-      {types.map((type) => {
-        const typeVehicles = vehicles.filter(v => v.data.category === type.key);
-        if (typeVehicles.length === 0) return null;
-        return (
-          <div id={type.id} class="mb-12 last:mb-0 scroll-mt-32">
-            <div class="flex items-baseline justify-between gap-4 mb-6">
-              <h2 class="text-2xl font-bold text-charcoal" data-animate="fade-up">{type.label}</h2>
-              {type.more && <a href={type.more.href} class="text-sm font-semibold text-primary hover:text-primary-light">{type.more.label} &rarr;</a>}
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="fade-up">
-              {typeVehicles.map((vehicle) => (
-                <a href={`/fit-outs/${vehicle.id}`} class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
-                  <h3 class="text-lg font-bold text-charcoal mb-1 group-hover:text-primary transition-colors">{vehicle.data.title}</h3>
-                  <p class="text-sm text-muted-foreground line-clamp-2 mb-3">{vehicle.data.description}</p>
-                  <span class="text-primary text-sm font-medium group-hover:underline">View details &rarr;</span>
-                </a>
-              ))}
-            </div>
+      {groups.map((g) => (
+        <div id={g.id} class="mb-12 last:mb-0 scroll-mt-32">
+          <div class="flex items-baseline justify-between gap-4 mb-6">
+            <h2 class="text-2xl font-bold text-charcoal" data-animate="fade-up">{g.group === 'Utes & canopies' ? 'Canopy fit outs' : g.group === 'Vans' ? 'Van fit outs' : `${g.group} fit outs`}</h2>
+            {g.group === 'Vans' && <a href="/van-fit-outs" class="text-sm font-semibold text-primary hover:text-primary-light">More on van fit outs &rarr;</a>}
           </div>
-        );
-      })}
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="fade-up">
+            {g.pages.map((p) => (
+              <a href={`/fit-outs/${p.id}`} class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+                <h3 class="text-lg font-bold text-charcoal mb-1 group-hover:text-primary transition-colors">{p.data.title}</h3>
+                <p class="text-sm text-muted-foreground line-clamp-2 mb-3">{p.data.description}</p>
+                <span class="text-primary text-sm font-medium group-hover:underline">View details &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 

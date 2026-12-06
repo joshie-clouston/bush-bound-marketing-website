@@ -3,7 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
-import { drawerModels, drawersHref, fitOutHref, diyHref, quoteHref, type VehicleModel, type DrawerPage } from '@/data/models';
+import { drawerModels, drawersHref, fitOutHref, diyHref, quoteHref, hasDiyKit, type VehicleModel, type DrawerPage } from '@/data/models';
 import { reviews as allReviews } from '@/data/reviews';
 
 export function getStaticPaths() {
@@ -17,19 +17,23 @@ const reviews = (model.reviews ?? []).map((s) => allReviews.find((r) => r.slug =
 const photos = reviews.flatMap((r) => r.images.slice(0, 2).map((src) => ({ src, review: r }))).slice(0, 6);
 const lead = reviews[0];
 const others = drawerModels.filter((m) => m.key !== model.key);
+const ute = model.body === 'ute';
+const diy = hasDiyKit(model);
 
-const intro = d.intro ?? `Custom ${d.keyword} on Bush Bound Teflon slides, designed in 3D for the ${model.name} and CNC cut from premium birch ply. Room for your fridge, a sliding bed and tables, installed at our Gold Coast workshop or shipped Australia-wide as a DIY drawer kit.`;
+const intro = d.intro ?? `Custom ${d.keyword} on Bush Bound Teflon slides, designed in 3D for the ${model.name} and CNC cut from premium birch ply. ${ute ? 'Room for your fridge and a pull-out table, built around your canopy' : 'Room for your fridge, a sliding bed and tables'}, installed at our Gold Coast workshop${diy ? ' or shipped Australia-wide as a DIY drawer kit' : ''}.`;
 
 const why = [
   { title: 'Teflon drawer slides', text: 'More usable space, lighter, easy to clean and no rust. They handle being flogged on corrugations.', href: '/teflon-drawer-slides' },
-  { title: `Designed for the ${model.short}`, text: `Drawn up for the ${model.short}'s cargo area and wheel arches, then approved by you in 3D before anything is cut.` },
+  { title: `Designed for the ${model.short}`, text: ute ? `Drawn up for the ${model.short}'s tub or tray and your canopy, then approved by you in 3D before anything is cut.` : `Drawn up for the ${model.short}'s cargo area and wheel arches, then approved by you in 3D before anything is cut.` },
   { title: 'Buy once, cry once', text: 'Built to outlast the cheap drawers that rattle, rust and sag. Black honeycomb standard, green or timber grain laminate if you want it.' },
   { title: 'Ready to grow', text: 'Room for a Bushman fridge, a dual battery system and water, so your drawers can grow into a full fit out.' },
 ];
 
 const faqs = [
   ...(d.faqs ?? []),
-  { q: `Can I install ${model.short} drawers myself?`, a: `Yes. Order a DIY drawer kit and we ship it CNC cut with numbered panels and all the hardware. Build and install it yourself, or have us build it and ship it ready for you to install.` },
+  diy
+    ? { q: `Can I install ${model.short} drawers myself?`, a: `Yes. Order a DIY drawer kit and we ship it CNC cut with numbered panels and all the hardware. Build and install it yourself, or have us build it and ship it ready for you to install.` }
+    : { q: `Can I get ${model.short} drawers as a DIY kit?`, a: `Get a quote and tell us you'd like to install them yourself. Once we've designed drawers for your ${model.short}, we can ship them as a DIY kit with numbered panels and all the hardware.` },
   { q: 'Can you fit a fridge in the drawers?', a: 'Yes. Every drawer system can be designed around a Bushman upright fridge in its own cabinet, or a Bushman drawer fridge in place of a drawer.' },
   { q: 'Do the drawers need a 12V system?', a: 'The drawers themselves don\'t, but a fridge does. We can add a dual battery system to run it, either installed by us or with the parts shipped for you to fit.' },
 ];
@@ -50,7 +54,7 @@ const jsonLd = {
 
 <BaseLayout
   title={`${d.keyword} | Custom ${model.short} Drawers on Teflon Slides | Bush Bound`}
-  description={`Custom ${d.keyword} on Teflon slides, designed for the ${model.name}. Fridge, sliding bed and table options. Installed on the Gold Coast or shipped as a DIY kit.`}
+  description={`Custom ${d.keyword} on Teflon slides, designed for the ${model.name}. ${ute ? 'Fridge and table options, built around your canopy.' : 'Fridge, sliding bed and table options.'} Installed on the Gold Coast${diy ? ' or shipped as a DIY kit' : ''}.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" is:inline />
 
@@ -65,8 +69,8 @@ const jsonLd = {
       <h1 class="text-4xl sm:text-5xl font-extrabold mb-6">{d.keyword}</h1>
       <p class="text-lg text-stone/90">{intro}</p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href={diyHref(model)} class="inline-flex items-center justify-center px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>
-        <a href={quoteHref(model, 'drawers')} class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-stone-light/40 text-stone-light font-semibold rounded-md hover:border-sand hover:text-sand transition-colors">Get a quote, we fit it</a>
+        {diy && <a href={diyHref(model)} class="inline-flex items-center justify-center px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>}
+        <a href={quoteHref(model, 'drawers')} class:list={['inline-flex items-center justify-center px-7 py-3.5 rounded-md transition-colors', diy ? 'border-2 border-stone-light/40 text-stone-light font-semibold hover:border-sand hover:text-sand' : 'bg-sand text-charcoal font-bold hover:bg-sand-light']}>Get a quote, we fit it</a>
       </div>
     </div>
   </section>
@@ -113,7 +117,9 @@ const jsonLd = {
     <div class="container-narrow max-w-3xl">
       <h2 class="text-3xl font-bold text-charcoal mb-4" data-animate="fade-up">Built for the {model.short}</h2>
       <p class="text-charcoal/90 leading-relaxed">
-        Every {model.short} drawer system is designed around the vehicle's cargo floor, wheel arches and rear seats. Before we cut, we confirm your model year and anything already fitted, like a cargo barrier, dual battery or rear seat setup, so the drawers fit your vehicle, not just the model.
+        {ute
+          ? `Every ${model.short} canopy drawer system is designed around your tub or tray, your canopy and its doors. Before we cut, we confirm your model year, canopy and anything already fitted, like a dual battery or water tank, so the drawers fit your setup, not just the model.`
+          : `Every ${model.short} drawer system is designed around the vehicle's cargo floor, wheel arches and rear seats. Before we cut, we confirm your model year and anything already fitted, like a cargo barrier, dual battery or rear seat setup, so the drawers fit your vehicle, not just the model.`}
       </p>
       {d.floor?.length ? (
         <div class="mt-8">
@@ -149,10 +155,12 @@ const jsonLd = {
           <h3 class="font-bold text-charcoal">Pull-out table</h3>
           <p class="text-sm text-muted-foreground mt-1">Slides out from the bottom of a drawer for an instant bench.</p>
         </div>
-        <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
-          <h3 class="font-bold text-charcoal">Sliding bed</h3>
-          <p class="text-sm text-muted-foreground mt-1">Slides out over the folded rear seats, with or without the mattress.</p>
-        </div>
+        {!ute && (
+          <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+            <h3 class="font-bold text-charcoal">Sliding bed</h3>
+            <p class="text-sm text-muted-foreground mt-1">Slides out over the folded rear seats, with or without the mattress.</p>
+          </div>
+        )}
         <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
           <h3 class="font-bold text-charcoal">Folding table storage</h3>
           <p class="text-sm text-muted-foreground mt-1">A hinged cubby with our folding table included.</p>
@@ -216,11 +224,11 @@ const jsonLd = {
       <div class="container-narrow text-center relative z-10">
         <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">Your {model.short} drawers, your way</h2>
         <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
-          Design a DIY kit in 3D and see a price range now, or get a quote and we'll design, build and fit them for you.
+          {diy ? 'Design a DIY kit in 3D and see a price range now, or get a quote and we\'ll design, build and fit them for you.' : 'Get a quote and we\'ll design, build and fit them for you.'}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={diyHref(model)} class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>
-          <a href={quoteHref(model, 'drawers')} class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">Get a quote, we fit it</a>
+          {diy && <a href={diyHref(model)} class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>}
+          <a href={quoteHref(model, 'drawers')} class:list={['inline-flex items-center justify-center px-8 py-4 text-base rounded-md transition-colors', diy ? 'border-2 border-stone-light/30 text-stone-light font-semibold hover:border-sand hover:text-sand' : 'bg-sand text-charcoal font-bold hover:bg-sand-light']}>Get a quote, we fit it</a>
         </div>
       </div>
       <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>

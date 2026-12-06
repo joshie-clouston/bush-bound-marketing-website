@@ -2,12 +2,12 @@
 import { models, menuGroups, drawerModels, drawersHref, fitOutHref } from '@/data/models';
 
 // Mega menus: every model we have a page for. Fit out pages can cover more than one model (one Patrol page).
-const fitOutLabel: Record<string, string> = { 'patrol-fitout': 'Nissan Patrol' };
+const fitOutLabel: Record<string, string> = { 'patrol-fitout': 'GU & Y62 Patrol' };
 const seen = new Set<string>();
 const fitOutItems = models
   .filter((m) => m.fitOut && !seen.has(m.fitOut) && seen.add(m.fitOut))
-  .map((m) => ({ group: m.group, href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} fit outs` }));
-const drawerItems = drawerModels.map((m) => ({ group: m.group, href: drawersHref(m), label: `${m.short} drawers` }));
+  .map((m) => ({ group: m.group, href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} ${m.body === 'ute' ? 'canopy fit outs' : 'fit outs'}` }));
+const drawerItems = drawerModels.map((m) => ({ group: m.group, href: drawersHref(m), label: `${m.short} ${m.body === 'ute' ? 'canopy drawers' : 'drawers'}` }));
 
 const mega = [
   {
@@ -48,7 +48,7 @@ const chevron = '<svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 tran
           <!-- Mega menu panel -->
           <div class="absolute left-0 right-0 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
             <div class="container-wide pt-2">
-              <div class="bg-white rounded-xl border border-stone-dark/10 shadow-xl p-6 grid grid-cols-4 gap-6">
+              <div class="bg-white rounded-xl border border-stone-dark/10 shadow-xl p-6 grid grid-cols-4 gap-6 max-h-[calc(100vh-7.5rem)] overflow-y-auto">
                 <div class="col-span-1 border-r border-stone-dark/10 pr-6">
                   <a href={m.href} class="text-lg font-bold text-charcoal hover:text-primary">{m.label} &rarr;</a>
                   <p class="text-sm text-muted-foreground mt-2">{m.blurb}</p>
@@ -56,12 +56,12 @@ const chevron = '<svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 tran
                     {m.footer.map((f) => <li><a href={f.href} class="text-sm font-semibold text-primary hover:text-primary-light">{f.label}</a></li>)}
                   </ul>
                 </div>
-                <div class="col-span-3 grid grid-cols-3 gap-x-6 gap-y-5">
+                <div class="col-span-3 grid grid-cols-3 gap-x-6 gap-y-4">
                   {m.groups.map((g) => (
                     <div>
                       <p class="text-xs font-bold uppercase tracking-wider text-sand-dark mb-2">{g.group}</p>
-                      <ul class="space-y-1">
-                        {g.items.map((i) => <li><a href={i.href} class="block py-1 text-sm text-charcoal hover:text-primary transition-colors">{i.label}</a></li>)}
+                      <ul class="space-y-0.5">
+                        {g.items.map((i) => <li><a href={i.href} class="block py-0.5 text-sm text-charcoal hover:text-primary transition-colors">{i.label}</a></li>)}
                       </ul>
                     </div>
                   ))}

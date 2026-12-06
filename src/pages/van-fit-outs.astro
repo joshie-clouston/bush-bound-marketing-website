@@ -1,11 +1,10 @@
 ---
 export const prerender = true;
 
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getFitOutPages } from '@/lib/fit-outs';
 
-const vans = (await getCollection('services', ({ data }) => !data.draft && data.category === 'van'))
-  .sort((a, b) => a.data.order - b.data.order);
+const vans = (await getFitOutPages()).filter((p) => p.data.category === 'van').sort((a, b) => a.data.order - b.data.order);
 
 // What goes into our van builds (from the van pages' feature lists).
 const included = [
@@ -20,7 +19,7 @@ const included = [
 
 <BaseLayout
   title="Van Fit Outs Gold Coast | HiAce & VW Van Fitouts | Bush Bound"
-  description="Custom van fit outs on the Gold Coast for the Toyota HiAce, VW Transporter and Multivan: bed, drawers, kitchen, water and 12V power, designed in 3D and installed. Van fitouts done properly."
+  description="Custom van fit outs on the Gold Coast for the Toyota HiAce, VW Transporter, Multivan, Sprinter, Transit and Trafic: bed, drawers, kitchen, water and 12V power, designed in 3D and installed. Van fitouts done properly."
 >
   <!-- Hero -->
   <section class="section-padding bg-charcoal text-stone-light">
@@ -28,7 +27,7 @@ const included = [
       <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4" data-animate="fade-in">Van Fit Outs</p>
       <h1 class="text-4xl sm:text-5xl font-extrabold mb-6" data-animate="fade-up">Van fit outs, built to live out of</h1>
       <p class="text-lg text-stone/90 max-w-2xl mx-auto" data-animate="fade-up">
-        Custom van fit outs for the Toyota HiAce, VW Transporter and Multivan. Bed, drawers, kitchen, water and power, designed as one setup and installed at our Gold Coast workshop.
+        Custom van fit outs for the Toyota HiAce, VW Transporter and Multivan, Mercedes-Benz Sprinter, Ford Transit and Renault Trafic. Bed, drawers, kitchen, water and power, designed as one setup and installed at our Gold Coast workshop.
       </p>
       <a href="/quote" class="inline-flex items-center justify-center mt-8 px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors" data-animate="fade-up">Get a Free Quote</a>
     </div>
