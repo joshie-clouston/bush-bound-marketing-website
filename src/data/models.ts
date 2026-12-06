@@ -15,10 +15,10 @@ import type { VehicleId } from '@/data/kit-builder';
 export type MenuGroup =
   | 'Toyota LandCruiser' | 'Toyota LandCruiser Prado' | 'Toyota'
   | 'Nissan' | 'Ford' | 'Isuzu' | 'Mitsubishi' | 'Mazda' | 'Land Rover' | 'Jeep' | 'Suzuki'
-  | 'Volkswagen' | 'Mercedes-Benz' | 'Renault' | 'Fiat' | 'Iveco' | 'Hyundai' | 'LDV' | 'GWM';
+  | 'Volkswagen' | 'Mercedes-Benz' | 'Renault' | 'Fiat' | 'Iveco' | 'Hyundai' | 'LDV' | 'GWM' | 'Fuso' | 'Hino';
 
 /** Body type: changes the template wording (a ute's drawers go in the canopy, a van gets a full van fit out). */
-export type Body = 'wagon' | 'troopy' | 'ute' | 'van';
+export type Body = 'wagon' | 'troopy' | 'ute' | 'van' | 'truck';
 
 export interface DrawerPage {
   /** URL segment under /4wd-drawers/ */
@@ -124,12 +124,17 @@ export const models: VehicleModel[] = [
   { key: 'deliver-9', name: 'LDV Deliver 9', short: 'Deliver 9', group: 'LDV', body: 'van', fitOut: 'deliver-9-fitout' },
   { key: 't60', name: 'LDV T60', short: 'T60', group: 'LDV', body: 'ute', fitOut: 't60-canopy-fitout', drawers: canopy('t60', 'LDV T60') },
   { key: 'cannon', name: 'GWM Cannon', short: 'Cannon', group: 'GWM', body: 'ute', fitOut: 'cannon-canopy-fitout', drawers: canopy('cannon', 'GWM Cannon') },
+  // 4x4 trucks (expedition truck builds)
+  { key: 'nps', name: 'Isuzu NPS 4x4', short: 'NPS 4x4', group: 'Isuzu', body: 'truck', fitOut: 'isuzu-nps-4x4-fitout' },
+  { key: 'canter', name: 'Fuso Canter 4x4', short: 'Canter 4x4', group: 'Fuso', body: 'truck', fitOut: 'fuso-canter-4x4-fitout' },
+  { key: 'daily-4x4', name: 'Iveco Daily 4x4', short: 'Daily 4x4', group: 'Iveco', body: 'truck', fitOut: 'iveco-daily-4x4-fitout' },
+  { key: 'hino-300', name: 'Hino 300 Series 4x4', short: 'Hino 300 4x4', group: 'Hino', body: 'truck', fitOut: 'hino-300-4x4-fitout' },
 ];
 
 export const menuGroups: MenuGroup[] = [
   'Toyota LandCruiser', 'Toyota LandCruiser Prado', 'Toyota',
   'Nissan', 'Ford', 'Isuzu', 'Mitsubishi', 'Mazda', 'Land Rover', 'Jeep', 'Suzuki',
-  'Volkswagen', 'Mercedes-Benz', 'Renault', 'Fiat', 'Iveco', 'Hyundai', 'LDV', 'GWM',
+  'Volkswagen', 'Mercedes-Benz', 'Renault', 'Fiat', 'Iveco', 'Hyundai', 'LDV', 'GWM', 'Fuso', 'Hino',
 ];
 
 /** Is this model listed under a menu group (its own group, or one it's also listed in)? */
