@@ -238,12 +238,14 @@ const STACK = 5;
     <div class="absolute bottom-6 left-0 right-0 z-10 px-5">
       <div class="container-wide flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3">
         <a href="/trusted-brands" class="text-[11px] uppercase tracking-[0.2em] text-sand/90 hover:text-sand font-semibold whitespace-nowrap">Trusted brands we fit &rarr;</a>
-        <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2" aria-label="Brands we fit">
+        <ul class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" aria-label="Brands we fit">
           {trustedBrands.map((b) => (
             <li title={b.what ?? b.name}>
-              {b.logo
-                ? <img src={b.logo} alt={b.name} class="h-6 sm:h-7 w-auto opacity-75 hover:opacity-100 transition-opacity" loading="lazy" />
-                : <span class="text-stone-light/70 hover:text-stone-light transition-colors font-extrabold tracking-wide text-base sm:text-lg uppercase">{b.name}</span>}
+              <a href="/trusted-brands" class="flex items-center justify-center h-11 sm:h-12 px-4 rounded-lg bg-white/95 hover:bg-white shadow-sm transition-colors">
+                {b.logo
+                  ? <img src={b.logo} alt={b.name} class="h-6 sm:h-7 w-auto max-w-[120px] object-contain" loading="lazy" />
+                  : <span class="text-charcoal font-extrabold tracking-wide text-sm sm:text-base uppercase">{b.name}</span>}
+              </a>
             </li>
           ))}
         </ul>

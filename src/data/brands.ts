@@ -5,7 +5,7 @@
  * Only list brands we genuinely use. Keep "what" and "why" factual: what we fit from them, and
  * reasons backed by the site's own content or the brand's published facts (no invented specs,
  * test results or comparisons). Add a `logo` (SVG/PNG in /public/images/brands/) to show it in
- * place of the name; use a version that reads on a dark background.
+ * place of the name. The home banner shows logos in white, the Trusted Brands page in full colour.
  */
 export interface Brand {
   slug: string;
@@ -20,6 +20,7 @@ export interface Brand {
   picks?: string[];
   /** Their page on our site, when there is one */
   page?: string;
+  /** Official logo (from the brand's own website), in /public/images/brands/ */
   logo?: string;
 }
 
@@ -36,6 +37,7 @@ export const trustedBrands: Brand[] = [
     ],
     picks: ['dc-dc-charger', 'solar-controller', 'battery-monitor', 'inverter', 'system-monitoring'],
     page: '/dual-battery-system/victron',
+    logo: '/images/brands/victron.svg',
   },
   {
     slug: 'bushman',
@@ -49,6 +51,7 @@ export const trustedBrands: Brand[] = [
     ],
     picks: ['fridge'],
     page: '/dual-battery-system/bushman-fridge',
+    logo: '/images/brands/bushman.svg',
   },
   {
     slug: 'arb',
@@ -57,6 +60,7 @@ export const trustedBrands: Brand[] = [
     what: 'Air compressors',
     why: ['Fitted into our builds so airing up after the beach or the track is quick and easy'],
     picks: ['air-compressor'],
+    logo: '/images/brands/arb.svg',
   },
   // Josh to confirm what we fit from these two, and their websites.
   { slug: 'crashpad', name: 'Crashpad' },
