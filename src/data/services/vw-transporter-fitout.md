@@ -1,9 +1,9 @@
 ---
-title: "VW Transporter Fit-Out"
-description: "Custom VW Transporter T5 and T6 fit-outs on the Gold Coast. CNC-cut plywood van conversions built for weekend trips and vanlife."
-headline: "VW Transporter T5/T6 Fit-Out Gold Coast"
+title: "VW Transporter Fit Out"
+description: "Custom VW Transporter T5 and T6 fit outs on the Gold Coast. CNC-cut plywood van conversions built for weekend trips and vanlife."
+headline: "VW Transporter T5/T6 Fit Out Gold Coast"
 category: van
-categoryLabel: "Van Fit-Outs"
+categoryLabel: "Van Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -21,7 +21,7 @@ vehicles:
   - "VW Transporter T6.1"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/volkswagen-multivan-3.webp"
-heroCaption: "Luke W.'s VW Transporter fit-out"
+heroCaption: "Luke W.'s VW Transporter fit out"
 heroImages:
   - "/images/reviews/volkswagen-multivan-3.webp"
   - "/images/reviews/volkswagen-multivan-2.webp"

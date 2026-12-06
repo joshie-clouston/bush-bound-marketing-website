@@ -1,9 +1,9 @@
 ---
-title: "78 Series Troop Carrier (Troopy) Fit-Out"
-description: "Custom 78 Series Troop Carrier (Troopy) fit-outs on the Gold Coast. Full expedition builds in CNC-cut plywood for serious off-grid touring."
-headline: "78 Series Troop Carrier (Troopy) Fit-Out Gold Coast"
+title: "78 Series Troop Carrier (Troopy) Fit Out"
+description: "Custom 78 Series Troop Carrier (Troopy) fit outs on the Gold Coast. Full expedition builds in CNC-cut plywood for serious off-grid touring."
+headline: "78 Series Troop Carrier (Troopy) Fit Out Gold Coast"
 category: troopy
-categoryLabel: "Troop Carrier (Troopy) Fit-Outs"
+categoryLabel: "Troop Carrier (Troopy) Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -19,7 +19,7 @@ vehicles:
   - "Toyota LandCruiser 78 Series Troop Carrier (Troopy)"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/toyota-landcruiser-troopcarrier-jack-1.webp"
-heroCaption: "Jack F.'s 78 Series Troop Carrier fit-out"
+heroCaption: "Jack F.'s 78 Series Troop Carrier fit out"
 heroImages:
   - "/images/reviews/toyota-landcruiser-troopcarrier-jack-1.webp"
   - "/images/reviews/toyota-landcruiser-troopcarrier-jack-6.webp"

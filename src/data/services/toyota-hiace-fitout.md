@@ -1,9 +1,9 @@
 ---
-title: "Toyota HiAce Fit-Out"
-description: "Custom Toyota HiAce fit-outs on the Gold Coast. CNC-cut plywood van conversions for the SLWB and LWB HiAce platform."
-headline: "Toyota HiAce Fit-Out Gold Coast"
+title: "Toyota HiAce Fit Out"
+description: "Custom Toyota HiAce fit outs on the Gold Coast. CNC-cut plywood van conversions for the SLWB and LWB HiAce platform."
+headline: "Toyota HiAce Fit Out Gold Coast"
 category: van
-categoryLabel: "Van Fit-Outs"
+categoryLabel: "Van Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"

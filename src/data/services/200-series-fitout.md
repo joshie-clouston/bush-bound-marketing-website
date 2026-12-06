@@ -1,9 +1,9 @@
 ---
-title: "LandCruiser 200 Series Fit-Out"
-description: "Custom 200 Series LandCruiser fit-outs on the Gold Coast. Premium CNC-cut plywood builds for Australia's top touring wagon."
-headline: "LandCruiser 200 Series Fit-Out Gold Coast"
+title: "LandCruiser 200 Series Fit Out"
+description: "Custom 200 Series LandCruiser fit outs on the Gold Coast. Premium CNC-cut plywood builds for Australia's top touring wagon."
+headline: "LandCruiser 200 Series Fit Out Gold Coast"
 category: 4wd
-categoryLabel: "4WD Fit-Outs"
+categoryLabel: "4WD Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -21,7 +21,7 @@ vehicles:
   - "Toyota LandCruiser 200 Series GXL"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/toyota-100-series-jai-12.webp"
-heroCaption: "Example: 100 Series SUV fit-out with drawer system and fridge"
+heroCaption: "Example: 100 Series SUV fit out with drawer system and fridge"
 heroImages:
   - "/images/reviews/toyota-100-series-jai-12.webp"
   - "/images/reviews/toyota-100-series-jai-1.webp"
@@ -44,4 +44,4 @@ For full touring setups, we add a sleeping platform, 12V power with lithium batt
 
 The 200 Series is the gold standard for Australian touring wagons. The 4.5L twin-turbo V8 diesel has more than enough power for loaded touring, the suspension handles everything from highways to corrugated outback roads, and the cabin is genuinely comfortable for long days behind the wheel.
 
-These vehicles hold their value exceptionally well, and a quality fit-out only adds to that. Our CNC-cut plywood builds bring a level of craftsmanship that matches the vehicle's premium positioning. Whether you're running a GXL or a Sahara, the fit-out looks and feels like it was designed by Toyota themselves.
+These vehicles hold their value exceptionally well, and a quality fit out only adds to that. Our CNC-cut plywood builds bring a level of craftsmanship that matches the vehicle's premium positioning. Whether you're running a GXL or a Sahara, the fit out looks and feels like it was designed by Toyota themselves.

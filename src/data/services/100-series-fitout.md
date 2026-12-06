@@ -1,9 +1,9 @@
 ---
-title: "LandCruiser 100 Series Fit-Out"
-description: "Custom 100 Series LandCruiser fit-outs on the Gold Coast. CNC-cut plywood drawer systems and touring builds for the classic wagon."
-headline: "LandCruiser 100 Series Fit-Out Gold Coast"
+title: "LandCruiser 100 Series Fit Out"
+description: "Custom 100 Series LandCruiser fit outs on the Gold Coast. CNC-cut plywood drawer systems and touring builds for the classic wagon."
+headline: "LandCruiser 100 Series Fit Out Gold Coast"
 category: 4wd
-categoryLabel: "4WD Fit-Outs"
+categoryLabel: "4WD Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -19,7 +19,7 @@ vehicles:
   - "Toyota LandCruiser 105 Series"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/toyota-100-series-jai-1.webp"
-heroCaption: "Jai G.'s 100 Series fit-out"
+heroCaption: "Jai G.'s 100 Series fit out"
 heroImages:
   - "/images/reviews/toyota-100-series-jai-12.webp"
   - "/images/reviews/toyota-100-series-jai-1.webp"
@@ -41,4 +41,4 @@ For touring setups, we build a sleeping platform that extends from the drawer sy
 
 The 100 Series LandCruiser is one of the most loved touring vehicles in Australia. They're tough, comfortable on long drives, and have a parts ecosystem that'll keep them on the road for decades. The 1HD-FTE diesel and the 2UZ-FE V8 are both proven powertrains with huge aftermarket support.
 
-Our builds are designed to complement a vehicle that many owners plan to keep for life. The CNC-cut plywood cabinetry looks premium, fits precisely, and removes cleanly if you ever need to go back to stock. For a vehicle that's often worth more built up than stock, a quality fit-out is a genuine investment.
+Our builds are designed to complement a vehicle that many owners plan to keep for life. The CNC-cut plywood cabinetry looks premium, fits precisely, and removes cleanly if you ever need to go back to stock. For a vehicle that's often worth more built up than stock, a quality fit out is a genuine investment.

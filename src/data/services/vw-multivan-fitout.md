@@ -1,9 +1,9 @@
 ---
-title: "VW Multivan Fit-Out"
-description: "Custom VW Multivan fit-outs on the Gold Coast. CNC-cut plywood builds that work with factory seating and rail systems."
-headline: "VW Multivan Fit-Out Gold Coast"
+title: "VW Multivan Fit Out"
+description: "Custom VW Multivan fit outs on the Gold Coast. CNC-cut plywood builds that work with factory seating and rail systems."
+headline: "VW Multivan Fit Out Gold Coast"
 category: van
-categoryLabel: "Van Fit-Outs"
+categoryLabel: "Van Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -21,7 +21,7 @@ vehicles:
   - "VW Multivan T6.1"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/volkswagen-multivan-katrina-2.webp"
-heroCaption: "Katrina S.'s VW Multivan fit-out"
+heroCaption: "Katrina S.'s VW Multivan fit out"
 heroImages:
   - "/images/reviews/volkswagen-multivan-katrina-2.webp"
   - "/images/reviews/volkswagen-multivan-katrina-1.webp"

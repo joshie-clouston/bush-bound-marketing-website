@@ -17,7 +17,7 @@ export default defineConfig({
   redirects: {
     '/build-your-kit': '/diy-drawer-kits',
     '/diy-drawer-systems': '/diy-drawer-kits',
-    '/fit-outs': '/4wd-drawers',
+    '/fit-outs': '/4wd-fit-outs',
     '/electrical-systems': '/dual-battery-system',
   },
 });

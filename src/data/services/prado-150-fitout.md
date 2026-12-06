@@ -1,9 +1,9 @@
 ---
-title: "Prado 150 Fit-Out"
-description: "Custom Toyota Prado 150 fit-outs on the Gold Coast. CNC-cut plywood drawer systems and rear cargo builds for touring."
-headline: "Toyota Prado 150 Fit-Out Gold Coast"
+title: "Prado 150 Fit Out"
+description: "Custom Toyota Prado 150 fit outs on the Gold Coast. CNC-cut plywood drawer systems and rear cargo builds for touring."
+headline: "Toyota Prado 150 Fit Out Gold Coast"
 category: 4wd
-categoryLabel: "4WD Fit-Outs"
+categoryLabel: "4WD Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -18,7 +18,7 @@ vehicles:
   - "Toyota Prado 150 Series"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/toyota-prado-2.webp"
-heroCaption: "Jack R.'s Prado 150 fit-out"
+heroCaption: "Jack R.'s Prado 150 fit out"
 heroImages:
   - "/images/reviews/toyota-prado-2.webp"
   - "/images/reviews/toyota-prado-1.webp"
@@ -40,4 +40,4 @@ Everything is designed around keeping the third-row seats functional if you need
 
 The Prado 150 is one of the most capable and comfortable touring vehicles in Australia. Full-time 4WD, rear diff lock, and a suspension setup that handles corrugated roads all day without shaking your fillings out. It's also a great daily driver, which is why so many families run them.
 
-Our fit-outs turn the Prado from a family SUV into a proper touring rig without sacrificing the things that make it practical during the week. The CNC-cut plywood fits precisely into the cargo area and looks like it belongs there.
+Our fit outs turn the Prado from a family SUV into a proper touring rig without sacrificing the things that make it practical during the week. The CNC-cut plywood fits precisely into the cargo area and looks like it belongs there.

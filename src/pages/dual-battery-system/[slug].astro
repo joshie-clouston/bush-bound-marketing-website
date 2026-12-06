@@ -15,7 +15,7 @@ const brand = page.pick ? trustedBrands.find((b) => b.slug === page.pick!.brand)
 // The brand's own page on our site if it has one (and it isn't this page), otherwise its Trusted Brands entry.
 const brandHref = brand ? (brand.page && brand.page !== `/dual-battery-system/${page.slug}` && eduPageExists(brand.page) ? brand.page : `/trusted-brands#${brand.slug}`) : '';
 const related = page.related
-  .map((slug) => (slug === '/4wd-drawers' ? { href: '/4wd-drawers', label: '4WD drawer fit-outs', summary: 'Drawers, fridge, dual battery and water, designed and installed.' } : (() => {
+  .map((slug) => (slug === '/4wd-drawers' ? { href: '/4wd-drawers', label: '4WD drawers', summary: 'Custom drawers on Teflon slides, with room for your fridge. Designed and installed.' } : (() => {
     const p = findEduPage(slug);
     return p ? { href: eduHref(p.slug), label: p.navLabel, summary: p.summary } : null;
   })()))

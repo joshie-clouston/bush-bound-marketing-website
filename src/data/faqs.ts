@@ -9,7 +9,7 @@ export interface FAQ {
 export const faqs: FAQ[] = [
   {
     slug: 'how-long-does-a-vehicle-fit-out-take',
-    question: 'How long does a vehicle fit-out take?',
+    question: 'How long does a vehicle fit out take?',
     answer: 'Most builds take 8-12 weeks from deposit paid. Your vehicle is only with us for the installation phase, not the whole build. We\'ll give you a clear timeline during the consultation.',
     authority: 'We\'ve completed over a dozen builds across Troop Carriers, 4WDs and vans. The timeline depends on complexity - a drawer and bed setup is much quicker than a full expedition build with power, water and kitchen. Your vehicle isn\'t sitting in the workshop the whole time - we build the cabinetry before you drop it off, so your downtime is minimal.',
     related: ['whats-included-in-the-3d-design', 'whats-the-deposit-and-payment-process', 'can-i-visit-the-workshop'],
@@ -17,14 +17,14 @@ export const faqs: FAQ[] = [
   {
     slug: 'what-area-do-you-service',
     question: 'What area do you service?',
-    answer: 'All of Australia. Installation is done at our Gold Coast workshop, but we ship DIY drawer kits and fully built drawer systems Australia-wide. The only thing we can\'t ship is 12V batteries and electrical components due to shipping regulations, but the cabinetry and fit-out structure can go anywhere.',
-    authority: 'Our workshop is on the Gold Coast, QLD. We\'ve shipped builds to customers across Queensland, New South Wales and Victoria. For remote customers, we design the fit-out in 3D, CNC-cut everything, and ship it as a DIY kit with detailed install instructions. Local customers drop their vehicle off and we handle the full install.',
+    answer: 'All of Australia. Installation is done at our Gold Coast workshop, but we ship DIY drawer kits and fully built drawer systems Australia-wide. The only thing we can\'t ship is 12V batteries and electrical components due to shipping regulations, but the cabinetry and fit out structure can go anywhere.',
+    authority: 'Our workshop is on the Gold Coast, QLD. We\'ve shipped builds to customers across Queensland, New South Wales and Victoria. For remote customers, we design the fit out in 3D, CNC-cut everything, and ship it as a DIY kit with detailed install instructions. Local customers drop their vehicle off and we handle the full install.',
     related: ['can-i-visit-the-workshop', 'how-long-does-a-vehicle-fit-out-take', 'do-you-provide-a-loaner-vehicle-during-the-build'],
   },
   {
     slug: 'whats-included-in-the-3d-design',
     question: 'What\'s included in the 3D design?',
-    answer: 'Think of it as try-before-you-buy. You see your full fit-out in 3D - cabinetry, drawers, sleeping setup, kitchen, power and water placement - before we cut a single piece. It catches mistakes early and lets you tweak the layout until you\'re 100% happy.',
+    answer: 'Think of it as try-before-you-buy. You see your full fit out in 3D - cabinetry, drawers, sleeping setup, kitchen, power and water placement - before we cut a single piece. It catches mistakes early and lets you tweak the layout until you\'re 100% happy.',
     authority: 'It\'s cheaper and faster to change a 3D model than a physical build, so you never end up saying "next time I\'d do it differently." Every customer gets to review and approve the design before we order materials. We use this process on every build because it eliminates surprises and means the final product matches exactly what you signed off on.',
     related: ['do-i-own-the-3d-designs', 'whats-the-deposit-and-payment-process', 'how-long-does-a-vehicle-fit-out-take'],
   },
@@ -44,22 +44,22 @@ export const faqs: FAQ[] = [
   },
   {
     slug: 'can-i-remove-the-fit-out-without-damaging-my-vehicle',
-    question: 'Can I remove the fit-out without damaging my vehicle?',
+    question: 'Can I remove the fit out without damaging my vehicle?',
     answer: 'Yes. We use factory bolt holes wherever possible. If we need to add mounting points, we use rivnuts that are painted and rust-proofed before installation.',
-    authority: 'Once the fit-out is removed, you\'re left with a few small holes that look like factory bolt holes - easy to cover with a bolt until you want the fit-out back in. This is important for resale value and means you can transfer the fit-out to a new vehicle or sell it separately. Many of our customers sell their fit-out with the old car and come back for a new build.',
+    authority: 'Once the fit out is removed, you\'re left with a few small holes that look like factory bolt holes - easy to cover with a bolt until you want the fit out back in. This is important for resale value and means you can transfer the fit out to a new vehicle or sell it separately. Many of our customers sell their fit out with the old car and come back for a new build.',
     related: ['can-i-add-to-my-fit-out-later', 'why-laminated-plywood-instead-of-aluminium', 'do-you-offer-warranty-on-your-builds'],
   },
   {
     slug: 'whats-the-deposit-and-payment-process',
     question: 'What\'s the deposit and payment process?',
-    answer: 'Three stages. A design deposit kicks off the 3D design process - that covers the labour to model your fit-out. Once you approve the design and commit to the build, there\'s a materials deposit. The remaining balance is paid on collection.',
+    answer: 'Three stages. A design deposit kicks off the 3D design process - that covers the labour to model your fit out. Once you approve the design and commit to the build, there\'s a materials deposit. The remaining balance is paid on collection.',
     authority: 'This staged payment structure protects both sides. You only commit to the full build after seeing and approving the 3D design. The materials deposit covers ordering everything we need. And you don\'t pay the final balance until you\'ve inspected the finished build and you\'re satisfied. No surprises, no pressure.',
     related: ['whats-included-in-the-3d-design', 'how-long-does-a-vehicle-fit-out-take', 'do-i-own-the-3d-designs'],
   },
   {
     slug: 'do-i-own-the-3d-designs',
     question: 'Do I own the 3D designs?',
-    answer: 'No. The design deposit covers the labour to design your fit-out. You get to view, review and approve the 3D model, but the design files remain Bush Bound\'s intellectual property. We don\'t sell or share 3D models.',
+    answer: 'No. The design deposit covers the labour to design your fit out. You get to view, review and approve the 3D model, but the design files remain Bush Bound\'s intellectual property. We don\'t sell or share 3D models.',
     authority: 'The 3D design process takes significant time and expertise. The deposit covers this work, and the designs are part of how we deliver precision builds. You see the design, approve every detail, and the final build matches it exactly. The files themselves stay with us.',
     related: ['whats-included-in-the-3d-design', 'whats-the-deposit-and-payment-process', 'can-i-add-to-my-fit-out-later'],
   },
@@ -86,9 +86,9 @@ export const faqs: FAQ[] = [
   },
   {
     slug: 'can-i-add-to-my-fit-out-later',
-    question: 'Can I add to my fit-out later?',
-    answer: 'Yes. Small modifications and additions go through the same 3D design process and are quoted separately. For major changes, we normally recommend selling the existing fit-out and starting fresh with exactly what you want.',
-    authority: 'Plenty of our customers sell their fit-out with the old car and come back for a new build. Because the fit-outs are removable, they hold their value well on the secondhand market. For smaller changes - adding a drawer, mounting a panel, swapping a component - we can usually turn those around quickly.',
+    question: 'Can I add to my fit out later?',
+    answer: 'Yes. Small modifications and additions go through the same 3D design process and are quoted separately. For major changes, we normally recommend selling the existing fit out and starting fresh with exactly what you want.',
+    authority: 'Plenty of our customers sell their fit out with the old car and come back for a new build. Because the fit outs are removable, they hold their value well on the secondhand market. For smaller changes - adding a drawer, mounting a panel, swapping a component - we can usually turn those around quickly.',
     related: ['can-i-remove-the-fit-out-without-damaging-my-vehicle', 'whats-the-deposit-and-payment-process', 'do-you-offer-warranty-on-your-builds'],
   },
   {

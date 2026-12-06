@@ -99,7 +99,7 @@ export function customerAutoReplyHtml(fullName: string, vehicle: string): string
   const body = `
     <h1 style="margin: 0 0 8px 0; font-size: 20px; color: ${BRAND.charcoal};">We've got your quote request</h1>
     <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Hey ${name},</p>
-    <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Thanks for getting in touch about your ${vehicle || 'vehicle'} fit-out. We'll give you a call within 48 hours to talk through the design and give you a rough quote.</p>
+    <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">Thanks for getting in touch about your ${vehicle || 'vehicle'} fit out. We'll give you a call within 48 hours to talk through the design and give you a rough quote.</p>
     <p style="color: ${BRAND.text}; font-size: 15px; line-height: 1.6; margin: 16px 0;">In the meantime, check out some of our recent builds:</p>
     <table cellpadding="0" cellspacing="0" style="margin: 24px 0;">
       <tr>

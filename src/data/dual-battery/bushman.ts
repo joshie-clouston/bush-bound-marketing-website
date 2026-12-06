@@ -224,7 +224,7 @@ export const pages: EduPage[] = [
         heading: 'How a drawer fridge fits a 4WD drawer system',
         paragraphs: [
           "In our wagon drawer system, the drawer fridge sits on one side in place of a drawer. Its cabinet is taller than a standard drawer, so we design the rest of the layout around it to avoid dead space. That's also why some options, like folding table storage, don't pair with the drawer fridge in our DIY kits.",
-          "Because every cabinet is designed around the exact size and ventilation of Bushman fridges, the fridge sits snug, slides properly and can get rid of its heat. A fridge jammed into a box with no airflow will work harder and struggle on hot days. See our 4WD drawers page for full drawer fit-outs.",
+          "Because every cabinet is designed around the exact size and ventilation of Bushman fridges, the fridge sits snug, slides properly and can get rid of its heat. A fridge jammed into a box with no airflow will work harder and struggle on hot days. See our 4WD drawers page for full drawer fit outs.",
         ],
       },
       {

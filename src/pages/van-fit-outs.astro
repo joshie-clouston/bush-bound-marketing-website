@@ -1,0 +1,83 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const vans = (await getCollection('services', ({ data }) => !data.draft && data.category === 'van'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+// What goes into our van builds (from the van pages' feature lists).
+const included = [
+  'CNC-cut premium plywood cabinetry, designed in 3D and approved before we build',
+  'Sleeping platform with storage underneath',
+  'Custom drawer systems on Teflon slides',
+  'Built-in slide-out kitchen',
+  'Integrated water systems',
+  '12V power, with solar and inverter options',
+];
+---
+
+<BaseLayout
+  title="Van Fit Outs Gold Coast | HiAce & VW Van Fitouts | Bush Bound"
+  description="Custom van fit outs on the Gold Coast for the Toyota HiAce, VW Transporter and Multivan: bed, drawers, kitchen, water and 12V power, designed in 3D and installed. Van fitouts done properly."
+>
+  <!-- Hero -->
+  <section class="section-padding bg-charcoal text-stone-light">
+    <div class="container-narrow text-center">
+      <p class="text-sand font-medium text-sm uppercase tracking-widest mb-4" data-animate="fade-in">Van Fit Outs</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold mb-6" data-animate="fade-up">Van fit outs, built to live out of</h1>
+      <p class="text-lg text-stone/90 max-w-2xl mx-auto" data-animate="fade-up">
+        Custom van fit outs for the Toyota HiAce, VW Transporter and Multivan. Bed, drawers, kitchen, water and power, designed as one setup and installed at our Gold Coast workshop.
+      </p>
+      <a href="/quote" class="inline-flex items-center justify-center mt-8 px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors" data-animate="fade-up">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <!-- Vans -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-8 text-center" data-animate="fade-up">Pick your van</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="fade-up">
+        {vans.map((v) => (
+          <a href={`/fit-outs/${v.id}`} class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+            <h3 class="text-lg font-bold text-charcoal mb-1 group-hover:text-primary transition-colors">{v.data.title}</h3>
+            <p class="text-sm text-muted-foreground line-clamp-3 mb-3">{v.data.description}</p>
+            <span class="text-primary text-sm font-medium group-hover:underline">View details &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What's included -->
+  <section class="section-padding bg-stone">
+    <div class="container-narrow max-w-3xl">
+      <h2 class="text-3xl font-bold text-charcoal mb-6" data-animate="fade-up">What goes into a Bush Bound van fit out</h2>
+      <ul class="grid sm:grid-cols-2 gap-3" data-animate="fade-up">
+        {included.map((i) => (
+          <li class="flex gap-3 items-start bg-white rounded-lg border border-stone-dark/10 px-4 py-3"><span class="text-primary font-bold">&#10003;</span><span class="text-charcoal">{i}</span></li>
+        ))}
+      </ul>
+      <p class="mt-6 text-charcoal/90">
+        Powering it all? See how we design and install <a href="/dual-battery-system" class="text-primary font-semibold underline underline-offset-2">dual battery systems</a>, and the <a href="/trusted-brands" class="text-primary font-semibold underline underline-offset-2">brands we trust</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden">
+    <div class="bg-gradient-to-br from-primary-dark via-primary to-primary-light py-16 sm:py-20">
+      <div class="container-narrow text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">Don't see your van?</h2>
+        <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">Tell us what you drive and how you travel. We'll let you know what's possible.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/quote" class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Get a Free Quote</a>
+          <a href="/4wd-fit-outs" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">All fit outs</a>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
+</BaseLayout>

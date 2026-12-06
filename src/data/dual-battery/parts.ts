@@ -17,7 +17,7 @@ export const pages: EduPage[] = [
     h1: '12v fridges for cars, camping and 4WD',
     intro: [
       "A 12v fridge is usually the first thing people want to run off a dual battery system, and the thing that matters most when it stops working. Warm food and flat batteries end a trip fast. This guide covers what a 12v fridge actually is, the different types, how much power one uses, and what your battery and charging need to look like to keep it running day after day.",
-      "We design and install dual battery systems and fridge fit-outs at our Gold Coast workshop, so we see what works on the road and what doesn't. The short version: the fridge and the power system have to be planned together.",
+      "We design and install dual battery systems and fridge fit outs at our Gold Coast workshop, so we see what works on the road and what doesn't. The short version: the fridge and the power system have to be planned together.",
     ],
     sections: [
       {
@@ -49,7 +49,7 @@ export const pages: EduPage[] = [
       {
         heading: 'Drawer fridges and 4WD drawer systems',
         paragraphs: [
-          "If you've got, or are planning, a drawer system in the back of your 4WD, a drawer fridge can sit right alongside it in a matching cabinet. Everything stays at the same height, nothing has to be lifted out, and the fridge is secured as part of the fit-out rather than strapped down on its own.",
+          "If you've got, or are planning, a drawer system in the back of your 4WD, a drawer fridge can sit right alongside it in a matching cabinet. Everything stays at the same height, nothing has to be lifted out, and the fridge is secured as part of the fit out rather than strapped down on its own.",
           "Every DIY drawer kit and fridge cabinet we design is built around Bushman fridges, so the fridge, the cabinetry and the wiring are planned together. Have a look at our 4WD drawers page for how that works, or the Bushman drawer fridge page for more on the fridges themselves.",
           "Whatever you choose, give the fridge room to breathe. A compressor needs airflow to get rid of heat, and a fridge boxed into a tight space with no ventilation works harder and uses more power.",
         ],
@@ -505,7 +505,7 @@ export const pages: EduPage[] = [
       },
       {
         q: 'Where should a battery isolator switch be mounted?',
-        a: "Somewhere you can reach easily, protected from water, dust and damage, and wired in with correct fusing. In a custom fit-out we plan its position as part of the design, so you can get to it without unpacking the vehicle.",
+        a: "Somewhere you can reach easily, protected from water, dust and damage, and wired in with correct fusing. In a custom fit out we plan its position as part of the design, so you can get to it without unpacking the vehicle.",
       },
     ],
     pick: {

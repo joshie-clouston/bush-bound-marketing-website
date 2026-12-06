@@ -20,8 +20,8 @@ const metaQuote = review.testimonial.length > 150 ? `${review.testimonial.slice(
 ---
 
 <BaseLayout
-  title={`${review.vehicle} Fit-Out Review - ${review.name} | Bush Bound`}
-  description={`${review.vehicle} fit-out review by Bush Bound. "${metaQuote}"`}
+  title={`${review.vehicle} Fit Out Review - ${review.name} | Bush Bound`}
+  description={`${review.vehicle} fit out review by Bush Bound. "${metaQuote}"`}
   ogImage={review.image}
 >
   <section class="section-padding bg-background">
@@ -41,7 +41,7 @@ const metaQuote = review.testimonial.length > 150 ? `${review.testimonial.slice(
           ))}
         </div>
         <h1 class="text-3xl sm:text-4xl font-bold text-charcoal">
-          {review.vehicle} Fit-Out Review - {review.name}
+          {review.vehicle} Fit Out Review - {review.name}
         </h1>
       </div>
 
@@ -72,7 +72,7 @@ const metaQuote = review.testimonial.length > 150 ? `${review.testimonial.slice(
           >
             <img
               src={img}
-              alt={`${review.name}'s ${review.vehicle} fit-out - photo ${i + 1}`}
+              alt={`${review.name}'s ${review.vehicle} fit out - photo ${i + 1}`}
               width={sizes[img]?.[0]}
               height={sizes[img]?.[1]}
               class="w-full h-auto block hover:opacity-95 transition-opacity"

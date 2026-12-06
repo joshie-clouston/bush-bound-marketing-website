@@ -3,7 +3,7 @@
 //
 // IMPORTANT: this file ships to the browser.
 // - The layout is a deliberately simplified, rounded approximation of our wagon base
-//   layout so the preview looks like a Bush Bound fit-out. It is NOT derived from our
+//   layout so the preview looks like a Bush Bound fit out. It is NOT derived from our
 //   Fusion models and must never contain real CAD dimensions, joinery or cut lists.
 // - It contains NO prices. Pricing lives in pricing.server.ts and only the bracket
 //   ever reaches the browser.

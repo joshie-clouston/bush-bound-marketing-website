@@ -29,7 +29,7 @@ const jsonLd = [
     '@type': 'Service',
     name: entry.data.title,
     description: entry.data.description,
-    serviceType: 'Vehicle fit-out',
+    serviceType: 'Vehicle fit out',
     category: entry.data.categoryLabel,
     provider: { '@id': new URL('/#business', Astro.site).href },
     areaServed: { '@type': 'Country', name: 'Australia' },
@@ -56,7 +56,7 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
   <section class="bg-charcoal pt-6 pb-0">
     <div class="container-narrow">
       <nav class="flex items-center gap-2 text-sm text-stone-dark">
-        <a href="/4wd-drawers" class="hover:text-sand transition-colors">4WD Drawer Fit-Outs</a>
+        <a href="/4wd-fit-outs" class="hover:text-sand transition-colors">Fit Outs</a>
         <span>/</span>
         <span class="text-stone-light">{entry.data.title}</span>
       </nav>
@@ -96,7 +96,7 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
             <div class="rounded-xl overflow-hidden bg-stone aspect-square">
               <img
                 src={img}
-                alt={`${entry.data.title} fit-out example ${i + 1}`}
+                alt={`${entry.data.title} fit out example ${i + 1}`}
                 class="w-full h-full object-cover"
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
@@ -176,7 +176,7 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
           ))}
         </div>
         <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">
-          Get a quote for your {entry.data.title.replace(' Fit-Out', '').replace(' fit-out', '')}
+          Get a quote for your {entry.data.title.replace(' Fit Out', '').replace(' fit out', '')}
         </h2>
         <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
           Tell us about your vehicle and we'll give you a call to talk through the design and build something perfect for you.

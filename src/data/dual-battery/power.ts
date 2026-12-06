@@ -258,7 +258,7 @@ export const pages: EduPage[] = [
       {
         heading: 'Powerpoints in the vehicle: do it safely',
         paragraphs: [
-          'There is a big difference between plugging a lead into the outlet on the front of an inverter and having 240V outlets hardwired into your fit-out. Hardwired 240V in a vehicle has to be installed to the relevant standard (AS/NZS 3001) and, in Queensland, signed off by a licensed electrician.',
+          'There is a big difference between plugging a lead into the outlet on the front of an inverter and having 240V outlets hardwired into your fit out. Hardwired 240V in a vehicle has to be installed to the relevant standard (AS/NZS 3001) and, in Queensland, signed off by a licensed electrician.',
           "Every 240V circuit we install is signed off by a licensed electrician, and our dual-qualified electrical engineer designs and checks all our wiring, 12V included. It's not about ticking a box. A poor connection can start a fire, often metres from where you sleep, and insurers can decline claims linked to non-compliant electrical work.",
           "If you want powerpoints in your 4WD, van or touring vehicle, we'll design the system around what you want to run, install it properly and test it. Request a quote and we'll talk through your setup.",
         ],

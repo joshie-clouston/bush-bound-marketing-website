@@ -1,9 +1,9 @@
 ---
-title: "HiLux Fit-Out"
-description: "Custom Toyota HiLux canopy fit-outs on the Gold Coast. CNC-cut plywood drawer systems and sleeping platforms for ute touring."
-headline: "Toyota HiLux Fit-Out Gold Coast"
+title: "HiLux Fit Out"
+description: "Custom Toyota HiLux canopy fit outs on the Gold Coast. CNC-cut plywood drawer systems and sleeping platforms for ute touring."
+headline: "Toyota HiLux Fit Out Gold Coast"
 category: 4wd
-categoryLabel: "4WD Fit-Outs"
+categoryLabel: "4WD Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -21,7 +21,7 @@ vehicles:
   - "Toyota HiLux extra cab"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/chevrolet-silverado-4.webp"
-heroCaption: "Example: ute tub fit-out with heavy-duty drawer system"
+heroCaption: "Example: ute tub fit out with heavy-duty drawer system"
 heroImages:
   - "/images/reviews/chevrolet-silverado-4.webp"
   - "/images/reviews/chevrolet-silverado-2.webp"

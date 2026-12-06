@@ -1,9 +1,9 @@
 ---
-title: "Nissan Patrol Fit-Out"
-description: "Custom Nissan Patrol Y61 and Y62 fit-outs on the Gold Coast. CNC-cut plywood builds for the biggest cargo area in the 4WD class."
-headline: "Nissan Patrol Fit-Out Gold Coast"
+title: "Nissan Patrol Fit Out"
+description: "Custom Nissan Patrol Y61 and Y62 fit outs on the Gold Coast. CNC-cut plywood builds for the biggest cargo area in the 4WD class."
+headline: "Nissan Patrol Fit Out Gold Coast"
 category: 4wd
-categoryLabel: "4WD Fit-Outs"
+categoryLabel: "4WD Fit Outs"
 features:
   - "CNC-cut premium plywood cabinetry"
   - "Full 3D design approval before build"
@@ -20,7 +20,7 @@ vehicles:
   - "Nissan Patrol Y62"
 turnaround: "8-12 weeks"
 heroImage: "/images/reviews/toyota-100-series-jai-12.webp"
-heroCaption: "Example: SUV fit-out with carpet-lined drawers and fridge setup"
+heroCaption: "Example: SUV fit out with carpet-lined drawers and fridge setup"
 heroImages:
   - "/images/reviews/toyota-100-series-jai-12.webp"
   - "/images/reviews/toyota-bush-bound-80-series-4.webp"
@@ -35,7 +35,7 @@ parentCategory: 4wd-fitouts
 
 The Patrol wagon has one of the largest cargo areas in the 4WD class. The Y61 GU gives you roughly 1,100mm of cargo depth (seats up) with about 1,200mm of width, and the Y62 is even wider. That kind of space means you can run a serious drawer system, a full fridge setup, and still have room for recovery gear and water.
 
-Our Patrol builds include a twin-drawer system with integrated fridge slide, a sleeping platform option for touring setups, and a 12V power system. For the Y61 wagon, we can build a full rear fit-out that turns the cargo area into a proper self-contained camp kitchen and storage system. The Y62 gets a more refined build that matches the vehicle's premium interior.
+Our Patrol builds include a twin-drawer system with integrated fridge slide, a sleeping platform option for touring setups, and a 12V power system. For the Y61 wagon, we can build a full rear fit out that turns the cargo area into a proper self-contained camp kitchen and storage system. The Y62 gets a more refined build that matches the vehicle's premium interior.
 
 All cabinetry is CNC-cut from premium plywood and finished with our hand-lacquered waterproof coating. The builds are designed to handle the weight of loaded drawers on rough tracks without flexing, cracking, or rattling.
 
