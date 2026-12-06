@@ -3,6 +3,7 @@ export const prerender = true;
 
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { models, quoteHref, diyHref, drawersHref } from '@/data/models';
 
 export async function getStaticPaths() {
   const services = await getCollection('services', ({ data }) => !data.draft);
@@ -22,6 +23,14 @@ const allVehicles = (await getCollection('services', ({ data }) => !data.draft))
 
 // Show same category first, then others
 const heroPhoto = entry.data.heroImage ?? entry.data.heroImages[0];
+// The vehicle this page is for (pre-fills the quote form and the DIY kit builder).
+// One page can cover several models (e.g. GU and Y62 Patrol): then pre-fill the general name and let them pick.
+const pageModels = models.filter((m) => m.fitOut === entry.id);
+const model = pageModels.length === 1 ? pageModels[0] : undefined;
+const shortName = entry.data.title.replace(/ Fit Out$/i, '');
+const quoteLink = model ? quoteHref(model, 'fit-out') : `/quote?${new URLSearchParams({ vehicle: shortName, features: 'drawers,fridge,12v,bed', service: 'fit-out' })}`;
+const diyLink = model?.kit ? diyHref(model) : pageModels.some((m) => m.kit) ? '/diy-drawer-kits' : '';
+const drawerModelsHere = pageModels.filter((m) => m.drawers);
 
 const jsonLd = [
   {
@@ -74,6 +83,15 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
         <p class="text-lg text-stone/90 max-w-2xl mb-8">
           {entry.data.description}
         </p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+          <a href={quoteLink} class="inline-flex items-center justify-center px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors">Get a quote for your {shortName}</a>
+          {diyLink && (
+            <a href={diyLink} class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-stone-light/40 text-stone-light font-semibold rounded-md hover:border-sand hover:text-sand transition-colors">Prefer DIY? Order a drawer kit</a>
+          )}
+        </div>
+        {drawerModelsHere.length > 0 && (
+          <p class="text-sm text-stone-dark mb-6">Just want drawers? {drawerModelsHere.map((m, i) => <>{i > 0 && ' or '}<a href={drawersHref(m)} class="text-sand underline underline-offset-2">{m.drawers!.keyword}</a></>)}</p>
+        )}
 
         <div class="flex flex-wrap gap-6 text-sm">
           {entry.data.turnaround && (
@@ -182,12 +200,18 @@ const otherVehicles = sameCategory.length > 0 ? sameCategory.slice(0, 4) : allVe
           Tell us about your vehicle and we'll give you a call to talk through the design and build something perfect for you.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/quote" class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">
+          <a href={quoteLink} class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">
             Get a Free Quote
           </a>
-          <a href="/quote?type=consultation" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">
-            Book a Consultation
-          </a>
+          {diyLink ? (
+            <a href={diyLink} class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">
+              Order a DIY kit
+            </a>
+          ) : (
+            <a href="/quote?type=consultation" class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">
+              Book a Consultation
+            </a>
+          )}
         </div>
       </div>
       <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>

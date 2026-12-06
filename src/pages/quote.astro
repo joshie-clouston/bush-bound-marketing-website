@@ -343,6 +343,25 @@ const starPath = "M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95
   <script>
     import confetti from 'canvas-confetti';
 
+    // Arriving from a vehicle page: fill in the vehicle and tick the right options.
+    {
+      const params = new URLSearchParams(window.location.search);
+      const vehicleParam = (params.get('vehicle') ?? '').trim().slice(0, 120);
+      const vehicleInput = document.getElementById('vehicle') as HTMLInputElement | null;
+      if (vehicleParam && vehicleInput && !vehicleInput.value) vehicleInput.value = vehicleParam;
+      const wanted = new Set((params.get('features') ?? '').split(',').map((f) => f.trim()).filter(Boolean));
+      document.querySelectorAll<HTMLInputElement>('input[name="features"]').forEach((box) => {
+        if (wanted.has(box.value)) box.checked = true;
+      });
+      const service = params.get('service');
+      const message = document.getElementById('message') as HTMLTextAreaElement | null;
+      if (message && !message.value && (service === 'drawers' || service === 'fit-out')) {
+        message.value = service === 'drawers'
+          ? `I'm after a drawer system for my ${vehicleParam || 'vehicle'}, fitted by Bush Bound.`
+          : `I'm after a full fit out for my ${vehicleParam || 'vehicle'}.`;
+      }
+    }
+
     // Postcode / suburb combobox
     type Postcode = { postcode: string; suburb: string; state: string };
 

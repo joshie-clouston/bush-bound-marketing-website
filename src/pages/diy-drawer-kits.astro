@@ -254,6 +254,20 @@ const viewerBtn = 'min-h-[44px] bg-black/35 hover:bg-black/50 backdrop-blur text
       }
     } catch { /* storage unavailable, start fresh */ }
     withDefaults(answers);
+    // Arriving from a vehicle page (?vehicle=200-series, or ?vehicle=other&name=...): pick that vehicle.
+    {
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get('vehicle');
+      if (v && VEHICLES.some((veh) => veh.id === v)) {
+        answers.vehicle = v as VehicleId;
+        if (v === 'other') {
+          const name = (params.get('name') ?? '').trim().slice(0, 80);
+          if (name) answers.vehicleName = name;
+        } else {
+          delete answers.vehicleName;
+        }
+      }
+    }
 
     function save() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step: Math.min(step, DETAILS), lead, form, sentBefore })); } catch { /* ignore */ }

@@ -1,0 +1,230 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { drawerModels, drawersHref, fitOutHref, diyHref, quoteHref, type VehicleModel, type DrawerPage } from '@/data/models';
+import { reviews as allReviews } from '@/data/reviews';
+
+export function getStaticPaths() {
+  return drawerModels.map((model) => ({ params: { slug: model.drawers.slug }, props: { model } }));
+}
+
+const { model } = Astro.props as { model: VehicleModel & { drawers: DrawerPage } };
+const d = model.drawers;
+const url = `https://bushbound.au/4wd-drawers/${d.slug}`;
+const reviews = (model.reviews ?? []).map((s) => allReviews.find((r) => r.slug === s)).filter((r): r is (typeof allReviews)[number] => !!r);
+const photos = reviews.flatMap((r) => r.images.slice(0, 2).map((src) => ({ src, review: r }))).slice(0, 6);
+const lead = reviews[0];
+const others = drawerModels.filter((m) => m.key !== model.key);
+
+const intro = d.intro ?? `Custom ${d.keyword} on Bush Bound Teflon slides, designed in 3D for the ${model.name} and CNC cut from premium birch ply. Room for your fridge, a sliding bed and tables, installed at our Gold Coast workshop or shipped Australia-wide as a DIY drawer kit.`;
+
+const why = [
+  { title: 'Teflon drawer slides', text: 'More usable space, lighter, easy to clean and no rust. They handle being flogged on corrugations.', href: '/teflon-drawer-slides' },
+  { title: `Designed for the ${model.short}`, text: `Drawn up for the ${model.short}'s cargo area and wheel arches, then approved by you in 3D before anything is cut.` },
+  { title: 'Buy once, cry once', text: 'Built to outlast the cheap drawers that rattle, rust and sag. Black honeycomb standard, green or timber grain laminate if you want it.' },
+  { title: 'Ready to grow', text: 'Room for a Bushman fridge, a dual battery system and water, so your drawers can grow into a full fit out.' },
+];
+
+const faqs = [
+  ...(d.faqs ?? []),
+  { q: `Can I install ${model.short} drawers myself?`, a: `Yes. Order a DIY drawer kit and we ship it CNC cut with numbered panels and all the hardware. Build and install it yourself, or have us build it and ship it ready for you to install.` },
+  { q: 'Can you fit a fridge in the drawers?', a: 'Yes. Every drawer system can be designed around a Bushman upright fridge in its own cabinet, or a Bushman drawer fridge in place of a drawer.' },
+  { q: 'Do the drawers need a 12V system?', a: 'The drawers themselves don\'t, but a fridge does. We can add a dual battery system to run it, either installed by us or with the parts shipped for you to fit.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: d.keyword, serviceType: '4WD drawer system', description: intro, url, areaServed: { '@type': 'Country', name: 'Australia' }, provider: { '@type': 'LocalBusiness', name: 'Bush Bound', url: 'https://bushbound.au', telephone: '+61424770875' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bushbound.au/' },
+      { '@type': 'ListItem', position: 2, name: '4WD Drawers', item: 'https://bushbound.au/4wd-drawers' },
+      { '@type': 'ListItem', position: 3, name: d.keyword, item: url },
+    ] },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${d.keyword} | Custom ${model.short} Drawers on Teflon Slides | Bush Bound`}
+  description={`Custom ${d.keyword} on Teflon slides, designed for the ${model.name}. Fridge, sliding bed and table options. Installed on the Gold Coast or shipped as a DIY kit.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" is:inline />
+
+  <!-- Hero -->
+  <section class="section-padding bg-charcoal text-stone-light">
+    <div class="container-narrow max-w-3xl">
+      <nav class="text-sm text-stone-dark mb-5" aria-label="Breadcrumb">
+        <a href="/4wd-drawers" class="hover:text-sand transition-colors">4WD Drawers</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span class="text-stone-light/80">{model.short}</span>
+      </nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold mb-6">{d.keyword}</h1>
+      <p class="text-lg text-stone/90">{intro}</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href={diyHref(model)} class="inline-flex items-center justify-center px-7 py-3.5 bg-sand text-charcoal font-bold rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>
+        <a href={quoteHref(model, 'drawers')} class="inline-flex items-center justify-center px-7 py-3.5 border-2 border-stone-light/40 text-stone-light font-semibold rounded-md hover:border-sand hover:text-sand transition-colors">Get a quote, we fit it</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real builds -->
+  {photos.length > 0 && (
+    <section class="bg-background pt-8 sm:pt-12">
+      <div class="container-narrow">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {photos.map((p, i) => (
+            <a href={p.src} data-lightbox="model" data-caption={`${p.review.name}'s ${model.short}`} data-link={`/reviews/${p.review.slug}`} data-link-label={`See ${p.review.name.split(' ')[0]}'s full build`} class="rounded-xl overflow-hidden bg-stone aspect-[3/4] cursor-zoom-in">
+              <img src={p.src} alt={`${p.review.name}'s ${model.short} drawers by Bush Bound`} class="w-full h-full object-cover" loading={i < 3 ? 'eager' : 'lazy'} />
+            </a>
+          ))}
+        </div>
+        <p class="text-xs text-muted-foreground mt-3 text-center italic">Real Bush Bound {model.short} builds. Tap a photo to see it full size.</p>
+      </div>
+      <Lightbox />
+    </section>
+  )}
+
+  <!-- Why -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-8 text-center" data-animate="fade-up">Why Bush Bound {model.short} drawers</h2>
+      <div class="grid sm:grid-cols-2 gap-5" data-animate="stagger">
+        {why.map((w) => w.href ? (
+          <a href={w.href} class="group bg-white rounded-xl p-6 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+            <h3 class="text-lg font-bold text-charcoal group-hover:text-primary transition-colors">{w.title} &rarr;</h3>
+            <p class="text-sm text-muted-foreground mt-1">{w.text}</p>
+          </a>
+        ) : (
+          <div class="bg-white rounded-xl p-6 border border-stone-dark/10">
+            <h3 class="text-lg font-bold text-charcoal">{w.title}</h3>
+            <p class="text-sm text-muted-foreground mt-1">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Built for this vehicle -->
+  <section class="section-padding bg-stone">
+    <div class="container-narrow max-w-3xl">
+      <h2 class="text-3xl font-bold text-charcoal mb-4" data-animate="fade-up">Built for the {model.short}</h2>
+      <p class="text-charcoal/90 leading-relaxed">
+        Every {model.short} drawer system is designed around the vehicle's cargo floor, wheel arches and rear seats. Before we cut, we confirm your model year and anything already fitted, like a cargo barrier, dual battery or rear seat setup, so the drawers fit your vehicle, not just the model.
+      </p>
+      {d.floor?.length ? (
+        <div class="mt-8">
+          <h3 class="text-xl font-bold text-charcoal mb-3">Floor installation</h3>
+          <ul class="space-y-2">{d.floor.map((f) => <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span class="text-charcoal/90">{f}</span></li>)}</ul>
+        </div>
+      ) : null}
+      {d.allowances?.length ? (
+        <div class="mt-8">
+          <h3 class="text-xl font-bold text-charcoal mb-3">What we design around</h3>
+          <ul class="space-y-2">{d.allowances.map((a) => <li class="flex gap-3"><span class="text-primary font-bold">&#10003;</span><span class="text-charcoal/90">{a}</span></li>)}</ul>
+        </div>
+      ) : null}
+      {d.sections?.map((s) => (
+        <div class="mt-8">
+          <h3 class="text-xl font-bold text-charcoal mb-3">{s.heading}</h3>
+          <div class="space-y-3 text-charcoal/90 leading-relaxed">{s.paragraphs.map((p) => <p>{p}</p>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Options -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow">
+      <h2 class="text-3xl font-bold text-charcoal mb-8 text-center" data-animate="fade-up">Options for your {model.short} drawers</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-animate="stagger">
+        <a href="/dual-battery-system/bushman-fridge" class="group bg-white rounded-xl p-5 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="font-bold text-charcoal group-hover:text-primary transition-colors">Bushman fridge, built in &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">An upright in its own cabinet, or a drawer fridge in place of a drawer.</p>
+        </a>
+        <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+          <h3 class="font-bold text-charcoal">Pull-out table</h3>
+          <p class="text-sm text-muted-foreground mt-1">Slides out from the bottom of a drawer for an instant bench.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+          <h3 class="font-bold text-charcoal">Sliding bed</h3>
+          <p class="text-sm text-muted-foreground mt-1">Slides out over the folded rear seats, with or without the mattress.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+          <h3 class="font-bold text-charcoal">Folding table storage</h3>
+          <p class="text-sm text-muted-foreground mt-1">A hinged cubby with our folding table included.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+          <h3 class="font-bold text-charcoal">Your finish</h3>
+          <p class="text-sm text-muted-foreground mt-1">Black honeycomb standard, or green or timber grain laminate.</p>
+        </div>
+        <a href="/dual-battery-system" class="group bg-white rounded-xl p-5 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+          <h3 class="font-bold text-charcoal group-hover:text-primary transition-colors">Dual battery system &rarr;</h3>
+          <p class="text-sm text-muted-foreground mt-1">Power to run the fridge and charge your gear, wired properly.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="section-padding-sm bg-stone">
+      <div class="container-narrow max-w-3xl">
+        <a href={`/reviews/${lead.slug}`} class="block bg-white rounded-xl border border-stone-dark/10 p-6 sm:p-8 hover:border-primary/30 transition-colors">
+          <p class="text-sand text-sm" aria-label="5 star Google review">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="text-muted-foreground ml-1">Google review</span></p>
+          <blockquote class="mt-3 text-lg text-charcoal leading-relaxed italic">&ldquo;{lead.testimonial}&rdquo;</blockquote>
+          <p class="mt-3 font-semibold text-charcoal">{lead.name}, {model.short}</p>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQs -->
+  <section class="section-padding bg-background">
+    <div class="container-narrow max-w-3xl">
+      <h2 class="text-2xl font-bold text-charcoal mb-4">{model.short} drawer questions</h2>
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group bg-white rounded-xl border border-stone-dark/10 p-5">
+            <summary class="cursor-pointer font-semibold text-charcoal list-none flex justify-between gap-4">{f.q}<span class="text-primary group-open:rotate-45 transition-transform" aria-hidden="true">+</span></summary>
+            <p class="mt-3 text-charcoal/90 leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 gap-3">
+        {model.fitOut && (
+          <a href={fitOutHref(model)} class="group bg-white rounded-xl border-2 border-primary/30 p-5 hover:border-primary hover:shadow-sm transition-all">
+            <p class="font-bold text-charcoal group-hover:text-primary transition-colors">Want the whole setup? {model.short} fit outs &rarr;</p>
+            <p class="text-sm text-muted-foreground mt-1">Drawers, fridge, dual battery system, water and bed, designed and installed as one.</p>
+          </a>
+        )}
+        <a href="/4wd-drawers" class="group bg-white rounded-xl border border-stone-dark/10 p-5 hover:border-primary/30 hover:shadow-sm transition-all">
+          <p class="font-bold text-charcoal group-hover:text-primary transition-colors">All 4WD drawers &rarr;</p>
+          <p class="text-sm text-muted-foreground mt-1">How our drawers work, the options, and installed vs DIY.</p>
+        </a>
+      </div>
+      <p class="mt-8 text-sm text-muted-foreground">Other vehicles: {others.map((m, i) => <>{i > 0 && ', '}<a href={drawersHref(m)} class="text-primary underline underline-offset-2">{m.drawers.keyword}</a></>)}</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden">
+    <div class="bg-gradient-to-br from-primary-dark via-primary to-primary-light py-16 sm:py-20">
+      <div class="container-narrow text-center relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-bold text-primary-foreground mb-4">Your {model.short} drawers, your way</h2>
+        <p class="text-stone-light/80 text-lg mb-8 max-w-lg mx-auto">
+          Design a DIY kit in 3D and see a price range now, or get a quote and we'll design, build and fit them for you.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={diyHref(model)} class="inline-flex items-center justify-center px-8 py-4 bg-sand text-charcoal font-bold text-base rounded-md hover:bg-sand-light transition-colors">Order a DIY kit</a>
+          <a href={quoteHref(model, 'drawers')} class="inline-flex items-center justify-center px-8 py-4 border-2 border-stone-light/30 text-stone-light font-semibold text-base rounded-md hover:border-sand hover:text-sand transition-colors">Get a quote, we fit it</a>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-48 h-48 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+    </div>
+  </section>
+</BaseLayout>

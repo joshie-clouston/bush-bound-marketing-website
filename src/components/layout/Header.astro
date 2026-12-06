@@ -1,18 +1,34 @@
 ---
-// Main menu: the three offerings, then trusted brands. (How It Works and Pricing live on the home page and footer.)
-const fitOutLinks = [
-  { href: '/4wd-fit-outs', label: 'All fit outs' },
-  { href: '/4wd-fit-outs#4wd', label: '4WD fit outs' },
-  { href: '/fit-outs/78-series-troopy-fitout', label: 'Troopy fit outs' },
-  { href: '/van-fit-outs', label: 'Van fit outs' },
-];
+import { models, menuGroups, drawerModels, drawersHref, fitOutHref } from '@/data/models';
+
+// Mega menus: every model we have a page for. Fit out pages can cover more than one model (one Patrol page).
+const fitOutLabel: Record<string, string> = { 'patrol-fitout': 'Nissan Patrol' };
+const seen = new Set<string>();
+const fitOutItems = models
+  .filter((m) => m.fitOut && !seen.has(m.fitOut) && seen.add(m.fitOut))
+  .map((m) => ({ group: m.group, href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} fit outs` }));
+const drawerItems = drawerModels.map((m) => ({ group: m.group, href: drawersHref(m), label: `${m.short} drawers` }));
+
+const mega = [
+  {
+    label: '4WD Fit Outs', href: '/4wd-fit-outs', items: fitOutItems,
+    footer: [{ href: '/4wd-fit-outs', label: 'All fit outs' }, { href: '/van-fit-outs', label: 'Van fit outs' }],
+    blurb: 'Complete custom builds: drawers, fridge, dual battery, water and bed, installed on the Gold Coast.',
+  },
+  {
+    label: '4WD Drawers', href: '/4wd-drawers', items: drawerItems,
+    footer: [{ href: '/4wd-drawers', label: 'All 4WD drawers' }, { href: '/teflon-drawer-slides', label: 'Teflon drawer slides' }, { href: '/diy-drawer-kits', label: 'DIY drawer kits' }],
+    blurb: 'Custom drawers on Teflon slides, fitted by us or shipped as a DIY kit.',
+  },
+].map((m) => ({ ...m, groups: menuGroups.map((g) => ({ group: g, items: m.items.filter((i) => i.group === g) })).filter((g) => g.items.length) }));
+
 const mainLinks = [
-  { href: '/4wd-drawers', label: '4WD Drawers' },
   { href: '/dual-battery-system', label: 'Dual Battery Systems' },
   { href: '/diy-drawer-kits', label: 'DIY Kits' },
   { href: '/trusted-brands', label: 'Trusted Brands' },
   { href: '/reviews', label: 'Reviews' },
 ];
+const chevron = '<svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>';
 ---
 
 <header class="fixed top-9 left-0 right-0 z-40 bg-background/90 backdrop-blur-md border-b border-stone-dark/20">
@@ -23,22 +39,38 @@ const mainLinks = [
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden xl:flex items-center gap-5">
-      <div class="relative group">
-        <a href="/4wd-fit-outs" class="text-sm font-medium text-charcoal hover:text-primary transition-colors flex items-center gap-1">
-          4WD Fit Outs
-          <svg class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-          </svg>
-        </a>
-        <div class="absolute top-full left-0 pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-          <div class="bg-white rounded-lg border border-stone-dark/10 shadow-lg overflow-hidden w-56">
-            {fitOutLinks.map((l, i) => (
-              <a href={l.href} class:list={['block px-4 py-2.5 text-sm hover:bg-stone hover:text-primary transition-colors', i === 0 ? 'font-semibold text-charcoal border-b border-stone-dark/10' : 'text-charcoal']}>{l.label}</a>
-            ))}
+    <nav class="hidden xl:flex items-center gap-5 h-full">
+      {mega.map((m) => (
+        <div class="group h-full flex items-center">
+          <a href={m.href} class="text-sm font-medium text-charcoal hover:text-primary transition-colors flex items-center gap-1 whitespace-nowrap">
+            {m.label}<Fragment set:html={chevron} />
+          </a>
+          <!-- Mega menu panel -->
+          <div class="absolute left-0 right-0 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+            <div class="container-wide pt-2">
+              <div class="bg-white rounded-xl border border-stone-dark/10 shadow-xl p-6 grid grid-cols-4 gap-6">
+                <div class="col-span-1 border-r border-stone-dark/10 pr-6">
+                  <a href={m.href} class="text-lg font-bold text-charcoal hover:text-primary">{m.label} &rarr;</a>
+                  <p class="text-sm text-muted-foreground mt-2">{m.blurb}</p>
+                  <ul class="mt-4 space-y-2">
+                    {m.footer.map((f) => <li><a href={f.href} class="text-sm font-semibold text-primary hover:text-primary-light">{f.label}</a></li>)}
+                  </ul>
+                </div>
+                <div class="col-span-3 grid grid-cols-3 gap-x-6 gap-y-5">
+                  {m.groups.map((g) => (
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-sand-dark mb-2">{g.group}</p>
+                      <ul class="space-y-1">
+                        {g.items.map((i) => <li><a href={i.href} class="block py-1 text-sm text-charcoal hover:text-primary transition-colors">{i.label}</a></li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      ))}
       {mainLinks.map((l) => (
         <a href={l.href} class="text-sm font-medium text-charcoal hover:text-primary transition-colors whitespace-nowrap">{l.label}</a>
       ))}
@@ -70,11 +102,23 @@ const mainLinks = [
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden xl:hidden bg-background/95 backdrop-blur-md border-t border-stone-dark/10">
+  <div id="mobile-menu" class="hidden xl:hidden bg-background/95 backdrop-blur-md border-t border-stone-dark/10 max-h-[calc(100dvh-6.25rem)] overflow-y-auto">
     <nav class="container-wide py-4 space-y-1">
-      <a href="/4wd-fit-outs" class="block px-3 py-2.5 text-sm font-semibold text-charcoal uppercase tracking-wider">4WD Fit Outs</a>
-      {fitOutLinks.slice(1).map((l) => (
-        <a href={l.href} class="block px-3 py-2 text-sm text-muted-foreground hover:text-primary transition-colors pl-6">{l.label}</a>
+      {mega.map((m) => (
+        <details class="group/m">
+          <summary class="flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-charcoal cursor-pointer list-none">
+            {m.label}<span class="text-primary transition-transform group-open/m:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-2">
+            {m.footer.slice(0, 1).map((f) => <a href={f.href} class="block px-3 py-2 pl-6 text-sm font-semibold text-primary">{f.label} &rarr;</a>)}
+            {m.groups.map((g) => (
+              <div class="mt-1">
+                <p class="px-3 pl-6 pt-2 text-[11px] font-bold uppercase tracking-wider text-sand-dark">{g.group}</p>
+                {g.items.map((i) => <a href={i.href} class="block px-3 py-1.5 pl-6 text-sm text-muted-foreground hover:text-primary transition-colors">{i.label}</a>)}
+              </div>
+            ))}
+          </div>
+        </details>
       ))}
       <hr class="border-stone-dark/10 my-2" />
       {mainLinks.map((l) => (

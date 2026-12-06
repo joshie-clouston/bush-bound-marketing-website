@@ -1,12 +1,12 @@
 ---
 export const prerender = true;
 
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-// Vehicles we build drawers for (the 4WD and Troopy pages; model-specific drawer pages can replace these later).
-const vehicles = (await getCollection('services', ({ data }) => !data.draft && (data.category === '4wd' || data.category === 'troopy')))
-  .sort((a, b) => a.data.order - b.data.order);
+import { drawerModels, drawersHref, menuGroups } from '@/data/models';
+
+// Model drawer pages, grouped by make.
+const groups = menuGroups.map((g) => ({ group: g, models: drawerModels.filter((m) => m.group === g) })).filter((g) => g.models.length);
 
 const reasons = [
   { title: 'Teflon drawer slides', text: 'More usable space, lighter, easy to clean and no rust. They handle being flogged on corrugations.', href: '/teflon-drawer-slides' },
@@ -108,11 +108,18 @@ const addOns = [
     <div class="container-narrow">
       <h2 class="text-3xl font-bold text-charcoal mb-2 text-center" data-animate="fade-up">4WD drawers for your vehicle</h2>
       <p class="text-muted-foreground text-center max-w-2xl mx-auto mb-8" data-animate="fade-up">LandCruisers, Patrols, Prados, Troop Carriers and more. Don't see yours? Ask us.</p>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-animate="fade-up">
-        {vehicles.map((v) => (
-          <a href={`/fit-outs/${v.id}`} class="group bg-white rounded-xl p-5 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
-            <p class="font-bold text-charcoal group-hover:text-primary transition-colors">{v.data.title.replace(/ Fit Out$/, '')} &rarr;</p>
-          </a>
+      <div class="space-y-6" data-animate="fade-up">
+        {groups.map((g) => (
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-sand-dark mb-3">{g.group}</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {g.models.map((m) => (
+                <a href={drawersHref(m)} class="group bg-white rounded-xl p-5 border border-stone-dark/10 hover:border-primary/30 hover:shadow-sm transition-all">
+                  <p class="font-bold text-charcoal group-hover:text-primary transition-colors">{m.drawers.keyword} &rarr;</p>
+                </a>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </div>
