@@ -18,6 +18,7 @@ export default defineConfig({
     '/build-your-kit': '/diy-drawer-kits',
     '/diy-drawer-systems': '/diy-drawer-kits',
     '/fit-outs': '/4wd-fit-outs',
+    '/fit-outs/patrol-fitout': '/fit-outs/gu-patrol-fitout',
     '/electrical-systems': '/dual-battery-system',
   },
 });

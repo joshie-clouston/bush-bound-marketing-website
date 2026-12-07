@@ -24,7 +24,7 @@ const allVehicles = (await getFitOutPages())
 // Show same category first, then others
 const heroPhoto = entry.data.heroImage ?? entry.data.heroImages[0];
 // The vehicle this page is for (pre-fills the quote form and the DIY kit builder).
-// One page can cover several models (e.g. GU and Y62 Patrol): then pre-fill the general name and let them pick.
+// One page can cover several models: then pre-fill the general name and let them pick.
 const pageModels = page.models;
 const model = pageModels.length === 1 ? pageModels[0] : undefined;
 const shortName = model?.short ?? entry.data.title.replace(/( Canopy)? Fit Out$/i, '');

@@ -1,11 +1,10 @@
 ---
 import { models, menuGroups, drawerModels, drawersHref, fitOutHref, modelsInGroup, type VehicleModel } from '@/data/models';
 
-// Mega menus: every model we have a page for. Fit out pages can cover more than one model (one Patrol page).
-const fitOutLabel: Record<string, string> = { 'patrol-fitout': 'GU & Y62 Patrol' };
+// Mega menus: every model we have a page for. A fit out page can cover more than one model, so list each page once.
 const seen = new Set<string>();
 const fitOutModels = models.filter((m) => m.fitOut && !seen.has(m.fitOut) && seen.add(m.fitOut));
-const fitOutItem = (m: VehicleModel) => ({ href: fitOutHref(m), label: `${fitOutLabel[m.fitOut!] ?? m.short} ${m.body === 'ute' ? 'canopy fit outs' : 'fit outs'}` });
+const fitOutItem = (m: VehicleModel) => ({ href: fitOutHref(m), label: `${m.short} ${m.body === 'ute' ? 'canopy fit outs' : 'fit outs'}` });
 const drawerItem = (m: VehicleModel) => ({ href: drawersHref(m), label: `${m.short} ${m.body === 'ute' ? 'canopy drawers' : 'drawers'}` });
 
 const mega = [

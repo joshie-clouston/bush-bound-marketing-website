@@ -16,15 +16,17 @@ const url = `https://bushbound.au/4wd-drawers/${d.slug}`;
 const reviews = (model.reviews ?? []).map((s) => allReviews.find((r) => r.slug === s)).filter((r): r is (typeof allReviews)[number] => !!r);
 const photos = reviews.flatMap((r) => r.images.slice(0, 2).map((src) => ({ src, review: r }))).slice(0, 6);
 const lead = reviews[0];
-const others = drawerModels.filter((m) => m.key !== model.key);
 const ute = model.body === 'ute';
+const van = model.body === 'van';
+// Other vehicles: vans link to vans, 4WDs and utes to each other.
+const others = drawerModels.filter((m) => m.key !== model.key && (m.body === 'van') === van);
 const diy = hasDiyKit(model);
 
-const intro = d.intro ?? `Custom ${d.keyword} on Bush Bound Teflon slides, designed in 3D for the ${model.name} and CNC cut from premium birch ply. ${ute ? 'Room for your fridge and a pull-out table, built around your canopy' : 'Room for your fridge, a sliding bed and tables'}, installed at our Gold Coast workshop${diy ? ' or shipped Australia-wide as a DIY drawer kit' : ''}.`;
+const intro = d.intro ?? `Custom ${d.keyword} on Bush Bound Teflon slides, designed in 3D for the ${model.name} and CNC cut from premium birch ply. ${ute ? 'Room for your fridge and a pull-out table, built around your canopy' : van ? 'Room for your fridge and tables, and drawers that work under your bed platform' : 'Room for your fridge, a sliding bed and tables'}, installed at our Gold Coast workshop${diy ? ' or shipped Australia-wide as a DIY drawer kit' : ''}.`;
 
 const why = [
   { title: 'Teflon drawer slides', text: 'More usable space, lighter, easy to clean and no rust. They handle being flogged on corrugations.', href: '/teflon-drawer-slides' },
-  { title: `Designed for the ${model.short}`, text: ute ? `Drawn up for the ${model.short}'s tub or tray and your canopy, then approved by you in 3D before anything is cut.` : `Drawn up for the ${model.short}'s cargo area and wheel arches, then approved by you in 3D before anything is cut.` },
+  { title: `Designed for the ${model.short}`, text: ute ? `Drawn up for the ${model.short}'s tub or tray and your canopy, then approved by you in 3D before anything is cut.` : van ? `Drawn up for the ${model.short}'s floor, wheel arches and doors, then approved by you in 3D before anything is cut.` : `Drawn up for the ${model.short}'s cargo area and wheel arches, then approved by you in 3D before anything is cut.` },
   { title: 'Buy once, cry once', text: 'Built to outlast the cheap drawers that rattle, rust and sag. Black honeycomb standard, green or timber grain laminate if you want it.' },
   { title: 'Ready to grow', text: 'Room for a Bushman fridge, a dual battery system and water, so your drawers can grow into a full fit out.' },
 ];
@@ -41,7 +43,7 @@ const faqs = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Service', name: d.keyword, serviceType: '4WD drawer system', description: intro, url, areaServed: { '@type': 'Country', name: 'Australia' }, provider: { '@type': 'LocalBusiness', name: 'Bush Bound', url: 'https://bushbound.au', telephone: '+61424770875' } },
+    { '@type': 'Service', name: d.keyword, serviceType: van ? 'Van drawer system' : '4WD drawer system', description: intro, url, areaServed: { '@type': 'Country', name: 'Australia' }, provider: { '@type': 'LocalBusiness', name: 'Bush Bound', url: 'https://bushbound.au', telephone: '+61424770875' } },
     { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bushbound.au/' },
@@ -54,7 +56,7 @@ const jsonLd = {
 
 <BaseLayout
   title={`${d.keyword} | Custom ${model.short} Drawers on Teflon Slides | Bush Bound`}
-  description={`Custom ${d.keyword} on Teflon slides, designed for the ${model.name}. ${ute ? 'Fridge and table options, built around your canopy.' : 'Fridge, sliding bed and table options.'} Installed on the Gold Coast${diy ? ' or shipped as a DIY kit' : ''}.`}
+  description={`Custom ${d.keyword} on Teflon slides, designed for the ${model.name}. ${ute ? 'Fridge and table options, built around your canopy.' : van ? 'Fridge, table and under-bed drawer options.' : 'Fridge, sliding bed and table options.'} Installed on the Gold Coast${diy ? ' or shipped as a DIY kit' : ''}.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" is:inline />
 
@@ -119,6 +121,8 @@ const jsonLd = {
       <p class="text-charcoal/90 leading-relaxed">
         {ute
           ? `Every ${model.short} canopy drawer system is designed around your tub or tray, your canopy and its doors. Before we cut, we confirm your model year, canopy and anything already fitted, like a dual battery or water tank, so the drawers fit your setup, not just the model.`
+          : van
+          ? `Every ${model.short} drawer system is designed around the van's floor, wheel arches and doors. Before we cut, we confirm your model year, wheelbase and roof height, and anything already fitted, like a bed platform, cargo barrier, dual battery or water tank, so the drawers fit your van, not just the model.`
           : `Every ${model.short} drawer system is designed around the vehicle's cargo floor, wheel arches and rear seats. Before we cut, we confirm your model year and anything already fitted, like a cargo barrier, dual battery or rear seat setup, so the drawers fit your vehicle, not just the model.`}
       </p>
       {d.floor?.length ? (
@@ -155,7 +159,12 @@ const jsonLd = {
           <h3 class="font-bold text-charcoal">Pull-out table</h3>
           <p class="text-sm text-muted-foreground mt-1">Slides out from the bottom of a drawer for an instant bench.</p>
         </div>
-        {!ute && (
+        {van ? (
+          <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
+            <h3 class="font-bold text-charcoal">Under-bed drawers</h3>
+            <p class="text-sm text-muted-foreground mt-1">Drawers that run under your bed platform, so the space under the bed actually works.</p>
+          </div>
+        ) : !ute && (
           <div class="bg-white rounded-xl p-5 border border-stone-dark/10">
             <h3 class="font-bold text-charcoal">Sliding bed</h3>
             <p class="text-sm text-muted-foreground mt-1">Slides out over the folded rear seats, with or without the mattress.</p>
@@ -210,11 +219,11 @@ const jsonLd = {
           </a>
         )}
         <a href="/4wd-drawers" class="group bg-white rounded-xl border border-stone-dark/10 p-5 hover:border-primary/30 hover:shadow-sm transition-all">
-          <p class="font-bold text-charcoal group-hover:text-primary transition-colors">All 4WD drawers &rarr;</p>
+          <p class="font-bold text-charcoal group-hover:text-primary transition-colors">All {van ? 'drawer systems' : '4WD drawers'} &rarr;</p>
           <p class="text-sm text-muted-foreground mt-1">How our drawers work, the options, and installed vs DIY.</p>
         </a>
       </div>
-      <p class="mt-8 text-sm text-muted-foreground">Other vehicles: {others.map((m, i) => <>{i > 0 && ', '}<a href={drawersHref(m)} class="text-primary underline underline-offset-2">{m.drawers.keyword}</a></>)}</p>
+      <p class="mt-8 text-sm text-muted-foreground">Other {van ? 'vans' : 'vehicles'}: {others.map((m, i) => <>{i > 0 && ', '}<a href={drawersHref(m)} class="text-primary underline underline-offset-2">{m.drawers.keyword}</a></>)}</p>
     </div>
   </section>
 

@@ -60,6 +60,7 @@ export interface VehicleModel {
 
 const rear = (slug: string, keyword: string): DrawerPage => ({ slug: `${slug}-rear-drawers`, keyword: `${keyword} rear drawers` });
 const canopy = (slug: string, keyword: string): DrawerPage => ({ slug: `${slug}-canopy-drawers`, keyword: `${keyword} canopy drawers` });
+const vanDrawers = (slug: string, keyword: string): DrawerPage => ({ slug: `${slug}-drawers`, keyword: `${keyword} drawers` });
 
 export const models: VehicleModel[] = [
   // Toyota LandCruiser
@@ -81,8 +82,8 @@ export const models: VehicleModel[] = [
   { key: 'fj-cruiser', name: 'Toyota FJ Cruiser', short: 'FJ Cruiser', group: 'Toyota', body: 'wagon', fitOut: 'fj-cruiser-fitout', kit: 'fj-cruiser', drawers: rear('fj-cruiser', 'FJ Cruiser') },
   // Nissan Patrol
   { key: 'patrol-gq', name: 'Nissan Patrol GQ (Y60)', short: 'GQ Patrol', group: 'Nissan', body: 'wagon', fitOut: 'gq-patrol-fitout', kit: 'patrol-gq', drawers: rear('gq-patrol', 'GQ Patrol') }, // 70
-  { key: 'patrol-gu', name: 'Nissan Patrol GU (Y61)', short: 'GU Patrol', group: 'Nissan', body: 'wagon', fitOut: 'patrol-fitout', kit: 'patrol-gu', drawers: rear('gu-patrol', 'GU Patrol') }, // 210, priority 1
-  { key: 'patrol-y62', name: 'Nissan Patrol Y62', short: 'Y62 Patrol', group: 'Nissan', body: 'wagon', fitOut: 'patrol-fitout', kit: 'patrol-y62', drawers: rear('y62-patrol', 'Y62 Patrol') }, // 110
+  { key: 'patrol-gu', name: 'Nissan Patrol GU (Y61)', short: 'GU Patrol', group: 'Nissan', body: 'wagon', fitOut: 'gu-patrol-fitout', kit: 'patrol-gu', drawers: rear('gu-patrol', 'GU Patrol') }, // 210, priority 1
+  { key: 'patrol-y62', name: 'Nissan Patrol Y62', short: 'Y62 Patrol', group: 'Nissan', body: 'wagon', fitOut: 'y62-patrol-fitout', kit: 'patrol-y62', drawers: rear('y62-patrol', 'Y62 Patrol') }, // 110
   // Other 4WD wagons
   { key: 'everest', name: 'Ford Everest', short: 'Everest', group: 'Ford', body: 'wagon', fitOut: 'everest-fitout', kit: 'everest', drawers: rear('everest', 'Ford Everest') },
   { key: 'mu-x', name: 'Isuzu MU-X', short: 'MU-X', group: 'Isuzu', body: 'wagon', fitOut: 'mu-x-fitout', kit: 'mu-x', drawers: rear('mu-x', 'Isuzu MU-X') },
@@ -101,27 +102,27 @@ export const models: VehicleModel[] = [
   { key: 'navara', name: 'Nissan Navara', short: 'Navara', group: 'Nissan', body: 'ute', fitOut: 'navara-canopy-fitout', drawers: canopy('navara', 'Navara') },
   { key: 'bt-50', name: 'Mazda BT-50', short: 'BT-50', group: 'Mazda', body: 'ute', fitOut: 'bt-50-canopy-fitout', drawers: canopy('bt-50', 'BT-50') },
   // Vans
-  { key: 'hiace', name: 'Toyota HiAce', short: 'HiAce', group: 'Toyota', body: 'van', fitOut: 'toyota-hiace-fitout', reviews: ['luis-c-hiace'] },
-  { key: 'transporter', name: 'VW Transporter', short: 'VW Transporter', group: 'Volkswagen', body: 'van', fitOut: 'vw-transporter-fitout', reviews: ['luke-w-transporter'] },
-  { key: 'multivan', name: 'VW Multivan', short: 'VW Multivan', group: 'Volkswagen', body: 'van', fitOut: 'vw-multivan-fitout', reviews: ['katrina-s-multivan'] },
-  { key: 'sprinter', name: 'Mercedes-Benz Sprinter', short: 'Sprinter', group: 'Mercedes-Benz', body: 'van', fitOut: 'sprinter-fitout' },
-  { key: 'transit', name: 'Ford Transit', short: 'Transit', group: 'Ford', body: 'van', fitOut: 'transit-fitout' },
-  { key: 'trafic', name: 'Renault Trafic', short: 'Trafic', group: 'Renault', body: 'van', fitOut: 'trafic-fitout' },
+  { key: 'hiace', name: 'Toyota HiAce', short: 'HiAce', group: 'Toyota', body: 'van', fitOut: 'toyota-hiace-fitout', reviews: ['luis-c-hiace'], drawers: vanDrawers('hiace', 'HiAce') },
+  { key: 'transporter', name: 'VW Transporter', short: 'VW Transporter', group: 'Volkswagen', body: 'van', fitOut: 'vw-transporter-fitout', reviews: ['luke-w-transporter'], drawers: vanDrawers('vw-transporter', 'VW Transporter') },
+  { key: 'multivan', name: 'VW Multivan', short: 'VW Multivan', group: 'Volkswagen', body: 'van', fitOut: 'vw-multivan-fitout', reviews: ['katrina-s-multivan'], drawers: vanDrawers('vw-multivan', 'VW Multivan') },
+  { key: 'sprinter', name: 'Mercedes-Benz Sprinter', short: 'Sprinter', group: 'Mercedes-Benz', body: 'van', fitOut: 'sprinter-fitout', drawers: vanDrawers('sprinter', 'Sprinter') },
+  { key: 'transit', name: 'Ford Transit', short: 'Transit', group: 'Ford', body: 'van', fitOut: 'transit-fitout', drawers: vanDrawers('transit', 'Ford Transit') },
+  { key: 'trafic', name: 'Renault Trafic', short: 'Trafic', group: 'Renault', body: 'van', fitOut: 'trafic-fitout', drawers: vanDrawers('trafic', 'Renault Trafic') },
   // More well-known models
   { key: 'pathfinder', name: 'Nissan Pathfinder R51', short: 'Pathfinder', group: 'Nissan', body: 'wagon', fitOut: 'pathfinder-fitout', kit: 'pathfinder', drawers: rear('pathfinder', 'Pathfinder') },
-  { key: 'delica', name: 'Mitsubishi Delica', short: 'Delica', group: 'Mitsubishi', body: 'van', fitOut: 'delica-fitout' },
+  { key: 'delica', name: 'Mitsubishi Delica', short: 'Delica', group: 'Mitsubishi', body: 'van', fitOut: 'delica-fitout', drawers: vanDrawers('delica', 'Delica') },
   { key: 'discovery', name: 'Land Rover Discovery 3, 4 and 5', short: 'Discovery', group: 'Land Rover', body: 'wagon', fitOut: 'discovery-fitout', kit: 'discovery', drawers: rear('discovery', 'Discovery') },
   { key: 'defender-classic', name: 'Land Rover Defender 110 / 130 (classic)', short: 'Classic Defender', group: 'Land Rover', body: 'wagon', fitOut: 'classic-defender-fitout', kit: 'defender-classic', drawers: rear('classic-defender', 'Classic Defender') },
   { key: 'gladiator', name: 'Jeep Gladiator', short: 'Gladiator', group: 'Jeep', body: 'ute', fitOut: 'gladiator-canopy-fitout', drawers: canopy('gladiator', 'Jeep Gladiator') },
   { key: 'amarok', name: 'Volkswagen Amarok', short: 'Amarok', group: 'Volkswagen', body: 'ute', fitOut: 'amarok-canopy-fitout', drawers: canopy('amarok', 'Amarok') },
-  { key: 'crafter', name: 'Volkswagen Crafter', short: 'Crafter', group: 'Volkswagen', body: 'van', fitOut: 'crafter-fitout' },
-  { key: 'vito', name: 'Mercedes-Benz Vito / Valente', short: 'Vito / Valente', group: 'Mercedes-Benz', body: 'van', fitOut: 'vito-fitout' },
-  { key: 'master', name: 'Renault Master', short: 'Master', group: 'Renault', body: 'van', fitOut: 'master-fitout' },
-  { key: 'ducato', name: 'Fiat Ducato', short: 'Ducato', group: 'Fiat', body: 'van', fitOut: 'ducato-fitout' },
-  { key: 'daily', name: 'Iveco Daily', short: 'Daily', group: 'Iveco', body: 'van', fitOut: 'daily-fitout' },
-  { key: 'staria', name: 'Hyundai Staria', short: 'Staria', group: 'Hyundai', body: 'van', fitOut: 'staria-fitout' },
-  { key: 'iload', name: 'Hyundai iLoad', short: 'iLoad', group: 'Hyundai', body: 'van', fitOut: 'iload-fitout' },
-  { key: 'deliver-9', name: 'LDV Deliver 9', short: 'Deliver 9', group: 'LDV', body: 'van', fitOut: 'deliver-9-fitout' },
+  { key: 'crafter', name: 'Volkswagen Crafter', short: 'Crafter', group: 'Volkswagen', body: 'van', fitOut: 'crafter-fitout', drawers: vanDrawers('crafter', 'VW Crafter') },
+  { key: 'vito', name: 'Mercedes-Benz Vito / Valente', short: 'Vito / Valente', group: 'Mercedes-Benz', body: 'van', fitOut: 'vito-fitout', drawers: vanDrawers('vito', 'Mercedes Vito') },
+  { key: 'master', name: 'Renault Master', short: 'Master', group: 'Renault', body: 'van', fitOut: 'master-fitout', drawers: vanDrawers('master', 'Renault Master') },
+  { key: 'ducato', name: 'Fiat Ducato', short: 'Ducato', group: 'Fiat', body: 'van', fitOut: 'ducato-fitout', drawers: vanDrawers('ducato', 'Fiat Ducato') },
+  { key: 'daily', name: 'Iveco Daily', short: 'Daily', group: 'Iveco', body: 'van', fitOut: 'daily-fitout', drawers: vanDrawers('iveco-daily', 'Iveco Daily') },
+  { key: 'staria', name: 'Hyundai Staria', short: 'Staria', group: 'Hyundai', body: 'van', fitOut: 'staria-fitout', drawers: vanDrawers('staria', 'Hyundai Staria') },
+  { key: 'iload', name: 'Hyundai iLoad', short: 'iLoad', group: 'Hyundai', body: 'van', fitOut: 'iload-fitout', drawers: vanDrawers('iload', 'Hyundai iLoad') },
+  { key: 'deliver-9', name: 'LDV Deliver 9', short: 'Deliver 9', group: 'LDV', body: 'van', fitOut: 'deliver-9-fitout', drawers: vanDrawers('deliver-9', 'LDV Deliver 9') },
   { key: 't60', name: 'LDV T60', short: 'T60', group: 'LDV', body: 'ute', fitOut: 't60-canopy-fitout', drawers: canopy('t60', 'LDV T60') },
   { key: 'cannon', name: 'GWM Cannon', short: 'Cannon', group: 'GWM', body: 'ute', fitOut: 'cannon-canopy-fitout', drawers: canopy('cannon', 'GWM Cannon') },
   // 4x4 trucks (expedition truck builds)
