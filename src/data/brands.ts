@@ -22,6 +22,8 @@ export interface Brand {
   page?: string;
   /** Official logo (from the brand's own website), in /public/images/brands/ */
   logo?: string;
+  /** The logo is made for dark backgrounds (light text), so show it on a dark tile */
+  logoOnDark?: boolean;
 }
 
 export const trustedBrands: Brand[] = [
@@ -62,7 +64,21 @@ export const trustedBrands: Brand[] = [
     picks: ['air-compressor'],
     logo: '/images/brands/arb.svg',
   },
-  // Josh to confirm what we fit from these two, and their websites.
-  { slug: 'crashpad', name: 'Crashpad' },
-  { slug: 'razzlarr', name: 'RAZZLARR' },
+  {
+    slug: 'crashpad',
+    name: 'Crashpad',
+    url: 'https://crashpadgear.com.au/',
+    what: 'Swags, sleeping bags and outdoor gear',
+    why: ['Swags and sleeping bags designed for Australia\'s tough conditions'],
+    logo: '/images/brands/crashpad.png',
+  },
+  {
+    slug: 'raslarr',
+    name: 'Raslarr Engineering',
+    url: 'https://www.raslarr.com.au/',
+    what: 'Bull bars, rear bars, rock sliders and bash plates',
+    why: ['Locally manufactured 4WD protection'],
+    logo: '/images/brands/raslarr.png',
+    logoOnDark: true,
+  },
 ];

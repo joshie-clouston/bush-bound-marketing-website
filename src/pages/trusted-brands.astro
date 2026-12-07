@@ -7,8 +7,8 @@ import { eduPageExists } from '@/data/dual-battery';
 ---
 
 <BaseLayout
-  title="Trusted Brands We Fit | Victron, Bushman, ARB | Bush Bound"
-  description="The brands Bush Bound fits in our 4WD drawer fit outs and dual battery systems, including Victron Energy, Bushman fridges and ARB, and why we choose them."
+  title="Trusted Brands We Fit | Victron, Bushman, ARB, Crashpad, Raslarr | Bush Bound"
+  description="The brands Bush Bound fits in our 4WD drawer fit outs and dual battery systems, including Victron Energy, Bushman fridges, ARB, Crashpad and Raslarr Engineering, and why we choose them."
 >
   <!-- Hero -->
   <section class="section-padding bg-charcoal text-stone-light">
@@ -29,7 +29,7 @@ import { eduPageExists } from '@/data/dual-battery';
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               {brand.logo
-                ? <><img src={brand.logo} alt={brand.name} class="h-10 w-auto max-w-[180px] object-contain" loading="lazy" /><h2 class="sr-only">{brand.name}</h2></>
+                ? <><span class:list={['inline-flex rounded-lg', brand.logoOnDark && 'bg-charcoal px-3 py-2']}><img src={brand.logo} alt={brand.name} class="h-10 w-auto max-w-[200px] object-contain" loading="lazy" /></span><h2 class="sr-only">{brand.name}</h2></>
                 : <h2 class="text-2xl font-extrabold text-charcoal">{brand.name}</h2>}
               {brand.what && <p class="mt-1 text-sm font-semibold text-sand-dark uppercase tracking-wider">{brand.what}</p>}
             </div>
